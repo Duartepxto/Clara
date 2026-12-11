@@ -4,7 +4,7 @@ import path from 'node:path';
 
 // Metadata only. The API always uses the current user's temporary directory.
 // A root override exists for isolated filesystem tests, never for request input.
-export async function inspectTemporaryFiles({root=os.tmpdir(),now=Date.now(),maxEntries=20000,maxMs=10000,maxDepth=16}={}){
+export async function inspectTemporaryFiles({root=os.tmpdir(),now=Date.now(),maxEntries=20000,maxMs=10000,maxDepth=16,sampleLimit=12}={}){
  const result={root:path.resolve(root),capturedAt:new Date(now).toISOString(),cutoffDays:7,visited:0,files:0,totalBytes:0,candidateFiles:0,candidateBytes:0,skipped:0,partial:false,available:true,samples:[]};
  let realRoot;const started=Date.now(),cutoff=now-7*86400000,stack=[{directory:result.root,depth:0}];
  try{const stat=await fs.lstat(result.root);if(stat.isSymbolicLink()||!stat.isDirectory())throw Error('A pasta temporária não é uma pasta local direta.');realRoot=await fs.realpath(result.root)}catch{result.available=false;result.note='A pasta temporária não está disponível nesta sessão.';return result}
@@ -23,7 +23,7 @@ export async function inspectTemporaryFiles({root=os.tmpdir(),now=Date.now(),max
    if(stat.mtimeMs<=cutoff){
     result.candidateFiles++;result.candidateBytes+=stat.size;
     result.samples.push({name:entry.name,path:full,bytes:stat.size,modifiedAt:stat.mtime.toISOString()});
-    result.samples.sort((a,b)=>b.bytes-a.bytes);if(result.samples.length>12)result.samples.pop();
+    result.samples.sort((a,b)=>b.bytes-a.bytes);if(result.samples.length>sampleLimit)result.samples.pop();
    }
   }}catch{result.skipped++;result.partial=true}
  }

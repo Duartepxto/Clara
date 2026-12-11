@@ -1,7 +1,7 @@
 export function validatePackageIds(ids){
  if(!Array.isArray(ids)||ids.length>1000)throw Error('Lista de pacotes inválida.');
  for(const id of ids)if(typeof id!=='string'||id.length>180||! /^[a-z0-9][a-z0-9._-]*\.[a-z0-9][a-z0-9._-]*$/i.test(id))throw Error('O plano inclui um identificador WinGet inválido.');
- return [...new Set(ids)];
+ return [...new Map(ids.map(id=>[id.toLowerCase(),id])).values()];
 }
 const types=new Set(['Desenvolvimento','Vídeo','Fotografia','Documentos']);
 function text(value,max){if(typeof value!=='string'||!value.trim()||value.length>max||/[\u0000-\u001f]/.test(value))throw Error('O plano contém um campo inválido.');return value.trim()}

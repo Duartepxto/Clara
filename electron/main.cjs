@@ -16,9 +16,42 @@ async function start(){
  app.setAppUserModelId('pt.clara.desktop');
  process.env.CLARA_DATA_DIR=path.join(app.getPath('userData'),'data');
  process.env.CLARA_SCRIPTS_DIR=app.isPackaged?path.join(process.resourcesPath,'app.asar.unpacked','scripts'):path.join(appRoot,'scripts');
- ({localApi,packageService}=await import(pathToFileURL(path.join(appRoot,'local-api.mjs')).href));
+ const local=await import(pathToFileURL(path.join(appRoot,'local-api.mjs')).href);
+ ({localApi,packageService}=local);
+ const appUsage=local.desktopAppUsage();
+ await appUsage.init();
  ({getBackup}=await import(pathToFileURL(path.join(appRoot,'backup-engine.mjs')).href));
- const allowed=new Set(['index.html','styles.css','experience.css','notch.css','chrome.css','atelier.css','local.css','desktop.css','native.css','motion.css','workbench.css','motion.js','optimization.js','optimization-model.js','environment-profile.js','app.js','experience.js','notch.js','local.js','desktop.js','assistant.js','workspace-model.js','storage-view.js','treemap.js','live-monitor.js','restart.js','boot-investigation.js','page-scenes.js','pages.css','interactions.css','workspace-input.js','protection-desk.js','library-inspector.js','app-catalog.js','history-explorer.js','native-ui.js','assets/fonts/InterVariable.woff2','assets/fonts/Manrope.ttf','assets/clara-mark.svg','assets/clara-icon.svg','assets/icon.png']);
+ const {createTemporaryCleanup}=await import(pathToFileURL(path.join(appRoot,'temporary-cleanup.mjs')).href);
+ const temporaryCleanup=createTemporaryCleanup({
+  root:process.env.LOCALAPPDATA?path.join(process.env.LOCALAPPDATA,'Temp'):null,
+  recycle:file=>shell.trashItem(file),
+  async confirm({count,bytes}){
+   if(!window||window.isDestroyed())return false;
+   const size=(bytes/1024**2).toLocaleString('pt-PT',{maximumFractionDigits:2});
+   const result=await dialog.showMessageBox(window,{
+    type:'question',title:'Mover para a Reciclagem',message:`Mover ${count} ${count===1?'ficheiro temporário':'ficheiros temporários'} para a Reciclagem?`,
+    detail:`Tamanho lógico da seleção: ${size} MB. Confirma o espaço disponível depois de rever a Reciclagem.`,
+    buttons:['Cancelar','Mover para a Reciclagem'],defaultId:0,cancelId:0,noLink:true
+   });
+   return result.response===1;
+  }
+ });
+ const {createWindowsTuning}=await import(pathToFileURL(path.join(appRoot,'windows-tuning.mjs')).href);
+ const {createTuningService}=await import(pathToFileURL(path.join(appRoot,'tuning-service.mjs')).href);
+ const tuning=createTuningService({dataDir:process.env.CLARA_DATA_DIR,adapters:createWindowsTuning(),
+  async confirm(kind,items){
+   if(!window||window.isDestroyed())return false;
+   const undo=kind==='undo';
+   const result=await dialog.showMessageBox(window,{
+    type:'question',title:undo?'Reverter otimização':'Aplicar otimização',
+    message:undo?'Repor os valores anteriores das definições deste lote que ainda podem ser revertidas?':'Aplicar as alterações selecionadas ao Windows?',
+    detail:items.map(item=>`${item.title}: ${item.beforeLabel} → ${item.afterLabel}`).join('\n'),
+    buttons:['Cancelar',undo?'Reverter alterações':'Aplicar alterações'],defaultId:0,cancelId:0,noLink:true
+   });
+   return result.response===1;
+  }
+ });
+ const allowed=new Set(['index.html','styles.css','experience.css','notch.css','chrome.css','atelier.css','local.css','desktop.css','native.css','motion.css','workbench.css','motion.js','optimization.js','optimization-model.js','tuning-view.js','environment-profile.js','app.js','experience.js','notch.js','local.js','desktop.js','assistant.js','workspace-model.js','storage-view.js','treemap.js','live-monitor.js','restart.js','boot-investigation.js','page-scenes.js','pages.css','interactions.css','workspace-input.js','protection-desk.js','library-inspector.js','app-catalog.js','symptom-investigation.js','driver-desk.js','driver-evidence.js','history-explorer.js','native-ui.js','assets/fonts/InterVariable.woff2','assets/fonts/Manrope.ttf','assets/clara-mark.svg','assets/clara-icon.svg','assets/icon.png']);
  const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.ttf':'font/ttf','.woff2':'font/woff2','.png':'image/png'};
  protocol.handle('clara',async request=>{
   const u=new URL(request.url);if(u.hostname!=='app')return new Response('Not found',{status:404});
@@ -30,7 +63,7 @@ async function start(){
     const input=Buffer.from(await request.arrayBuffer());if(input.length>(u.pathname.startsWith('/api/reinstall/')?2*1024*1024:12000))return new Response('Too large',{status:413});
     const req=Readable.from(input.length?[input]:[]);req.method=request.method;req.headers={host:'127.0.0.1:4173',origin:'http://127.0.0.1:4173','x-clara-token':request.headers.get('x-clara-token')};
     let status=200,payload='';const res={writeHead(code){status=code;return this},end(value){payload=value||''}};
-    await localApi(req,res,u.pathname);return new Response(payload,{status,headers:{...headers,'Content-Type':'application/json'}});
+    await localApi(req,res,u.pathname,{temporaryCleanup,tuning,appUsage});return new Response(payload,{status,headers:{...headers,'Content-Type':'application/json'}});
    }
    if(!['GET','HEAD'].includes(request.method)||!allowed.has(name))return new Response('Not found',{status:404});
    return new Response(request.method==='HEAD'?null:await fs.readFile(path.join(appRoot,name)),{headers:{...headers,'Content-Type':mime[path.extname(name)]||'application/octet-stream'}});

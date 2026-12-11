@@ -1,0 +1,35 @@
+# Changelog
+
+[Português](CHANGELOG.md) · English
+
+## 0.24.0
+
+- Optional process observation, local history, a filter for apps to review, and sorting by installer-reported size.
+
+## 0.23.0
+
+- Drivers view with Windows Update search, hardware ID matching, device details, and a baseline that can be compared after a restart.
+
+## 0.22.0
+
+- Optimization profiles with per-setting review, native confirmation, and undo through the history.
+- Device troubleshooting includes recent installations recorded by SetupAPI.
+
+## 0.21.0
+
+- Review and send selected user temporary files to the Recycle Bin after native confirmation.
+- My apps brings together inventory, space review, portable profiles, and WinGet batches. It suggests packages by name for confirmation and retains the latest batch record after interruption.
+- Troubleshooting by symptom brings together Windows events, device status, and manual app launch timing.
+- Pulse targets the displayed task when stopping an operation. WinGet stops after the current installer finishes.
+
+## 0.20.0
+
+- File browsing in Protection and Library, with backup review in the same workspace.
+- App search and filters, plus expandable backup history.
+- Inspection of performance samples and selection of boot records.
+- Pulse moves to the corner and dismisses completed operations automatically.
+
+## 0.19.0
+
+- Reinstallation preparation with file copies, a portable JSON plan, and selective WinGet app recovery.
+- Boot and stability diagnostics backed by Windows data.

@@ -2,6 +2,11 @@
 
 <!-- impeccable:product-schema 1 -->
 
+## Direção atual
+
+A Clara ajuda a resolver problemas no Windows, avaliar desempenho, rever espaço e reinstalar aplicações. O mapa de armazenamento, o design desktop e o Pulse continuam a servir essas tarefas. As minhas apps reúne inventário, revisão de espaço e perfis WinGet portáteis. O diagnóstico parte do sintoma e reúne evidência e próximos passos para diferentes aplicações e dispositivos. A Biblioteca e as cópias de ficheiros pessoais pertencem ao percurso anterior. Consultar [o roadmap atual](docs/ROADMAP.md).
+
+
 ## Platform
 Windows desktop application, current source version 0.20.0. Electron uses a local secure custom protocol, with a loopback browser preview and an explicitly synthetic demonstration workspace alongside real functions.
 

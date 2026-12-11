@@ -1,8 +1,12 @@
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 [Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false)
-$result=[ordered]@{capturedAt=[DateTime]::UtcNow.ToString('o');boots=@();delays=@();systemEvents=@();applicationEvents=@();startup=@();storageReliability=@();memoryTests=@();notes=@();bootLogAvailable=$false}
+$result=[ordered]@{capturedAt=[DateTime]::UtcNow.ToString('o');boots=@();delays=@();systemEvents=@();applicationEvents=@();startup=@();storageReliability=@();memoryTests=@();notes=@();bootLogAvailable=$false;applicationLogAvailable=$false;systemLogAvailable=$false}
 function Fields($event){$data=@{};[xml]$xml=$event.ToXml();foreach($item in $xml.Event.EventData.Data){if($item.Name){$data[[string]$item.Name]=[string]$item.'#text'}};return $data}
+function ReadRecentEvents($filter,$limit){
+ try{return @(Get-WinEvent -FilterHashtable $filter -MaxEvents $limit -ErrorAction Stop)}
+ catch{if($_.FullyQualifiedErrorId -like 'NoMatchingEventsFound*'){return @()};throw}
+}
 function Milliseconds($data,$name){$value=0.0;if($data.ContainsKey($name) -and [double]::TryParse($data[$name],[ref]$value) -and $value -ge 0){return $value};return $null}
 $channel='Microsoft-Windows-Diagnostics-Performance/Operational'
 try{
@@ -18,11 +22,13 @@ try{
  }
 }catch{$result.notes+='Nao foi possivel ler o registo de desempenho do arranque nesta conta.'}
 try{
- $events=@(Get-WinEvent -FilterHashtable @{LogName='System';Level=@(1,2,3);StartTime=(Get-Date).AddDays(-7)} -MaxEvents 150 -ErrorAction SilentlyContinue)
- $result.systemEvents=@($events | Where-Object {$_.ProviderName -match 'disk|storahci|stornvme|Ntfs|WHEA|Kernel-Power'} | Select-Object -First 30 | ForEach-Object {@{at=$_.TimeCreated.ToUniversalTime().ToString('o');id=$_.Id;provider=$_.ProviderName;level=[int]$_.Level}})
+ $events=@(ReadRecentEvents @{LogName='System';Level=@(1,2,3);StartTime=(Get-Date).AddDays(-7)} 150)
+ $result.systemLogAvailable=$true
+ $result.systemEvents=@($events | Where-Object {$_.ProviderName -match 'disk|storahci|stornvme|Ntfs|WHEA|Kernel-Power|Kernel-PnP|DriverFrameworks|BTH|Display|NDIS|WLAN'} | Select-Object -First 30 | ForEach-Object {@{at=$_.TimeCreated.ToUniversalTime().ToString('o');id=$_.Id;provider=$_.ProviderName;level=[int]$_.Level;device=$(if($_.ProviderName -eq 'Microsoft-Windows-Kernel-PnP'){$data=Fields $_; $data['DeviceInstanceId']}else{$null})}})
 }catch{$result.notes+='Eventos de sistema indisponiveis.'}
 try{
- $result.applicationEvents=@(Get-WinEvent -FilterHashtable @{LogName='Application';Id=@(1000,1001,1002);StartTime=(Get-Date).AddDays(-7)} -MaxEvents 30 -ErrorAction SilentlyContinue | Where-Object {$_.ProviderName -in @('Application Error','Windows Error Reporting','Application Hang')} | ForEach-Object {$d=Fields $_;@{at=$_.TimeCreated.ToUniversalTime().ToString('o');id=$_.Id;provider=$_.ProviderName;app=$d['AppName']}})
+ $result.applicationEvents=@(ReadRecentEvents @{LogName='Application';Id=@(1000,1001,1002);StartTime=(Get-Date).AddDays(-7)} 80 | Where-Object {$_.ProviderName -in @('Application Error','Windows Error Reporting','Application Hang')} | ForEach-Object {$d=Fields $_;@{at=$_.TimeCreated.ToUniversalTime().ToString('o');id=$_.Id;provider=$_.ProviderName;app=$(if($d['AppName']){$d['AppName']}elseif($d['P1'] -match '(?i)\.exe$'){$d['P1']}elseif($d['ApplicationName']){$d['ApplicationName']}else{$null})}})
+$result.applicationLogAvailable=$true
 }catch{$result.notes+='Eventos de aplicacoes indisponiveis.'}
 try{$result.startup=@(Get-CimInstance Win32_StartupCommand -OperationTimeoutSec 5|ForEach-Object {@{name=[string]$_.Name;location=[string]$_.Location}})}catch{$result.notes+='Inventario de arranque indisponivel.'}
 try{

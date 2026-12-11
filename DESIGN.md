@@ -111,12 +111,6 @@ typography:
   workspace-title:
     fontFamily: "Manrope, sans-serif"
     fontSize: "21px"
-  catalog-count:
-    fontFamily: "Inter, sans-serif"
-    fontSize: "35px"
-    fontWeight: 500
-    lineHeight: 1.1
-    letterSpacing: "-.06em"
 rounded:
   control: "7px"
   tab: "6px"
@@ -172,9 +166,9 @@ The user rejected excessive cards, text, buttons and duplicate top navigation, t
 - Retained radial storage geometry and dimensional folders.
 - A persistent accent shared by actions, charts and Pulse.
 
-Source authority: `index.html` loads `interactions.css` after `pages.css` and `workbench.css`. Direct workspace behavior lives in `protection-desk.js`, `library-inspector.js`, `app-catalog.js`, `history-explorer.js` and `workspace-input.js`, integrated through `local.js`; measured tools remain in their dedicated modules. `package.json` declares 0.20.0. The current contract is `.impeccable/direct-workspaces-20261022.md`. Earlier Orbit research remains historical; no reference source/assets were copied or executed.
+Source authority: `index.html` loads `interactions.css` after `pages.css` and `workbench.css`. `workspace-model.js` defines the desktop menu. `app-catalog.js` and `symptom-investigation.js` implement the app and symptom workspaces. `protection-desk.js`, `library-inspector.js`, `history-explorer.js` and `workspace-input.js` remain integrated through `local.js`. `package.json` declares 0.20.0. The direction contract is `.impeccable/direct-workspaces-20261022.md`. Earlier Orbit research remains historical; no reference source/assets were copied or executed.
 
-Evidence remains source-level. The 0.20 reviewer records five fixes resolved: stale plan revision, completion matched to source and destination, keyboard focus, picker pagination and persistence warning. Syntax and HTTP delivery checks passed as reported by the implementation session. One mechanical detector pass raised advisory fonts/type/radius drift against stale documentation; it is not a clean visual approval. The only supplied screenshot predates this revision. Browser renderer/security restrictions persist; no current screenshots, visual approval or DPI/keyboard/motion runtime verification are available. No copy/restore/install cycle was exercised.
+Evidence for the apps and symptom workspaces is source-level. The October 0.20 review recorded five fixes for stale plan revision, completion matched to source and destination, keyboard focus, picker pagination and persistence warnings. That implementation session reported passing syntax and HTTP delivery checks and detector advisories for fonts, type and radii. Its supplied screenshot predates those fixes. Visual acceptance, DPI, keyboard and motion remain unverified in the current revision. The October review recorded no exercised copy, restore or installation cycle.
 
 ## Colors
 
@@ -196,7 +190,7 @@ Manrope supplies UI, headings, dialogs, assistant and Pulse; Inter supplies meas
 
 Page headings use the headline role, reducing to 25px at the narrow window breakpoint. Section headings use the title role. Supporting copy is generally 11–12px; base body is 13px. Measurements distinguish radial center (31px), resources (15px) and capacity facts (13px), with tabular numerals where specified. Do not restore Inter across all UI or the former Segoe-only system.
 
-Direct workspaces scope compact labels to 9–12px, 11px list rows, 10px paths and 9px Inter metadata; the narrow connection label reaches 8px. Detail headings are 21px, copy progress 22px Inter, software count 35px Inter and maintenance readings 39px Inter. The software empty-state monogram is decorative at 54px; theme miniature labels are 8px. These source exceptions do not replace the 13px body scale. Existing Storage/Diagnostics, Formatar and boot measurements retain their task scales.
+Direct workspaces scope compact labels to 9–12px, with 11px file rows, 10px paths and 9px Inter file metadata. The narrow connection label reaches 8px. Detail headings are 21px, copy progress 22px Inter and maintenance readings 39px Inter. Theme miniature labels are 8px. Apps and symptom investigation use 13px supporting copy and flat list rows, with 12px secondary text in evidence rows. Existing Storage, Formatar and boot measurements retain their task scales.
 
 ## Layout
 
@@ -209,6 +203,8 @@ The summary places radial chart and volume facts beside a 210px resource column,
 **The Single Navigation Rule.** Sidebar navigation owns global movement; page headings own genuine task actions. Do not restore duplicate toolbar navigation or repeated inner refresh, add-folder and assistant buttons.
 
 The direct Protection workspace pairs flexible source/destination content with a 260px sticky review rail at 32px gap; the transfer connection is 85px wide. Library contents use a 230px detail column and 24px gap; software uses 270px and 30px; maintenance uses a 270px findings column and 35px gap. At 1000px container width columns narrow; at 760px Protection and maintenance stack, while Library/software retain compact details; at 500px their details stack too. Protection picker/list maximum heights are 240px, Library 350px and software 540px (320px narrow). Settings compares two themes inside a 650px maximum, 220px high specimen, reducing to 200px narrow. Existing Storage, Formatar and Diagnostics layouts remain in `pages.css`. These authored rules have not been observed in the renderer.
+
+Guardadas and symptom investigation reuse the catalog grid and stack at 650px container width. The side panel divider becomes horizontal when stacked. The WinGet checkbox list scrolls above 230px.
 
 ## Elevation & Depth
 
@@ -234,6 +230,8 @@ Primary buttons pair accent and white labels; secondary buttons use paper and a 
 
 Sidebar items pair 16px icons and 12px labels in 35px rows with a paper selection marker. Utilities use smaller labels and 32px rows. Final compact-height rules (680px and below) reduce primary rows to 32px and tighten gaps. Task tabs are discreet rounded controls without the previous underline.
 
+The local main menu lists Visão geral, Armazenamento, As minhas apps, Otimizar and Diagnóstico. The `projects`, `backups` and `format` routes are outside that menu. Their implementations and historical records remain in the project.
+
 ### Radial instrument and resources
 
 The instrument has no enclosing card. Used/free sectors derive from available data, with facts alongside and snapshot resources nearby. Initial local entry requests one read-only diagnostic snapshot. Returning from demo requests one only when no report exists and nothing is busy. This starts no filesystem scan, cleanup, installation or continuous monitoring.
@@ -250,9 +248,9 @@ Tables, diagnostics, optimisation, recovery, backup review and settings share ne
 
 - **Protection:** folder and disk buttons open an inline paginated filesystem picker; followed folders also support dragging. Real preview, paths and review lead to explicit copy approval. A completed result matches both selected source and destination, while interruption, errors and persistence warnings remain explicit. Historical completion does not prove current originals are protected.
 - **Formatar:** an interactive 245 × 205px archive case opens the plan or JSON import by phase. Before/after controls lead to a paginated file browser, reviewed sequential file/folder copies, portable JSON plan and reviewed recovery. The transfer motif expresses queue activity; it is not proof of verification. Recovery creates a fresh copy through Protection, and Windows recovery opens settings without resetting/formatting.
-- **Diagnostics:** actual reported boot durations drive selectable timeline buttons and selected phase details; unread state has dashed placeholder bars and explicit explanatory copy. Resource charts expose recorded samples by pointer or keyboard. Expandable event groups, disk reliability fields and previous memory-test results retain unavailable states. Hardware buttons open Windows tools. ETW/WPR capture is not automated.
+- **Diagnostics:** Investigar uses labelled symptom and optional filter fields, an explicit evidence read and flat event or device rows with sample limits. The adjacent Próximo passo section offers symptom-specific guidance and Windows tools. Slow app opening has a manual timer. In Arranque e estabilidade, reported boot durations drive selectable timeline buttons and phase details, with explicit placeholders when unread. Resource charts expose recorded samples by pointer or keyboard. Expandable event groups, disk reliability fields and previous memory-test results retain unavailable states.
 - **Storage:** dimensional drive buttons begin an explicit scan; the hierarchical map represents measured logical size with partial-result limits. No full SpaceSniffer parity is claimed.
-- **Apps:** searchable registry inventory, publisher filter/grouping and selected version/editor detail; initials are drawn symbols, not vendor assets.
+- **As minhas apps:** Instaladas shows searchable Windows inventory, an optional Sem utilização observada filter and adjacent app details. The observation label describes what Clara saw during explicit inventory reads. Guardadas pairs reference names with recognised WinGet IDs, JSON profile actions and explicit batch review. Rever espaço lists candidate folders with actions to open their location or measure them in the storage map.
 - **History:** expandable copy timeline with actual completion filters, path/stage search, source/destination and operation limits.
 - **Settings:** labelled light/dark miniature comparison with a native keyboard-operable range slider, explicitly an appearance preview.
 - **Optimisation:** selectable findings expose measured evidence and Windows actions beside the selection; the inherited tool motif is reduced to 75px. Decorative geometry never substitutes for measured results.

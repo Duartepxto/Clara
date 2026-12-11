@@ -1,9 +1,26 @@
 # Novidades
 
-## Em desenvolvimento
+Português · [English](CHANGELOG.en.md)
 
-- Despacho das ações do Pulse pelo tipo e identificador da operação. Para WinGet, interrompe o lote depois da aplicação atual.
-- Documentação de entrada, roadmap e workflows Windows para validação e compilação de candidatos.
+## 0.24.0
+
+- Observação opcional de processos, histórico local, filtro de aplicações a rever e ordenação pelo tamanho indicado pelo instalador.
+
+## 0.23.0
+
+- Área Drivers com pesquisa do Windows Update, correspondências por ID, contexto do dispositivo e referência para comparar após reiniciar.
+
+## 0.22.0
+
+- Perfis de otimização com revisão das definições, confirmação nativa e reversão pelo histórico.
+- Diagnóstico de dispositivos inclui instalações recentes registadas no SetupAPI.
+
+## 0.21.0
+
+- Seleção de temporários do utilizador com revisão, confirmação nativa e envio para a Reciclagem.
+- As minhas apps reúne inventário, revisão de espaço, perfis portáteis e lotes WinGet. Sugere pacotes por nome para confirmação e recupera o registo do último lote após interrupção.
+- Diagnóstico por sintomas reúne eventos, estado de dispositivos e medição manual do tempo de abertura.
+- O Pulse encaminha o pedido de paragem para a operação apresentada. No WinGet, para após o instalador atual.
 
 ## 0.20.0
 

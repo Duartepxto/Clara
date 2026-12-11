@@ -1,20 +1,25 @@
 <p align="center"><img src="assets/clara-mark.svg" width="64" alt=""></p>
 
 <h1 align="center">Clara</h1>
-<p align="center">Conhece o teu PC. Guarda o que importa. Prepara um novo começo.</p>
+<p align="center">Investiga falhas, revê o espaço e prepara as tuas aplicações.</p>
+<p align="center">Português · <a href="README.en.md">English</a></p>
 <p align="center"><a href="#o-que-já-faz">Funcionalidades</a> · <a href="#executar-no-windows">Executar</a> · <a href="CHANGELOG.md">Novidades</a> · <a href="docs/ROADMAP.md">Roadmap</a></p>
 
-A Clara é uma aplicação desktop para Windows. Junta diagnóstico, armazenamento, inventário de aplicações e cópias verificadas para preparar uma reinstalação com os teus ficheiros e uma lista do que queres recuperar.
+A Clara é uma aplicação desktop para Windows. Junta diagnóstico por sintomas, armazenamento, revisão de aplicações e uma lista portátil para reinstalar software.
+
+A versão de desenvolvimento atual é a **0.24.0**.
 
 ## O que já faz
 
 | Área | O que podes fazer |
 | --- | --- |
 | Armazenamento | Explorar o espaço por pasta e disco num mapa de tamanhos. As leituras parciais são assinaladas. |
-| Biblioteca e proteção | Navegar pelas pastas acompanhadas, rever uma cópia para outro disco físico e comparar o conteúdo com SHA-256. |
-| Formatar | Escolher ficheiros, exportar um plano de reinstalação e reabrir o plano para localizar cópias e recuperar aplicações compatíveis via WinGet. A reinstalação é feita pelo Windows. |
-| Diagnóstico e recursos | Consultar CPU, memória, GPU quando disponível, processos, arranque e eventos do Windows. |
-| Aplicações e histórico | Pesquisar o inventário e consultar o resultado das operações de cópia. |
+| As minhas apps | Rever o inventário e a utilização observada, ordenar por tamanho, abrir a gestão de aplicações do Windows e exportar, importar e instalar um perfil WinGet. |
+| Drivers | Consultar códigos, versões e histórico, pesquisar ofertas no Windows Update e guardar uma referência para comparar após uma alteração. |
+| Perfis de otimização | Rever alterações ao plano de energia, Modo de Jogo e atalho da Game Bar. Aplicar e reverter pela app Windows. |
+| Limpeza de temporários | Selecionar ficheiros da pasta Temp do utilizador e enviá-los para a Reciclagem com confirmação na app Windows. |
+| Revisão de espaço | Explorar pastas de programas e dados do utilizador sem correspondência exata no inventário. Medir a pasta antes de decidir. |
+| Diagnóstico e recursos | Investigar lentidão, falhas de aplicações, arranque e dispositivos. Consultar CPU, memória, GPU quando disponível e eventos do Windows. |
 
 ## Executar no Windows
 
@@ -32,7 +37,7 @@ npm start
 | `npm run check` | Validação de sintaxe JavaScript. |
 | `npm run test:maintenance` | Suite existente dos módulos de manutenção. |
 | `npm run preview` | Pré-visualização local em `http://127.0.0.1:4173`. |
-| `npm run dist:win` | Instalador e portátil em `release/craft-fey/`. |
+| `npm run dist:win -- --publish never` | Instalador e portátil em `release/craft-fey/`. |
 
 ## Desenvolvimento
 
@@ -40,4 +45,4 @@ npm start
 - [Roadmap para lançamento](docs/ROADMAP.md) e [auditoria técnica](CLARA_AUDIT.md)
 - [Changelog](CHANGELOG.md), [verificação](VERIFICATION.md) e [histórico de design](docs/historico/)
 
-As preferências e os relatórios ficam no PC. O plano JSON guarda referências às cópias e ao inventário. Para uma reinstalação, confirma que consegues abrir a cópia noutro disco. O percurso completo de recuperação ainda está em validação.
+As preferências ficam no PC. A observação de utilização é opcional e vem desligada. As leituras pontuais e a cobertura limitada servem para decidir o que rever. A revisão de pastas ajuda a investigar aplicações portáteis ou restos de instalações. A desinstalação e as alterações a drivers usam as ferramentas do Windows. A instalação e recuperação de aplicações ainda precisam de ser validadas num Windows limpo.

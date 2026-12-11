@@ -1,22 +1,31 @@
 # Roadmap da Clara
 
-A primeira versão para distribuição depende de um percurso completo de proteção e recuperação num Windows x64, com ficheiros de teste e dois discos físicos.
+Português · [English](ROADMAP.en.md)
 
-## 1. Proteção e recuperação
+A primeira versão concentra-se em manutenção de Windows, resolução de problemas, armazenamento e reinstalação de aplicações. A interface atual serve para desenvolver e validar as funcionalidades. O redesign fica para depois de fechar os fluxos.
 
-- [x] Encaminhar cada pedido de cancelamento do Pulse para a operação apresentada.
-- [ ] Distinguir cópia registada, destino acessível e conteúdo verificado novamente pelo manifesto.
-- [ ] Exercitar cópia, cancelamento e recuperação com ficheiros descartáveis, incluindo disco removido e mudança de letra.
-- [ ] Documentar o resultado de ponta a ponta e os limites de uma origem alterada durante a cópia.
+## 1. Aplicações e diagnóstico inicial
 
-## 2. Continuidade e diagnóstico
+- [x] Reunir inventário, seleção de aplicações, perfil portátil e instalação revista via WinGet.
+- [x] Rever pastas locais de aplicações e encaminhar desinstalações para o Windows.
+- [x] Investigar sintomas usando eventos recentes, inventário de dispositivos e medição manual de abertura.
+- [x] Propor correspondências por nome quando existe um pacote reconhecido pelo WinGet, com confirmação explícita.
+- [ ] Validar perfil, importação de planos antigos e reinstalação num Windows limpo.
 
-- [ ] Recuperar o estado de uma fila WinGet depois de fechar ou reabrir a aplicação.
-- [ ] Distinguir histórico vazio de histórico ilegível e preservar a informação recuperável.
-- [ ] Rever os percursos principais em Windows com escala de 100%, 125% e 150%, teclado e temas claro e escuro.
+## 2. Continuidade, limpeza e avaliação do PC
 
-## 3. Distribuição
+- [x] Recuperar o último lote WinGet ao reabrir e exigir revisão do inventário após interrupção.
+- [x] Adicionar observação opcional com cobertura por aplicação, retenção de 90 dias e filtro de candidatas a rever.
+- [ ] Validar a descoberta de candidatas com uma semana de utilização real e ajustar a cobertura se necessário.
+- [x] Rever temporários do utilizador e reciclar uma seleção com confirmação do Windows.
+- [ ] Alargar a revisão por categoria com regras próprias e validar a recuperação na Reciclagem real.
+- [x] Acrescentar perfis de otimização com alterações explícitas, confirmação e reversão onde suportada.
+- [x] Mostrar instalações registadas pelo Windows junto da evidência de falhas de dispositivos.
+- [x] Consultar ofertas de drivers no Windows Update, encaminhar para instalação no Windows e comparar leituras após uma alteração.
+- [ ] Verificar o percurso antes e depois com um dispositivo e uma atualização reais.
 
-- [ ] Validar instalador e portátil num Windows limpo, incluindo atualização e desinstalação.
-- [ ] Gerar os binários a partir da revisão candidata e guardar os hashes SHA-256.
-- [ ] Decidir a assinatura e preparar as notas da primeira release.
+## 3. Assistente e distribuição
+
+- [ ] Ligar um assistente que cite fontes oficiais e explique a evidência antes de propor ações.
+- [ ] Avaliar instalação assistida de drivers compatíveis e sincronização opcional de perfis.
+- [ ] Validar teclado, temas e escala do Windows, instalador e portátil. Preparar hashes e notas de lançamento.

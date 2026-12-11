@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-22T11:33:14.878759+00:00",
+  "generatedAt": "2026-12-11T11:23:15Z",
   "title": "Design System: Clara Craft + Fey · 0.20.0",
   "extensions": {
     "colorMeta": {
@@ -49,10 +49,6 @@
       "workspace-title": {
         "displayName": "Detail title",
         "purpose": "21px contextual headings."
-      },
-      "catalog-count": {
-        "displayName": "Inventory count",
-        "purpose": "Measured software count, distinct from the decorative 54px empty-state monogram."
       }
     },
     "shadows": [
@@ -197,6 +193,10 @@
         "value": "480px container"
       },
       {
+        "name": "saved-apps-and-investigation-stack",
+        "value": "650px container"
+      },
+      {
         "name": "direct-detail-stack",
         "value": "500px container"
       }
@@ -225,6 +225,8 @@
         "protection-desk.js",
         "library-inspector.js",
         "app-catalog.js",
+        "symptom-investigation.js",
+        "workspace-model.js",
         "history-explorer.js",
         "workspace-input.js",
         "optimization.js",
@@ -235,7 +237,7 @@
       "version": "0.20.0",
       "seed": "clara-direct-workspaces-20261022"
     },
-    "sceneScope": "Operate; Windows desktop only, code-led without an approved comp. Direct source/content/destination/review workspace, user-followed folder inspector, registry software details, copy timeline, measured findings, recorded resource samples and selected boot. Appearance miniature is labelled as a preview. No invented local folders or measurements. Existing archive/storage geometry remains; oversized Protection shield is superseded. Reduced-motion preference parity remains unestablished.",
+    "sceneScope": "Operate, Windows desktop only, source-derived. As minhas apps uses Instaladas, Guardadas and Rever espaço. Diagnóstico starts with Investigar, reusing labelled fields, flat evidence rows and the catalog detail panel for next steps. The local main menu omits projects, backups and format. The prior implementations and historical records remain in the project.",
     "pulse": {
       "position": "bottom right; 24px right, 40px bottom",
       "terminalDismiss": "4000ms; error 8000ms",
@@ -277,7 +279,7 @@
   ],
   "narrative": {
     "northStar": "Craft + Fey",
-    "overview": "Paper and graphite with labelled navigation, dimensional folders and real radial charts, extended by direct working surfaces in 0.20.0. Real contents, software, copy records and measured samples carry interaction. Source records are not visual approval.",
+    "overview": "Paper and graphite with labelled navigation, dimensional folders and real radial charts. Apps and symptom investigation carry the existing input, list and detail patterns forward. Visual acceptance for the current revision remains unverified.",
     "keyCharacteristics": [
       "Manrope UI and Inter measurements",
       "Small icons with visible labels",
@@ -309,7 +311,7 @@
       "Don't invent local folders, health scores or resource samples."
     ],
     "reviewDisposition": {
-      "scope": "0.20.0 source documentation",
+      "scope": "Historical October 2026 review of 0.20.0 source",
       "verdict": "Five source fixes resolved: stale plan revision, completion source/destination matching, keyboard focus, picker pagination and persistence warning. No visual or end-to-end approval.",
       "evidence": [
         "Source-derived design extraction",

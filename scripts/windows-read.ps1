@@ -1,4 +1,4 @@
-param([ValidateSet('diagnostics','apps','processes','startup')][string]$Kind='diagnostics')
+param([ValidateSet('diagnostics','apps','processes','startup','devices','driver-updates','app-usage')][string]$Kind='diagnostics')
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 [Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false)
@@ -12,10 +12,56 @@ if($Kind -eq 'startup'){
  @{capturedAt=[DateTime]::UtcNow.ToString('o');items=$items;note='Startup entries reported by Win32_StartupCommand; not a complete inventory of services, scheduled tasks or disabled entries.'}|ConvertTo-Json -Depth 5 -Compress
  exit
 }
+if($Kind -eq 'driver-updates'){
+ $session=New-Object -ComObject Microsoft.Update.Session
+ $session.ClientApplicationID='Clara driver review'
+ $searcher=$session.CreateUpdateSearcher()
+ $searcher.Online=$true
+ $result=$searcher.Search("IsInstalled=0 and IsHidden=0 and Type='Driver'")
+ $status=[int]$result.ResultCode
+ if($status -notin @(2,3)){throw 'Windows Update search did not complete.'}
+ $offers=@(for($i=0;$i -lt [Math]::Min(100,$result.Updates.Count);$i++){
+  $update=$result.Updates.Item($i)
+  $hardware='';$provider='';$model='';$driverDate=$null
+  try{$hardware=[string]$update.DriverHardwareID}catch{}
+  try{$provider=[string]$update.DriverProvider}catch{}
+  try{$model=[string]$update.DriverModel}catch{}
+  try{if($update.DriverVerDate){$driverDate=([DateTime]$update.DriverVerDate).ToString('yyyy-MM-dd')}}catch{}
+  @{id=[string]$update.Identity.UpdateID;revision=[int]$update.Identity.RevisionNumber;title=[string]$update.Title;hardwareId=$hardware;provider=$provider;model=$model;date=$driverDate;optional=[bool]$update.BrowseOnly}
+ })
+ @{capturedAt=[DateTime]::UtcNow.ToString('o');offers=$offers;partial=($status -eq 3 -or $result.Updates.Count -gt 100)}|ConvertTo-Json -Depth 6 -Compress
+ exit
+}
+if($Kind -eq 'devices'){
+ $computer=$null
+ try{$system=Get-CimInstance Win32_ComputerSystem -OperationTimeoutSec 6;$computer=@{manufacturer=[string]$system.Manufacturer;model=[string]$system.Model}}catch{}
+ $drivers=@{}
+ try{
+  Get-CimInstance Win32_PnPSignedDriver -OperationTimeoutSec 12 | ForEach-Object {
+   if($_.DeviceID){$drivers[$_.DeviceID]=@{version=[string]$_.DriverVersion;provider=[string]$_.DriverProviderName;inf=[string]$_.InfName;signed=$_.IsSigned;date=$(if($_.DriverDate -is [DateTime]){$_.DriverDate.ToString('yyyy-MM-dd')}else{$null})}}
+  }
+ }catch{}
+ $devices=@(Get-CimInstance Win32_PnPEntity -OperationTimeoutSec 12 | Where-Object {$_.Present -ne $false -and $_.Name} | ForEach-Object {
+  $driver=$null
+  if($_.DeviceID){$driver=$drivers[$_.DeviceID]}
+  @{name=[string]$_.Name;class=[string]$_.PNPClass;code=$_.ConfigManagerErrorCode;deviceId=[string]$_.DeviceID;manufacturer=[string]$_.Manufacturer;hardwareIds=@($_.HardwareID|Where-Object {$_}|Select-Object -First 16);compatibleIds=@($_.CompatibleID|Where-Object {$_}|Select-Object -First 16);driver=$driver}
+ } | Sort-Object @{Expression={if($_.code -and $_.code -ne 0){0}else{1}}},name)
+ @{capturedAt=[DateTime]::UtcNow.ToString('o');items=@($devices|Select-Object -First 500);partial=($devices.Count -gt 500);computer=$computer}|ConvertTo-Json -Depth 6 -Compress
+ exit
+}
+function Get-SessionPaths {
+ $sessionId=[System.Diagnostics.Process]::GetCurrentProcess().SessionId
+ return @(Get-Process -ErrorAction SilentlyContinue | ForEach-Object {try {if($_.SessionId -eq $sessionId -and $_.Path){[string]$_.Path}}catch{}} | Sort-Object -Unique)
+}
+if($Kind -eq 'app-usage'){
+ @{runningPaths=@(Get-SessionPaths)}|ConvertTo-Json -Depth 3 -Compress
+ exit
+}
 if($Kind -eq 'apps'){
  $keys=@('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*','HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*')
- $apps=@(Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object {$_.DisplayName -and $_.SystemComponent -ne 1} | ForEach-Object {[pscustomobject]@{name=[string]$_.DisplayName;version=[string]$_.DisplayVersion;publisher=[string]$_.Publisher}} | Sort-Object name,version -Unique)
- @{capturedAt=[DateTime]::UtcNow.ToString('o');source='Windows uninstall registry';apps=$apps;note='Desktop applications registered for this user and machine. Store and portable applications may be absent.'}|ConvertTo-Json -Depth 5 -Compress
+ $apps=@(Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object {$_.DisplayName -and $_.SystemComponent -ne 1} | ForEach-Object {[pscustomobject]@{name=[string]$_.DisplayName;version=[string]$_.DisplayVersion;publisher=[string]$_.Publisher;location=([string]$_.InstallLocation).Trim().Trim([char]34);estimatedBytes=if($_.EstimatedSize -is [ValueType] -and [double]$_.EstimatedSize -gt 0){[double]$_.EstimatedSize*1024}else{$null}}} | Sort-Object name,version -Unique)
+ $running=@(Get-SessionPaths)
+ @{capturedAt=[DateTime]::UtcNow.ToString('o');source='Windows uninstall registry';apps=$apps;runningPaths=$running;note='Desktop applications registered for this user and machine. Store and portable applications may be absent.'}|ConvertTo-Json -Depth 5 -Compress
  exit
 }
 $result=[ordered]@{capturedAt=[DateTime]::UtcNow.ToString('o');os=$null;cpu=$null;memory=$null;volumes=@();physicalDisks=@();rebootPending=$null;notes=@()}
