@@ -5,7 +5,7 @@
 <p align="center"><a href="README.md">Português</a> · English</p>
 <p align="center"><a href="#features">Features</a> · <a href="#run-on-windows">Run</a> · <a href="CHANGELOG.en.md">Changelog</a> · <a href="docs/ROADMAP.en.md">Roadmap</a></p>
 
-Clara is a Windows desktop app for troubleshooting, storage analysis, app review, and keeping a portable list of software to reinstall. The current development version is **0.24.0**.
+Clara is a Windows desktop app for troubleshooting, storage analysis, app review, and keeping a portable list of software to reinstall. The current development version is **0.25.0**.
 
 ## Features
 
@@ -17,6 +17,7 @@ Clara is a Windows desktop app for troubleshooting, storage analysis, app review
 | Optimization profiles | Review proposed changes to the power plan, Game Mode, and the controller shortcut for Game Bar. Apply and undo changes in the Windows app. |
 | Temporary files | Select files from your Windows user Temp folder and send them to the Recycle Bin after native confirmation. |
 | Space review | Inspect program and app data folders without an exact inventory match. Measure a folder before deciding what to do with it. |
+| Assistant | Prepare a request with selected evidence, save a local case, and copy or export Markdown to use in Codex. |
 | Troubleshooting and resources | Investigate slow app launches, crashes, boot delays, and device problems. Inspect CPU, memory, GPU where available, and Windows events. |
 
 ## Run on Windows

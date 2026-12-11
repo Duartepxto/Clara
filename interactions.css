@@ -137,3 +137,17 @@ body.desktop-workspace .clara-notch .notch-shell{margin-left:auto;margin-right:0
 .driver-desk .catalog-detail .btn{margin:8px 8px 0 0}
 .driver-desk .optimization-record,.driver-desk .catalog-detail>section{margin-top:14px}
 .driver-desk .optimization-record li,.driver-desk .catalog-detail dt,.driver-desk .catalog-detail dd{overflow-wrap:anywhere}
+
+body.desktop-workspace #assistant-handoff-form{padding:0;background:transparent;border:0}
+body.desktop-workspace #assistant-handoff-form>label{margin-top:12px}
+body.desktop-workspace #assistant-handoff-form>.assistant-context{display:block;margin:12px 0}
+#assistant-handoff-form fieldset{border:0;min-width:0;margin:0;padding:0}
+#assistant-handoff-form legend{font-size:12px;margin-bottom:8px}
+#assistant-handoff-form fieldset label{font-size:12px;margin:6px 0}
+#assistant-handoff-form textarea,#assistant-prompt{width:100%;margin:0}
+#assistant-prompt{background:var(--stage);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical;min-height:110px}
+#assistant-review{margin:20px 0}
+#assistant-review>div{display:flex;flex-wrap:wrap;gap:8px;margin:9px 0}
+#assistant-review p,#assistant-status,#assistant-cases,#assistant-references{font-size:12px;line-height:1.55}
+#assistant-references{margin:12px 0}
+#assistant-status,#assistant-review p{color:var(--muted)}

@@ -26,6 +26,7 @@ The first release focuses on Windows maintenance, troubleshooting, storage, and 
 
 ## 3. Assistant and release
 
+- [x] Prepare, review and save reports to share with Codex from Troubleshooting and Drivers.
 - [ ] Connect an assistant that cites official sources and explains evidence before proposing actions.
 - [ ] Evaluate assisted installation for compatible drivers and optional profile sync.
 - [ ] Validate keyboard use, themes, Windows scaling, the installer, and the portable build. Prepare checksums and release notes.

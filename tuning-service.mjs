@@ -1,3 +1,4 @@
+import {setTimeout as delay} from 'node:timers/promises';
 import {randomUUID} from 'node:crypto';
 import {mkdir,readFile,rename,unlink,writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -50,7 +51,13 @@ export function createTuningService({dataDir,adapters,confirm,now=Date.now}){
   const temporary=journal+'.'+randomUUID()+'.tmp';
   try{
    await writeFile(temporary,JSON.stringify({version:1,batches}),{flag:'wx',flush:true});
-   await rename(temporary,journal);
+   for(let attempt=0;;attempt++){
+    try{await rename(temporary,journal);break;}
+    catch(err){
+     if(attempt>=3||!['EPERM','EACCES','EBUSY'].includes(err.code))throw err;
+     await delay(20*2**attempt);
+    }
+   }
   }catch{throw error('Não foi possível guardar o histórico. Consulta o estado atual antes de repetir.');}
   finally{await unlink(temporary).catch(()=>{});}
  }

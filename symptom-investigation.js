@@ -1,3 +1,5 @@
+import {symptomEvidence} from './assistant-context.js';
+
 const kinds={
  slow:{label:'Uma aplicação demora a abrir',next:'Mede quanto tempo demora a ficar utilizável. Compara após uma alteração de cada vez.'},
  crash:{label:'Uma aplicação fecha ou bloqueia',next:'Confirma a hora em que aconteceu e compara-a com os eventos recolhidos. Se for no browser, procura pelo nome do browser e anota o código de erro apresentado.'},
@@ -70,7 +72,7 @@ export function createSymptomInvestigation({icon,esc,request,getRoute,render,onR
   ${error?`<p role="alert" class="local-error">${esc(error)}</p>`:''}${readings()}${deviceEvidence()}${driverChanges()}</section>
   <aside class="catalog-detail"><h2>Próximo passo</h2><p>${kinds[kind].next}</p>${kind==='slow'||kind==='boot'?`<button type="button" class="text-action" data-desktop="symptom-next" data-id="${kind}">${kind==='slow'?'Ver utilização de recursos':'Abrir arranque e estabilidade'} ${icon('arrow')}</button>`:target?`<a href="#${target}" class="text-action">${kind==='crash'?'Abrir As minhas apps':'Rever otimização'} ${icon('arrow')}</a>`:''}
   ${kind==='device'?'<button type="button" class="btn btn-secondary" data-desktop="open-drivers">Rever drivers e atualizações</button>':''}
-  <button type="button" class="text-action" data-symptom="reliability">Abrir histórico de fiabilidade</button>${toolError?`<p role="alert">${esc(toolError)}</p>`:''}${stopwatch()}</aside></div>`;
+  <button type="button" class="text-action" data-desktop="assistant-context" data-question="${esc(kinds[kind].label+(query.trim()?' — '+query.trim():'')+'. Ajuda-me a investigar.')}">Preparar pergunta para o Codex</button><button type="button" class="text-action" data-symptom="reliability">Abrir histórico de fiabilidade</button>${toolError?`<p role="alert">${esc(toolError)}</p>`:''}${stopwatch()}</aside></div>`;
  }
  document.addEventListener('change',event=>{if(event.target.id==='symptom-kind'&&Object.hasOwn(kinds,event.target.value)){kind=event.target.value;query='';timer=null;draw();}});
  document.addEventListener('input',event=>{if(event.target.id==='symptom-query')query=event.target.value;});
@@ -99,5 +101,5 @@ export function createSymptomInvestigation({icon,esc,request,getRoute,render,onR
   }else return;
   draw();
  });
- return {page};
+ return {page,assistantEvidence:()=>report||devices||measurements.length?symptomEvidence({kind,label:kinds[kind].label,report,devices,query,measurements}):null};
 }

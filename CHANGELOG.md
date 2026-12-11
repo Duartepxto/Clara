@@ -2,6 +2,11 @@
 
 Português · [English](CHANGELOG.en.md)
 
+## 0.25.0
+
+- Assistente com seleção de evidência, revisão do texto, casos locais e exportação para o Codex.
+- O histórico de otimização volta a tentar gravar após um bloqueio temporário no Windows.
+
 ## 0.24.0
 
 - Observação opcional de processos, histórico local, filtro de aplicações a rever e ordenação pelo tamanho indicado pelo instalador.

@@ -26,6 +26,7 @@ A primeira versão concentra-se em manutenção de Windows, resolução de probl
 
 ## 3. Assistente e distribuição
 
+- [x] Preparar, rever e guardar relatórios para partilhar com o Codex a partir do Diagnóstico e Drivers.
 - [ ] Ligar um assistente que cite fontes oficiais e explique a evidência antes de propor ações.
 - [ ] Avaliar instalação assistida de drivers compatíveis e sincronização opcional de perfis.
 - [ ] Validar teclado, temas e escala do Windows, instalador e portátil. Preparar hashes e notas de lançamento.

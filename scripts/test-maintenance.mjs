@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {promises as fs} from 'node:fs';
 import path from 'node:path';
+import {makeHandoff,systemEvidence,symptomEvidence,deviceEvidence} from '../assistant-context.js';
 import {uniqueAppLocations,recordUsage,summarizeUsage} from '../app-usage-model.js';
 import {createAppUsageService} from '../app-usage-service.mjs';
 import {associateDriverOffers,compareDeviceReadings} from '../driver-evidence.js';
@@ -259,4 +260,18 @@ test('app observation defaults to off and persists opt-in and history reset',asy
  assert.equal((await retry.status()).usage.unreadable,true);
  await assert.rejects(retry.configure(true));
  assert.equal((await retry.clear()).usage.unreadable,false);
+});
+
+test('assistant handoff includes selected evidence and excludes paths and device instance IDs',()=>{
+ const capturedAt='2026-12-11T12:00:00Z';
+ const system=systemEvidence({capturedAt,os:{name:'Windows',build:'26000',user:'PersonalUser'},volumes:[{drive:'C:',name:'PrivateName',freeBytes:1024**3,totalBytes:2*1024**3}],folder:'C:\\Private'});
+ const symptom=symptomEvidence({kind:'slow',label:'Lento',query:'Discord',report:{capturedAt,applicationEvents:[{app:'Discord.exe',id:1000,provider:'Application Error',message:'C:\\Private'}]},measurements:[{name:'Discord',seconds:8}]});
+ const device=deviceEvidence({device:{deviceId:'USB\\unique-serial',name:'Device',hardwareIds:['unique-serial'],code:10},inventory:{capturedAt,installLog:{items:[{deviceId:'USB\\unique-serial',at:'2026/12/11 12:00:00',status:'SUCCESS'}]}}});
+ const input={question:'Revê o PC',notes:'Reiniciei',route:'diagnostics',system,symptom,device};
+ const minimal=makeHandoff({...input,include:{}});
+ assert.ok(!minimal.includes('cpuPercentagem')&&!minimal.includes('Application Error'));
+ assert.throws(()=>makeHandoff({...input,question:' ',include:{}}));
+ const reviewed=makeHandoff({...input,include:{system:true,symptom:true,device:true}});
+ assert.ok(['Application Error','medicoesManuaisSegundos','SUCCESS','Reiniciei'].every(value=>reviewed.includes(value)));
+ assert.ok(['PersonalUser','PrivateName','Private','unique-serial'].every(value=>!reviewed.includes(value)));
 });

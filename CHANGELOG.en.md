@@ -2,6 +2,11 @@
 
 [Português](CHANGELOG.md) · English
 
+## 0.25.0
+
+- Assistant with evidence selection, prompt review, local cases, and export for Codex.
+- Optimization history retries writes after a temporary Windows file lock.
+
 ## 0.24.0
 
 - Optional process observation, local history, a filter for apps to review, and sorting by installer-reported size.

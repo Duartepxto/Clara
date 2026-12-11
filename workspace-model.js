@@ -11,11 +11,5 @@ export const routeLabel = route => sectionFor(route)?.label || ({history:'Histó
 
 /** @typedef {{phase:'idle'|'running'|'complete'|'cancelled'|'error',pct:number,source?:string,target?:string}} Operation */
 /** @typedef {{source:string,name:string,type:string,backed:boolean}} TrackedFolder */
-// Diagnostic snapshots, reviewed copy plans and operations remain owned by local.js.
+// Diagnostic snapshots and operations remain owned by local.js.
 // Demo adapters never feed native measurements or verification state.
-export function snapshotContext(snapshot,route){
- const report=snapshot.report;
- return {area:routeLabel(route),capturedAt:report?.capturedAt||null,
-  computer:report?{os:report.os?.name,cpuPercent:report.cpu?.loadPercent,memory:report.memory,volumes:report.volumes}:null,
-  folder:snapshot.selectedFolder||null,verifiedCopies:snapshot.verified||0};
-}

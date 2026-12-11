@@ -1,3 +1,4 @@
+import {deviceEvidence} from './assistant-context.js';
 import {associateDriverOffers,compareDeviceReadings} from './driver-evidence.js';
 
 const BASELINE_KEY='clara-driver-reference-v1';
@@ -68,7 +69,7 @@ export function createDriverDesk({icon,esc,request,getRoute,render}){
   return `<h2>${esc(device.name)}</h2><dl><div><dt>Estado reportado</dt><dd>${esc(reported(device))}</dd></div><div><dt>Driver instalado</dt><dd>${driver?.version?esc(driver.version):'Versão indisponível'}${driver?.provider?' · '+esc(driver.provider):''}</dd></div><div><dt>Data do driver</dt><dd>${driver?.date?esc(driver.date):'Indisponível'}</dd></div><div><dt>Pacote INF</dt><dd>${driver?.inf?esc(driver.inf):'Indisponível'}</dd></div></dl>
   <h3>O que podes verificar</h3><p>${esc(next)}</p>${button('Guardar leitura para comparar','baseline')}${button('Copiar dados de suporte','copy')}
   ${inventory.installLog?.available?`<details class="optimization-record"><summary>Instalações registadas · ${installations.length}</summary>${installations.length?`<ul class="apps-list">${installations.map(row=>`<li><span><strong>${esc(row.at)}</strong><small>${esc(row.status)}${row.inf?' · '+esc(row.inf):''}</small></span></li>`).join('')}</ul>`:'<p>Sem entradas correspondentes na parte do registo consultada.</p>'}</details>`:'<p class="native-read-note">Registo de instalações indisponível nesta leitura.</p>'}
-  ${showOffers(device)}${observation(device)}`;
+  <button type="button" class="text-action" data-desktop="assistant-context" data-question="${esc('Ajuda-me a rever o estado do dispositivo '+device.name+'.')}">Preparar pergunta para o Codex</button>${showOffers(device)}${observation(device)}`;
  }
  function allOffers(){
   if(!offers)return '';
@@ -147,5 +148,5 @@ export function createDriverDesk({icon,esc,request,getRoute,render}){
   const target=event.target.closest('[data-driver]');
   if(target&&!target.disabled&&!busy&&active())void doAction(target.dataset.driver,Number(target.dataset.id));
  });
- return {page};
+ return {page,assistantEvidence:()=>deviceEvidence({device:current(),inventory,updates:offers})};
 }
