@@ -1,5 +1,6 @@
 import {createEnvironment,validateEnvironment,mergeEnvironmentFolders,missingApplications,libraryEntries} from './environment-profile.js';
 import {createOptimization} from './optimization.js';
+import {createGuidedCare} from './guided-care.js';
 import {motion} from './motion.js';
 import {storageExplorer} from './storage-view.js';
 import {createLiveMonitor} from './live-monitor.js';
@@ -16,8 +17,8 @@ export function createLocal(api){
  const {icon,esc,btn}=api;
  let mode=localStorage.getItem('clara-workspace')||'local',report=null,inventory=null,history=[],verifiedCopies=[],plan=null,job=null,busy='',error='',session=null,poll=null,draft={source:'',destination:''};
  let volumeDrive='',spaceSelection='used',selectedFolder='',processes=null,startup=null,scanJob=null,scanPath='',scanSelected='',scanTimer=null,pendingEnvironment=null,packageJob=null,packageTimer=null,pendingPackages=[],removedFolder=null;let scanBusy=false;let draftRevision=0;
- const allowed=new Set(['overview','resources','storage','diagnostics','projects','backups','apps','history','settings','cleanup','format']);
- const titles={overview:'Visão geral',resources:'Recursos',storage:'Armazenamento',diagnostics:'Diagnóstico',projects:'Biblioteca',backups:'Proteção',apps:'As minhas apps',history:'Histórico',settings:'Definições',cleanup:'Otimizar',format:'Formatar'};
+ const allowed=new Set(['care','overview','resources','storage','diagnostics','projects','backups','apps','history','settings','cleanup','format']);
+ const titles={care:'Otimizar tudo',overview:'Visão geral',resources:'Recursos',storage:'Armazenamento',diagnostics:'Diagnóstico',projects:'Biblioteca',backups:'Proteção',apps:'As minhas apps',history:'Histórico',settings:'Definições',cleanup:'Ferramentas',format:'Formatar'};
  const bytes=n=>n==null?'Indisponível':new Intl.NumberFormat('pt-PT',{maximumFractionDigits:1}).format(n/1024**3)+' GB';
  const when=value=>value?new Date(value).toLocaleString('pt-PT'):'Ainda não verificado';
  const real=()=>mode==='local';
@@ -32,6 +33,7 @@ export function createLocal(api){
  const historyExplorer=createHistoryExplorer({icon,esc,records:()=>history,request,render:redraw,getRoute:api.getRoute,notify:api.notify});
  const count=()=>history.filter(h=>h.phase==='complete').length;
  const optimization=createOptimization({icon,esc,request,download,getRoute:api.getRoute,render:redraw,navigate:api.navigate,notify:api.notify,revealStorage:api.revealStorage,isReal:real,acceptReadings(result){if(result.report)report=result.report;if(result.processes)processes=result.processes;if(result.startup)startup=result.startup;api.refreshNotch()}});
+ const guidedCare=createGuidedCare({icon,esc,request,render:redraw,getRoute:api.getRoute,notify:api.notify,navigate:api.navigate,acceptReadings(result){if(result.report)report=result.report;if(result.processes)processes=result.processes;if(result.startup)startup=result.startup;api.refreshNotch()}});
  const accents=['ink','graphite','sage','coral','iris','ocean'];
  let appearance='ink';try{const saved=localStorage.getItem('clara-visual-accent')||localStorage.getItem('clara-accent');if(accents.includes(saved))appearance=saved}catch{}
  function palette(value){if(accents.includes(value))appearance=value;document.body.dataset.accent=appearance;}
@@ -100,7 +102,7 @@ export function createLocal(api){
   if(report?.physicalDisks?.some(disk=>['Warning','Unhealthy'].includes(disk.health)))alerts.push(['readings','Estado de um disco por rever','Consulta as leituras do Windows.']);
   const complete=report?.volumes?.length>0&&report.volumes.every(v=>v.totalBytes>0&&Number.isFinite(v.freeBytes))&&report?.physicalDisks?.length>0&&report.physicalDisks.every(disk=>disk.health==='Healthy')&&report.rebootPending===false;
   const status=complete?'Sem avisos de espaço, discos ou reinício.':report?'Algumas leituras de espaço, discos ou reinício estão indisponíveis.':error?'Não foi possível ler o estado do Windows.':'A aguardar a leitura do Windows.';
-  return `<div class="page-heading overview-heading"><div><h1>Visão geral</h1><p>O estado do teu PC, em direto.</p></div></div>`+errorBox()+monitor.summary()+`
+  return `<div class="page-heading overview-heading"><div><h1>Visão geral</h1><p>O estado do teu PC, em direto.</p></div></div>`+errorBox()+`<a class="care-banner" href="#care"><span class="care-banner-icon" aria-hidden="true">${icon('bolt')}</span><span class="care-banner-text"><strong>O PC está lento?</strong><small>Analisar, limpar e arrumar em 4 passos simples.</small></span><span class="btn btn-primary">Otimizar tudo ${icon('chevron')}</span></a>`+monitor.summary()+`
    <div class="overview-workspace">${monitor.processPanel(true)}<div class="overview-context">
    <section class="overview-panel overview-attention"><header class="overview-panel-header"><h2>Precisa de atenção</h2>${alerts.length?`<span class="overview-alert-count">${alerts.length}</span>`:''}${action(busy==='diagnose'?'A ler…':'Atualizar leitura','diagnose-home','quiet','refresh',busy?'disabled':'')}</header>${alerts.length?alerts.map(([id,label,detail])=>`<button type="button" data-desktop="open-attention" data-id="${id}"><i aria-hidden="true"></i><span><strong>${esc(label)}</strong><small>${esc(detail)}</small></span>${icon('chevron')}</button>`).join(''):`<p>${status}</p>`}</section>
    <section class="overview-panel overview-pc"><header class="overview-panel-header"><h2>Este PC</h2></header><dl><div><dt>Windows</dt><dd>${esc(report?.os?.name||'—')}</dd></div><div><dt>Processador</dt><dd data-overview-cpu>${esc(report?.cpu?.name||'—')}</dd></div><div><dt>Memória</dt><dd data-overview-memory>${report?.memory?bytes(report.memory.totalBytes):'—'}</dd></div><div><dt>Gráfica</dt><dd data-overview-gpu>—</dd></div><div><dt>Última leitura</dt><dd data-overview-time>${report?.capturedAt?when(report.capturedAt):'—'}</dd></div></dl></section></div></div>`;
@@ -156,7 +158,7 @@ export function createLocal(api){
    <section class="overview-panel preference-panel"><header class="overview-panel-header"><h2>Integração com o assistente</h2></header><div class="preference-row"><div><strong>Partilha manual com o Codex</strong><p>Prepara uma pergunta e escolhe as leituras a incluir antes de copiar ou exportar.</p></div><button type="button" class="btn btn-secondary" data-desktop="assistant">${icon('message')}Abrir Assistente</button></div><div class="preference-row"><div><strong>Ligação direta à IA <span class="preference-future">Em breve</span></strong><p>Conversa dentro da Clara, com fontes e ações propostas para aprovares. Ainda não disponível.</p></div><button type="button" class="clara-switch" role="switch" aria-checked="false" aria-label="Ligação direta à IA" disabled></button></div></section>
    <section class="overview-panel preference-panel"><header class="overview-panel-header"><h2>Sobre a Clara</h2></header><div class="preference-row"><div class="preference-about"><img src="assets/clara-handoff-mark.svg" alt=""><div><strong>Clara</strong><p>${window.claraDesktop?'Aplicação Windows':'Pré-visualização local'}</p></div></div>${action('Explorar demonstração','demo','secondary','play')}</div></section></div>`;
  }
- function renderPage(route){return ({overview,storage,diagnostics,backups,apps,projects,format:restart.page,history:()=>records(),settings}[route]||overview)()}
+ function renderPage(route){return ({care:()=>guidedCare.page(),overview,storage,diagnostics,backups,apps,projects,format:restart.page,history:()=>records(),settings}[route]||overview)()}
  function enhance(route){palette();document.body.dataset.workspace=mode;monitor.sync();libraryInspector.sync();if(real()&&route==='apps')void appCatalog.syncUsage();
   if(!real()){document.querySelector('.toolbar-right')?.insertAdjacentHTML('afterbegin',action('O meu PC','local','quiet','monitor'));if(route==='overview')document.querySelector('.page-heading p')?.insertAdjacentHTML('beforeend','<span class="atlas-demo-notice"> · Exemplo interativo · Dados fictícios</span>');document.querySelector('.nav-link[href="#diagnostics"]')?.setAttribute('hidden','');if(route==='settings')document.querySelector('.page')?.insertAdjacentHTML('beforeend',colors()+`<div class="local-mode-note"><h2>Usar com o meu PC</h2><p>Abre o espaço local para diagnóstico, armazenamento e gestão de aplicações.</p>${action('Ir para o meu PC','local','primary','monitor')}</div>`);return}
   document.querySelector('.page-heading h1').textContent=titles[route]||titles.overview;

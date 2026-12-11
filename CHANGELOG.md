@@ -4,6 +4,7 @@ Português · [English](CHANGELOG.en.md)
 
 ## 0.27.0 (em desenvolvimento)
 
+- Novo percurso **Otimizar tudo**: analisar, limpar, arranque e espaço, um passo de cada vez, com resumo no fim. «Otimizar» passa a chamar-se «Ferramentas» para quem quer escolher cada detalhe.
 - **Arranque**: em Otimizar podes ativar ou desativar as apps que abrem com o Windows. A Clara muda só o interruptor deste utilizador, como o Gestor de Tarefas, pede confirmação e regista a alteração.
 - **Histórico** reúne cópias, perfis de otimização e alterações de arranque numa só lista, com filtros (Tudo, Operações, Alterações, Erros e avisos, Reversíveis) e o botão **Reverter**.
 - **Recursos** segue o protótipo: gráfico com área, mosaicos de estatística, utilização por processador lógico, «Quem mais consome» e «Está lento?».
