@@ -1,13 +1,18 @@
 <p align="center"><img src="assets/clara-handoff-mark.svg" width="64" alt=""></p>
 
 <h1 align="center">Clara</h1>
-<p align="center">Investiga falhas, revê o espaço e prepara as tuas aplicações.</p>
+<p align="center">Diagnóstico, otimização e manutenção do teu PC Windows.</p>
 <p align="center">Português · <a href="README.en.md">English</a></p>
 <p align="center"><a href="#o-que-já-faz">Funcionalidades</a> · <a href="#executar-no-windows">Executar</a> · <a href="CHANGELOG.md">Novidades</a> · <a href="docs/ROADMAP.md">Roadmap</a></p>
 
-A Clara é uma aplicação desktop para Windows. Junta diagnóstico por sintomas, armazenamento, revisão de aplicações e uma lista portátil para reinstalar software.
+A **Clara** ajuda-te a perceber por que é que o PC está lento, o que ocupa espaço e que alterações vale a pena fazer. Reúne as leituras do Windows e as ferramentas de manutenção num só sítio, com revisão das alterações antes de as aplicares.
 
-A versão de desenvolvimento atual é a **0.26.0**.
+- **O PC demora a arrancar ou uma app demora a abrir?** Acompanha CPU, memória, GPU, disco e rede em direto. Cruza o sintoma com os eventos do Windows, as entradas de arranque e o estado dos dispositivos e drivers.
+- **O disco está a ficar cheio?** Explora um mapa interativo em que o tamanho de cada bloco representa o espaço ocupado por uma pasta ou ficheiro. Revê temporários, candidatas a desinstalação e pastas que podem ter sobrado de instalações antigas.
+- **Queres ajustar o PC para jogar, trabalhar ou poupar bateria?** Escolhe um perfil e revê as alterações propostas ao plano de energia, ao Modo de Jogo e ao atalho da Game Bar, consoante o objetivo.
+- **Vais reinstalar o Windows?** Guarda uma lista portátil das aplicações que queres recuperar. Depois da reinstalação, importa-a na Clara e revê quais podem ser instaladas em lote pelo WinGet.
+
+**Estado atual · 0.26.0 em desenvolvimento.** A Clara já consulta ofertas de drivers no Windows Update e prepara relatórios para partilhar com o Codex. A conversa com IA dentro da app continua planeada. [Roadmap da Clara](docs/ROADMAP.md)
 
 ## O que já faz
 

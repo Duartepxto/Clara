@@ -1,11 +1,18 @@
 <p align="center"><img src="assets/clara-handoff-mark.svg" width="64" alt=""></p>
 
 <h1 align="center">Clara</h1>
-<p align="center">Investigate problems, review disk space, and prepare your apps for a fresh start.</p>
+<p align="center">Troubleshooting, optimization, and maintenance for your Windows PC.</p>
 <p align="center"><a href="README.md">Português</a> · English</p>
 <p align="center"><a href="#features">Features</a> · <a href="#run-on-windows">Run</a> · <a href="CHANGELOG.en.md">Changelog</a> · <a href="docs/ROADMAP.en.md">Roadmap</a></p>
 
-Clara is a Windows desktop app for troubleshooting, storage analysis, app review, and keeping a portable list of software to reinstall. The current development version is **0.26.0**.
+**Clara** helps you work out why your PC is slow, what is taking up disk space, and which settings are worth changing. It brings Windows readings and maintenance tools together and lets you review changes before applying them.
+
+- **Slow startup or app launches?** Track CPU, memory, GPU, disk, and network activity live. Investigate symptoms alongside Windows events, startup entries, and device and driver status.
+- **Running out of disk space?** Explore an interactive map where each block represents the space used by a folder or file. Review temporary files, candidates for uninstallation, and folders that may be left over from old installations.
+- **Setting up your PC for gaming, work, or battery life?** Choose a profile and review its proposed changes to the power plan, Game Mode, and the Game Bar shortcut.
+- **Reinstalling Windows?** Save a portable list of apps you want back. After reinstalling, import it into Clara and review which apps can be installed together through WinGet.
+
+**Current status · 0.26.0 in development.** Clara can check Windows Update for driver offers and prepare reports to share with Codex. In-app AI chat is planned. [Clara roadmap](docs/ROADMAP.en.md)
 
 ## Features
 
