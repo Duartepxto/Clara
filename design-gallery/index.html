@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Clara — 10 direções de design</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script type="module" src="gallery.js"></script>
+</head>
+<body>
+  <header><a class="wordmark" href="#">clara<span> / referências</span></a><span>Pesquisa · 21 outubro 2026</span></header>
+  <main>
+    <section class="intro"><span class="eyebrow">Uma aplicação com carácter.</span><h1>Dez formas de<br>ver a Clara.</h1><p>Interfaces reais, ideias diferentes e atenção ao movimento. Amplia as imagens, explora as demonstrações e guarda as tuas favoritas.</p><p class="caption">8 referências desktop/web + 2 referências de movimento mobile. A Clara continua a ser para PC. Imagens e vídeos pertencem aos respetivos autores e carregam diretamente das fontes externas.</p></section>
+    <nav aria-label="Filtrar referências"><div class="filters"><button aria-pressed="true" data-filter="all">Todas <span>10</span></button><button aria-pressed="false" data-filter="desktop">Desktop / web</button><button aria-pressed="false" data-filter="motion">Com vídeo / GIF</button><button aria-pressed="false" data-filter="saved">Favoritas <span id="saved-count">0</span></button></div><label class="layout-label">Vista <select id="layout"><option value="two">Comparar</option><option value="one">Imagens grandes</option></select></label></nav>
+    <p id="status" role="status">A carregar as referências…</p><section id="gallery" aria-label="Galeria de referências"></section>
+    <footer><h2>Olha também para o comportamento.</h2><p>Estas demos são referências transversais: não são animações das dez aplicações acima.</p><div class="authors"><a href="https://rauno.me/craft" target="_blank" rel="noopener noreferrer">Rauno Freiberg <span>Toolbar Morph · Sidebar · Spatial Tooltip ↗</span></a><a href="https://jakub.kr/work/shared-layout-animations" target="_blank" rel="noopener noreferrer">Jakub Krehel <span>Continuidade entre estados · demos interativas ↗</span></a><a href="https://emilkowal.ski/ui/great-animations" target="_blank" rel="noopener noreferrer">Emil Kowalski <span>Springs · painéis · movimento interrompível ↗</span></a></div><p id="selection" aria-live="polite">Marca as referências de que gostas e diz os números no chat.</p><button id="copy">Copiar seleção para o chat</button><p class="caption">Imagens estáticas não comprovam fluidez. Os controlos de reprodução abrem exemplos originais; alguns sites apresentam filmes promocionais ou versões históricas.</p></footer>
+  </main>
+  <dialog id="lightbox" aria-labelledby="lightbox-title"><div class="viewer-bar"><h2 id="lightbox-title"></h2><button id="close">Fechar · Esc</button></div><img id="large-image" alt=""><div class="viewer-controls"><button id="previous">← Anterior</button><a id="original" target="_blank" rel="noopener noreferrer">Abrir imagem original ↗</a><button id="next">Seguinte →</button></div></dialog>
+</body></html>

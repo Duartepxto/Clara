@@ -1,0 +1,121 @@
+/* Clara app identity, shared with the preview. */
+body.desktop-workspace .brand-orbit{background:none;box-shadow:none;width:40px;height:40px}
+.clara-brand-image{height:38px;width:38px;display:block}
+body[data-theme=dark] .clara-brand-image{filter:brightness(1.6) saturate(.65)}
+body.is-native .toolbar{-webkit-app-region:drag;padding-right:155px;height:60px;min-height:60px}
+body.is-native .toolbar button,body.is-native .toolbar a,body.is-native .toolbar input{-webkit-app-region:no-drag}
+body.is-native .assistant-header{-webkit-app-region:drag;height:60px;min-height:60px;padding-right:145px}
+body.is-native .assistant-header button{-webkit-app-region:no-drag}
+body.is-native.assistant-open .toolbar{padding-right:25px}
+.native-folder-field{position:relative;display:flex;align-items:center;gap:8px}
+.native-folder-field>.input{flex:1;min-width:0}.native-folder-field>.icon-btn{width:36px;height:38px;flex-shrink:0;background:var(--accent-soft);color:var(--blue);border-radius:9px}
+.native-folder-field>.icon-btn .icon{width:17px;height:17px}
+.native-app-about{display:flex;align-items:center;gap:24px;padding:28px 0 35px;border-bottom:1px solid var(--line);margin-bottom:30px}.native-app-about img{width:82px;height:82px}.native-app-about h2{font-size:26px;letter-spacing:-.8px}.native-app-about p{font-size:12px;line-height:1.9;color:var(--muted);margin-top:7px}
+.scan-toolbar{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:22px}.scan-toolbar p{font-size:12px;color:var(--muted);line-height:1.8;overflow-wrap:anywhere;min-width:0}.scan-toolbar>div{display:flex;gap:8px;flex-shrink:0}
+.scan-progress{padding:25px 28px;background:var(--stage);border-radius:18px;margin-bottom:25px}.scan-progress header{display:flex;gap:20px;justify-content:space-between;align-items:center}.scan-progress h2{font-size:20px;font-weight:500}.scan-progress p{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.8;overflow-wrap:anywhere}.scan-progress progress{width:100%;height:5px;margin-top:20px;accent-color:var(--accent)}
+.native-explorer{display:grid;grid-template-columns:1fr 1fr;gap:35px;padding:25px;background:var(--stage);border-radius:20px;align-items:start}.native-explorer .disk-orbit{width:100%;max-width:410px;margin:auto}.native-explorer .orbit-svg{width:100%;height:auto}.native-explorer .orbit-inner,.native-explorer .orbit-outer{stroke:var(--stage);stroke-width:2;cursor:pointer}.native-explorer .orbit-sector:hover path,.native-explorer .orbit-sector:focus-visible path{filter:brightness(1.12)}
+.scan-breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:25px}.scan-breadcrumb>button{font-size:11px;color:var(--blue);padding:5px 7px;border-radius:6px;background:var(--surface)}.scan-breadcrumb>.icon{width:11px;height:11px;color:var(--muted)}
+.scan-inspector{min-width:0}.scan-inspector h2{font-size:24px;font-weight:500;letter-spacing:-.6px;overflow-wrap:anywhere}.scan-inspector>p{font-size:11px;color:var(--muted);line-height:1.8;margin-top:9px;overflow-wrap:anywhere}.scan-entry-list{margin-top:22px;max-height:420px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.scan-entry-list>button{display:flex;align-items:center;gap:10px;width:100%;padding:13px 0;text-align:left;border-top:1px solid var(--line);font-size:12px}.scan-entry-list>button>.icon{height:16px;width:16px;flex-shrink:0;color:var(--blue)}.scan-entry-list>button>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scan-entry-list strong{font-size:11px;font-weight:500;white-space:nowrap;margin-left:auto}.scan-entry-list .scan-folder-open{height:10px;width:10px}
+.scan-coverage{font-size:11px;color:var(--muted);line-height:1.9;margin-top:18px}.native-explorer-map{display:flex;min-height:260px;gap:4px;margin-top:20px}.native-explorer-map>button{min-width:0;padding:12px 5px;color:#26313a;border-radius:5px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;text-align:left;word-break:break-word;font-size:11px}.native-explorer-map strong{font-weight:500;font-size:10px}.scan-selected{background:var(--accent-soft);border-radius:5px}.native-processes{margin-top:22px}.native-processes .data-table{table-layout:fixed}.native-processes td{overflow:hidden;text-overflow:ellipsis}.native-startup-list small{color:var(--muted);font-size:11px;line-height:1.8}.native-read-note{font-size:12px;line-height:1.9;color:var(--muted);margin:18px 0}
+.pulse-task-progress.indeterminate>i{transform:scaleX(.3)!important;animation:scan-passing 1.5s ease-in-out infinite alternate;transform-origin:center}
+@keyframes scan-passing{from{translate:-35% 0}to{translate:35% 0}}
+@media(prefers-reduced-motion:reduce){.pulse-task-progress.indeterminate>i{animation:none}}
+/* Clara atelier · object-led Windows utility. The instruments carry the colour. */
+body.desktop-workspace{--rail-width:86px;--bg:#f8f9f7;--sidebar:#edf0ec;--surface:#eef1ed;--surface-hover:#e6ebe5;--stage:#f0f3ee;--text:#29342e;--muted:#657168;--line:#dde3dc;--desk-paper:#fff;--desk-shadow:0 14px 32px -24px #233a3252;background:var(--bg)}
+body.desktop-workspace[data-theme=dark]{--bg:#171c1a;--sidebar:#1d2420;--surface:#222b25;--surface-hover:#2b352e;--stage:#202923;--text:#e8eee9;--muted:#a4b3a9;--line:#344038;--desk-paper:#252e28;--desk-shadow:0 16px 35px -22px #0009}
+body.desktop-workspace .sidebar{padding:19px 10px 16px;background:var(--bg);border:0;overflow:visible}
+body.desktop-workspace .brand{margin-bottom:33px}
+body.desktop-workspace .clara-brand-image{width:32px;height:32px}
+body.desktop-workspace .desktop-navigation{background:var(--sidebar);padding:9px 5px;border-radius:23px;gap:6px;border:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
+body.desktop-workspace .desktop-navigation .nav-link{height:56px;min-height:56px;gap:6px;border-radius:16px;transition:background .2s,color .2s,transform .25s cubic-bezier(.16,1,.3,1)}
+body.desktop-workspace .nav-link.active{background:var(--desk-paper);box-shadow:0 3px 9px -5px #1b352b55;color:var(--blue)}
+body.desktop-workspace .desktop-navigation .nav-link:hover{transform:translateY(-1px)}
+body.desktop-workspace .nav-link>.icon{width:19px;height:19px;stroke-width:1.6}
+body.desktop-workspace .nav-text{font-size:9px;letter-spacing:0}
+body.desktop-workspace .desktop-global{padding-inline:5px;gap:7px}
+body.desktop-workspace .toolbar{height:64px;min-height:64px;border:0;background:var(--bg);padding:0 36px}
+.desktop-location{gap:14px;font-size:11px}.desktop-location>span{font-size:20px;letter-spacing:-.6px}
+body.desktop-workspace .toolbar-right{gap:15px}.desktop-assistant-trigger{background:var(--desk-paper);border-color:var(--line);border-radius:18px;padding:8px 13px;box-shadow:0 2px 5px -3px #1d352626}
+body.desktop-workspace main{background:var(--desk-paper);border:1px solid var(--line);border-radius:24px 0 0 0;padding:29px 34px 36px;max-width:none;margin:0;min-height:calc(100dvh - 96px)}
+body.desktop-workspace .page-heading{margin-bottom:19px}
+body.desktop-workspace .page-heading h1{font-size:28px;font-weight:550;letter-spacing:-.8px;line-height:1.2}
+body.desktop-workspace .page-heading p{font-size:11px;margin-top:6px}
+body.desktop-workspace .page-heading>.btn-secondary{border-radius:19px;padding:9px 14px;background:var(--desk-paper)}
+.desktop-section-tabs{gap:6px;border:0;margin-bottom:24px;min-height:33px}
+.desktop-section-tabs>button{padding:7px 14px;font-size:11px;border-radius:17px;transition:background .2s,color .2s}
+.desktop-section-tabs>button[aria-pressed=true]{background:var(--surface);color:var(--text)}
+.desktop-section-tabs>button[aria-pressed=true]::after{display:none}
+body.desktop-workspace .btn{border-radius:12px;padding:10px 15px;font-size:11px}
+body.desktop-workspace .btn-primary{box-shadow:0 4px 10px -6px var(--accent-ink)}
+body.desktop-workspace .btn-secondary{background:var(--desk-paper);border-color:var(--line)}
+body.desktop-workspace .btn:hover{transform:translateY(-1px)}
+body.desktop-workspace .input{background:var(--bg);border-color:var(--line);border-radius:11px;caret-color:var(--blue)}
+.clara-overview-top{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:30px;align-items:start}
+body.desktop-workspace .atlas-workbench{grid-template-columns:1.08fr 1fr;background:none;border:0;border-radius:0;min-height:330px;overflow:visible;margin:0;gap:15px}
+body.desktop-workspace .atlas-visual{padding:0;min-width:0;position:relative}
+body.desktop-workspace .atlas-visual .atelier-section-heading{padding:0 13px}
+body.desktop-workspace .atlas-visual .atelier-section-heading h2{font-size:11px;font-weight:500;color:var(--muted)}
+body.desktop-workspace .atlas-chart{max-width:330px;margin:-3px auto -12px;isolation:isolate}
+.atlas-chart:before{content:'';position:absolute;inset:20%;z-index:-1;border-radius:50%;background:var(--bg);border:1px solid var(--line);box-shadow:inset 0 2px 6px #152e1910,0 8px 16px -11px #142f2930;pointer-events:none}
+.atlas-guide{opacity:.14;stroke-dasharray:none}.atlas-tick{fill:none;stroke:var(--muted);stroke-width:1;opacity:.45;pointer-events:none}
+.atlas-sector path{stroke:var(--desk-paper);stroke-width:2;filter:drop-shadow(0 4px 2px #203a2b12)}
+.atlas-sector.free path{fill:color-mix(in srgb,var(--accent) 17%,var(--desk-paper))}
+.atlas-sector:not(.selected) path{opacity:.8}
+.atlas-center-value{font-size:29px;letter-spacing:-1px}.atlas-center-label{font-size:8px;letter-spacing:1px}.atlas-center-caption{font-size:10px}
+body.desktop-workspace .atlas-context{padding:14px 0 0;justify-content:flex-start}
+body.desktop-workspace .atlas-drive-tabs{margin-bottom:18px;gap:5px}
+.atlas-drive-tabs button{border-radius:9px;padding:7px 12px;background:var(--surface);font-size:11px}
+.atlas-drive-tabs button[aria-pressed=true]{background:var(--desk-paper);border-color:var(--line);box-shadow:0 3px 7px -4px #213b2d33}
+body.desktop-workspace .atlas-context>h2{font-size:25px;line-height:1.2;letter-spacing:-.65px;margin-bottom:8px}
+body.desktop-workspace .atlas-context>p:not(.atlas-timestamp){font-size:11px;line-height:1.8;margin-bottom:10px;max-width:260px}
+.atlas-volume-facts{width:100%;margin:0 0 17px;max-width:270px;font-size:11px}
+.atlas-volume-facts>div{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:8px 0;border-bottom:1px solid var(--line)}
+.atlas-volume-facts dt{color:var(--muted)}.atlas-volume-facts dd{margin:0;font-weight:550;font-variant-numeric:tabular-nums}
+body.desktop-workspace .atlas-timestamp{font-size:9px;line-height:1.7;margin-top:10px}
+body.desktop-workspace .atlas-legend{gap:14px}.atlas-legend>button{font-size:10px}
+body.desktop-workspace .atlas-demo-link{font-size:10px;gap:6px;margin-top:14px;padding-top:12px;line-height:1.5}
+.atlas-demo-link>span{font-size:9px}
+.clara-overview-actions{padding-left:25px;border-left:1px solid var(--line);align-self:stretch}
+body.desktop-workspace .clara-overview-actions .atelier-tools{display:flex;flex-direction:column;border:0;margin:0}
+body.desktop-workspace .clara-overview-actions .atelier-tools>button{padding:20px 0;gap:13px;border:0;border-bottom:1px solid var(--line);background:none}
+body.desktop-workspace .clara-overview-actions .atelier-tools>button:first-child{padding-top:12px}
+.clara-overview-actions .atelier-tools>button>.icon:first-child{height:33px;width:33px;padding:8px;border-radius:11px;box-sizing:content-box;background:var(--surface);stroke-width:1.4}
+.clara-overview-actions .atelier-tools strong{font-size:12px}.clara-overview-actions .atelier-tools small{font-size:10px;max-width:150px}
+.clara-overview-actions .atelier-tools>button:hover>span strong{color:var(--blue)}
+.clara-overview-actions .atelier-preflight{border:0;margin:12px 0 0}.clara-overview-actions .atelier-preflight>summary{padding:12px 0;gap:8px;flex-wrap:wrap;font-size:10px}
+.clara-overview-actions .departure{padding:0}.clara-overview-actions .departure label{font-size:10px;line-height:1.7}
+body.desktop-workspace .atelier-collection{margin-top:35px;padding-top:24px;border-top:1px solid var(--line)}
+body.desktop-workspace .atelier-section-heading h2{font-size:17px;letter-spacing:-.3px;font-weight:550}
+body.desktop-workspace .atelier-section-heading p{font-size:11px;margin-top:4px}
+body.desktop-workspace .local-folder-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:0;margin-top:20px}
+body.desktop-workspace .local-folder-shelf .shelf-project{position:relative;border-radius:17px;padding:14px 14px 16px;transition:background .25s;isolation:isolate}
+body.desktop-workspace .local-folder-shelf .shelf-project:hover{background:var(--bg)}
+body.desktop-workspace .local-folder-shelf .folder-art{width:150px;height:106px;filter:saturate(.8);transition:transform .45s cubic-bezier(.16,1,.3,1),filter .3s}
+body.desktop-workspace .local-folder-shelf .shelf-project:hover .folder-art{transform:translateY(-5px) rotate(-2deg);filter:saturate(1)}
+body.desktop-workspace .local-folder-shelf .shelf-project:nth-child(2n):hover .folder-art{transform:translateY(-5px) rotate(2deg)}
+body.desktop-workspace .local-folder-shelf .shelf-name{font-size:12px;margin-top:14px}.local-folder-shelf .shelf-detail{font-size:10px}
+body.desktop-workspace .atelier-folder-note{font-size:10px;margin-top:5px}
+body.desktop-workspace[data-page=projects] .atelier-collection{border:0;padding-top:0;margin-top:0}
+body.desktop-workspace .volume-list,body.desktop-workspace .desktop-resource-sheet,body.desktop-workspace .reinstall-route,body.desktop-workspace .diagnostic-method,body.desktop-workspace .comparison-sheet,body.desktop-workspace .native-explorer{background:var(--bg);border:1px solid var(--line);border-radius:20px}
+body.desktop-workspace .native-explorer{padding:25px;gap:35px}
+body.desktop-workspace .scan-entry-list>button{padding:13px 9px;border-radius:8px;border-top-color:var(--line)}
+body.desktop-workspace .scan-entry-list>button:hover{background:var(--desk-paper)}
+body.desktop-workspace .data-table{font-variant-numeric:tabular-nums}.data-table td{border-color:var(--line)}
+body.desktop-workspace .data-table th{background:var(--bg);font-size:10px;font-weight:550}
+body.desktop-workspace .data-table tbody tr:hover{background:var(--bg)}
+body.desktop-workspace .app-footer{padding:0 34px;border-top:0;background:var(--bg);font-size:9px}
+body.desktop-workspace .clara-notch{left:calc(50% + 43px);top:73px}
+body.desktop-workspace .notch-shell{box-shadow:0 12px 30px -18px #1c352b50}
+body.desktop-workspace *{scrollbar-color:var(--line) transparent}
+body.desktop-workspace :focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+body.desktop-workspace .atlas-chart{animation:clara-instrument-in .7s cubic-bezier(.16,1,.3,1) both}
+@keyframes clara-instrument-in{from{opacity:.65;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@media(min-width:1500px){body.desktop-workspace main{padding:33px 44px 42px}.clara-overview-top{grid-template-columns:minmax(0,1fr) 290px;gap:40px}body.desktop-workspace .atlas-chart{max-width:370px}body.desktop-workspace .atlas-workbench{min-height:365px}.clara-overview-actions{padding-left:32px}body.desktop-workspace .local-folder-shelf .folder-art{width:175px;height:125px}}
+@media(max-width:1150px){body.desktop-workspace{--rail-width:80px}body.desktop-workspace main{padding:25px}.clara-overview-top{grid-template-columns:minmax(0,1fr) 205px;gap:20px}.clara-overview-actions{padding-left:19px}body.desktop-workspace .atlas-workbench{gap:10px;grid-template-columns:1fr .85fr}body.desktop-workspace .atlas-chart{max-width:280px}body.desktop-workspace .atlas-context>h2{font-size:23px}.atlas-demo-link>span{display:none}.clara-overview-actions .atelier-tools>button>.icon:first-child{padding:7px;height:23px;width:23px}.clara-overview-actions .atelier-tools small{font-size:10px}body.desktop-workspace .local-folder-shelf .folder-art{width:140px;height:100px}}
+body.desktop-workspace.assistant-open .clara-overview-top{grid-template-columns:1fr}body.desktop-workspace.assistant-open .clara-overview-actions{display:block;border-left:0;padding-left:0}body.desktop-workspace.assistant-open .clara-overview-actions .atelier-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}body.desktop-workspace.assistant-open .clara-overview-actions .atelier-tools>button{padding-top:15px}body.desktop-workspace.assistant-open .clara-overview-actions .atelier-tools>button>.icon:first-child{display:none}
+@media(prefers-reduced-motion:reduce){body.desktop-workspace .atlas-chart{animation:none}body.desktop-workspace .local-folder-shelf .folder-art,body.desktop-workspace .desktop-navigation .nav-link{transition:none}}
+
+.atlas-explore-link{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--blue);margin-top:13px;padding:5px 0;text-align:left;width:100%}.atlas-explore-link>.icon{height:13px;width:13px}.atlas-explore-link>.icon:last-child{margin-left:auto}
+body.desktop-workspace .atlas-demo-link{border:0;padding-top:0;margin-top:5px;font-size:9px;color:var(--muted)}
+body.desktop-workspace .dialog{background:var(--desk-paper);border:1px solid var(--line);box-shadow:0 24px 70px -30px #142a3855}
+body.desktop-workspace .local-backup-form{background:var(--bg);border-color:var(--line)}

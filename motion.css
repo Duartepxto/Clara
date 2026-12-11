@@ -1,0 +1,304 @@
+/* Compact PC workspaces and a common interaction rhythm. No phone navigation. */
+body.desktop-workspace{--motion-ease:cubic-bezier(.16,1,.3,1);--rail-width:78px;min-width:0}
+body.desktop-workspace .app-shell{min-width:0}
+body.desktop-workspace .workspace{min-width:0}
+body.desktop-workspace main{padding:24px clamp(22px,2.3vw,42px) 28px;min-width:0;container-type:inline-size}
+body.desktop-workspace #main>.page{max-width:1580px;margin-inline:auto;animation:none;min-width:0}
+body.desktop-workspace .page-heading{margin-bottom:14px;flex-wrap:wrap}
+body.desktop-workspace .page-heading h1{font-size:clamp(24px,2vw,30px)}
+body.desktop-workspace .page-heading p{max-width:70ch}
+body.desktop-workspace .desktop-location small{font-size:11px;font-weight:400}
+body.desktop-workspace .toolbar-right{min-width:0;gap:12px}
+.desktop-navigation,.desktop-section-tabs{position:relative;isolation:isolate}
+.rail-selection,.tab-selection{position:absolute;pointer-events:none;z-index:-1;transform-origin:top left}
+.rail-selection{border-radius:16px;background:var(--desk-paper);box-shadow:0 4px 10px -6px #17382b40}
+.tab-selection{border-radius:17px;background:var(--surface)}
+body.desktop-workspace .desktop-navigation .nav-link.active,body.desktop-workspace .desktop-section-tabs>button[aria-pressed=true]{background:transparent;box-shadow:none}
+body.desktop-workspace .desktop-section-tabs{margin-bottom:18px;flex-wrap:wrap;gap:5px}
+body.desktop-workspace .desktop-section-tabs>button{white-space:nowrap}
+body.desktop-workspace .desktop-navigation .nav-link:hover{transform:none}
+body.desktop-workspace .desktop-navigation .nav-link:hover>.icon{transform:translateY(-2px)}
+body.desktop-workspace :is(button,a,input,select,textarea){-webkit-tap-highlight-color:transparent}
+body.desktop-workspace :is(button,a){transition:background-color 160ms,color 160ms,border-color 160ms,box-shadow 180ms,transform 180ms var(--motion-ease)}
+body.desktop-workspace :is(button,a)>svg{transition:transform 220ms var(--motion-ease),opacity 160ms}
+body.desktop-workspace button:not(:disabled):active{transform:translateY(1px) scale(.98)}
+body.desktop-workspace :is(button,a):hover>.icon:last-child:not(:first-child){transform:translateX(3px)}
+body.desktop-workspace .icon-btn:hover>.icon{transform:rotate(-8deg)}
+body.desktop-workspace input,body.desktop-workspace textarea,body.desktop-workspace select{transition:border-color 160ms,box-shadow 160ms,background-color 160ms}
+body.desktop-workspace .input:focus,body.desktop-workspace textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 13%,transparent);background:var(--desk-paper)}
+body.desktop-workspace button[aria-busy=true]>.icon{animation:clara-working 1s linear infinite;transform-origin:center}
+@keyframes clara-working{to{transform:rotate(360deg)}}
+body.desktop-workspace .atlas-chart{animation:none;max-width:clamp(240px,20vw,295px);margin:-10px auto -15px}
+body.desktop-workspace .atlas-workbench{grid-template-columns:minmax(230px,1.1fr) minmax(220px,1fr);min-height:0;gap:16px}
+body.desktop-workspace .atlas-context{padding-top:2px}
+body.desktop-workspace .atlas-context>p:not(.atlas-timestamp){max-width:100%;margin-bottom:7px}
+body.desktop-workspace .atlas-drive-tabs{margin-bottom:12px}
+body.desktop-workspace .atlas-volume-facts{max-width:360px;margin-bottom:13px}
+body.desktop-workspace .atlas-volume-facts>div{padding:6px 0}
+body.desktop-workspace .atlas-timestamp{font-size:10px}
+body.desktop-workspace .atlas-demo-link{font-size:10px}
+body.desktop-workspace[data-page=storage] .atlas-explore-link{display:none}
+.clara-overview-top{grid-template-columns:minmax(0,1fr) clamp(210px,20vw,285px);gap:24px}
+.clara-overview-actions{padding-left:22px}
+body.desktop-workspace .clara-overview-actions .atelier-tools>button{padding:12px 0}
+.clara-overview-actions .atelier-tools small{font-size:11px}
+body.desktop-workspace .clara-overview-actions .atelier-tools>button:hover>.icon:first-child{transform:translateY(-2px);background:var(--accent-soft)}
+.system-ribbon{display:grid;grid-template-columns:minmax(190px,1.3fr) repeat(3,minmax(130px,1fr));margin-top:22px;padding:15px 0;border-block:1px solid var(--line);gap:20px;align-items:center}
+.ribbon-device{display:flex;align-items:center;gap:12px;min-width:0}
+.ribbon-device>.icon{width:31px;height:31px;color:var(--blue);stroke-width:1.15;flex-shrink:0}
+.ribbon-device strong{display:block;font-size:12px;font-weight:550;line-height:1.6;overflow-wrap:anywhere}
+.ribbon-device small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.system-ribbon>button{display:grid;grid-template-columns:1fr auto;gap:8px 12px;text-align:left;min-width:0;padding:4px 0 4px 18px;border-left:1px solid var(--line)}
+.system-ribbon>button>span:first-child{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.system-ribbon>button>.ribbon-meter{grid-column:1/-1}
+.system-ribbon>button .icon{width:13px;height:13px}
+.system-ribbon strong[data-motion-value]{font-size:14px;font-weight:550;white-space:nowrap;font-variant-numeric:tabular-nums}
+.system-ribbon>button>small{grid-column:1/-1;font-size:10px;color:var(--muted)}
+.ribbon-meter{display:block;height:5px;overflow:hidden;border-radius:3px;background:var(--surface)}
+.ribbon-meter>i{display:block;height:100%;width:var(--reading);background:var(--accent);border-radius:3px}
+.system-ribbon>button:hover>span:first-child{color:var(--blue)}
+body.desktop-workspace .system-ribbon+.atelier-collection{border-top:0;padding-top:0;margin-top:24px}
+body.desktop-workspace .atelier-collection{padding-top:18px;margin-top:22px}
+body.desktop-workspace .local-folder-shelf{grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin-top:12px}
+body.desktop-workspace .local-folder-shelf .shelf-project{padding:10px 12px 12px;min-width:0}
+body.desktop-workspace .local-folder-shelf .folder-art{width:145px;height:102px;transform:perspective(700px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transition:transform 180ms var(--motion-ease),filter 220ms}
+body.desktop-workspace .local-folder-shelf .shelf-project:nth-child(n):is(:hover,:focus-visible) .folder-art{transform:perspective(700px) translateY(-4px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));filter:saturate(1)}
+body.desktop-workspace .local-folder-shelf .shelf-name{margin-top:10px}
+body.desktop-workspace .local-folder-shelf .shelf-detail{font-size:11px;overflow-wrap:anywhere}
+body.desktop-workspace .shelf-project:focus-visible .paper-front{transform:translateY(-13px) rotate(-4deg)}
+.library-toolbar{gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.library-toolbar .input-wrap{width:290px;flex:1 1 200px;max-width:440px}
+.library-view-switch{display:flex;gap:3px;padding:3px;background:var(--surface);border-radius:12px}
+.library-view-switch>button{display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:9px;color:var(--muted);font-size:11px}
+.library-view-switch>button>.icon{width:14px;height:14px}
+.library-view-switch>button[aria-pressed=true]{background:var(--desk-paper);color:var(--text);box-shadow:0 2px 5px -3px #142d2533}
+body.desktop-workspace .local-folder-shelf[data-view=list]{display:flex;flex-direction:column;gap:0}
+body.desktop-workspace .local-folder-shelf[data-view=list] .shelf-project{display:grid;grid-template-columns:76px minmax(150px,1fr) minmax(140px,1fr);align-items:center;gap:18px;text-align:left;border-bottom:1px solid var(--line);border-radius:10px;padding:10px 15px}
+body.desktop-workspace .local-folder-shelf[data-view=list] .folder-art{width:145px;height:102px;margin:0;zoom:.48}
+body.desktop-workspace .local-folder-shelf[data-view=list] .shelf-name,body.desktop-workspace .local-folder-shelf[data-view=list] .shelf-detail{margin:0;text-align:left;justify-content:flex-end}
+body.desktop-workspace .local-folder-shelf[data-view=list] .shelf-name{text-align:left}
+.atelier-folder-detail{animation:clara-detail-in 220ms var(--motion-ease)}
+@keyframes clara-detail-in{from{opacity:.45;transform:translateY(-5px)}to{opacity:1;transform:none}}
+body.desktop-workspace details>summary{transition:color 160ms,background-color 160ms}
+body.desktop-workspace details>summary:hover{color:var(--blue)}
+body.desktop-workspace details>summary>.icon:last-child{transition:transform 220ms var(--motion-ease)}
+body.desktop-workspace details[open]>summary>.icon:last-child{transform:rotate(180deg)}
+body.desktop-workspace .dialog[open] .dialog-body{animation:clara-detail-in 200ms var(--motion-ease)}
+body.desktop-workspace .dialog{width:min(590px,calc(100vw - 40px));max-height:calc(100dvh - 36px);overflow:auto}
+body.desktop-workspace .assistant-panel{width:340px;max-width:calc(100vw - var(--rail-width) - 12px)}
+body.desktop-workspace.assistant-open .workspace{padding-right:340px}
+body.desktop-workspace .assistant-scroll{min-height:0;overflow:auto}
+body.desktop-workspace .table-wrap{max-width:100%;overflow:auto}
+body.desktop-workspace .data-table{min-width:560px}
+body.desktop-workspace .data-table tbody tr{transition:background-color 140ms}
+body.desktop-workspace .page-heading,.native-explorer,.scan-toolbar,.local-backup-layout,.desktop-resource-sheet,.library-toolbar,.atlas-workbench{min-width:0}
+.page-heading>div,.scan-toolbar>p,.scan-inspector,.local-backup-form,.local-backup-note,.desktop-resource-sheet>*{min-width:0}
+body.desktop-workspace .path{overflow-wrap:anywhere}
+body.desktop-workspace .clara-notch{width:min(480px,calc(100vw - var(--rail-width) - 32px));left:calc(50% + var(--rail-width)/2)}
+body.desktop-workspace .notch-shell{max-width:100%}
+body.desktop-workspace .sidebar{overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+body.desktop-workspace .desktop-global{padding-top:16px}
+@container (max-width:960px){
+ .clara-overview-top{grid-template-columns:1fr;gap:12px}
+ .clara-overview-actions{padding-left:0;border-left:0}
+ body.desktop-workspace .clara-overview-actions .atelier-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ body.desktop-workspace .clara-overview-actions .atelier-tools>button{padding:10px 0;border-bottom:0}
+ .clara-overview-actions .atelier-preflight{margin:0}
+ .clara-overview-actions .atelier-preflight>summary{padding:8px 0}
+ .system-ribbon{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px;padding-block:12px}
+ .ribbon-device{grid-column:1/-1}
+ .system-ribbon>button:first-of-type{border-left:0;padding-left:0}
+ body.desktop-workspace .atlas-chart{max-width:290px}
+ .atlas-context{max-width:100%}
+}
+@container (max-width:670px){
+ body.desktop-workspace .atlas-workbench{grid-template-columns:minmax(180px,1fr) minmax(190px,1fr);gap:12px}
+ body.desktop-workspace .atlas-chart{max-width:250px;margin-block:0}
+ .atlas-visual .atelier-section-heading h2{max-width:140px}
+ body.desktop-workspace .atlas-context>h2{font-size:22px}
+ body.desktop-workspace .clara-overview-actions .atelier-tools{gap:12px}
+ body.desktop-workspace .clara-overview-actions .atelier-tools>button{gap:8px;align-items:flex-start}
+ body.desktop-workspace .clara-overview-actions .atelier-tools>button>.icon:first-child{width:18px;height:18px;padding:5px}
+ body.desktop-workspace .clara-overview-actions .atelier-tools>button>.icon:last-child{display:none}
+ body.desktop-workspace .native-explorer,body.desktop-workspace .local-backup-layout,body.desktop-workspace .reinstall-route{grid-template-columns:1fr;gap:22px}
+ body.desktop-workspace .native-explorer .disk-orbit{max-width:300px}
+ body.desktop-workspace .local-folder-shelf{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+ body.desktop-workspace .local-folder-shelf .folder-art{width:125px;height:88px}
+ .scan-toolbar{flex-wrap:wrap;gap:10px}
+ .scan-toolbar>div{flex-wrap:wrap}
+ body.desktop-workspace .local-backup-note{padding-top:0}
+ .library-toolbar>span{width:100%}
+}
+@media(max-width:1200px){
+ body.desktop-workspace.assistant-open .workspace{padding-right:0}
+ body.desktop-workspace .assistant-panel{box-shadow:-16px 0 40px -22px #122c2355}
+}
+@media(max-width:950px){
+ body.desktop-workspace{--rail-width:66px}
+ body.desktop-workspace .sidebar{padding-inline:6px}
+ body.desktop-workspace .desktop-navigation{padding-inline:3px}
+ body.desktop-workspace .toolbar{padding-inline:20px}
+ body.desktop-workspace .toolbar-right{gap:9px}
+ body.desktop-workspace .desktop-location{gap:9px}
+ body.desktop-workspace .desktop-assistant-trigger>span,body.desktop-workspace .search-trigger kbd{display:none}
+ body.desktop-workspace .desktop-assistant-trigger{padding:9px}
+ body.desktop-workspace.is-native .toolbar{padding-right:145px}
+ body.desktop-workspace .page-heading>.btn{font-size:10px}
+ body.desktop-workspace .reinstall-actions{flex-wrap:wrap}
+}
+@media(max-width:720px){
+ body.desktop-workspace{--rail-width:58px}
+ body.desktop-workspace main{padding:18px 15px}
+ body.desktop-workspace .desktop-location>small,body.desktop-workspace .desktop-location>i{display:none}
+ body.desktop-workspace .toolbar .search-trigger>span{display:none}
+ body.desktop-workspace .sidebar{padding-inline:4px}
+ body.desktop-workspace .nav-text{font-size:8px}
+ body.desktop-workspace .toolbar-right{gap:6px}
+ body.desktop-workspace .native-explorer,body.desktop-workspace .desktop-resource-sheet{padding:18px}
+}
+@media(max-height:740px){
+ body.desktop-workspace .sidebar{padding-top:13px}
+ body.desktop-workspace .brand{margin-bottom:16px;height:32px}
+ body.desktop-workspace .desktop-navigation{gap:3px;padding-block:6px}
+ body.desktop-workspace .desktop-navigation .nav-link{min-height:44px;height:44px;gap:4px}
+ body.desktop-workspace .desktop-global{gap:3px;padding-top:10px}
+ body.desktop-workspace .desktop-global>.nav-link:first-child{min-height:44px;height:44px;margin-bottom:2px}
+ body.desktop-workspace main{padding-top:19px}
+ body.desktop-workspace .page-heading{margin-bottom:10px}
+ body.desktop-workspace .desktop-section-tabs{margin-bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.desktop-workspace *,body.desktop-workspace *:before,body.desktop-workspace *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ body.desktop-workspace .local-folder-shelf .shelf-project:is(:hover,:focus-visible) .folder-art{transform:none!important}
+}
+body.desktop-workspace.reduce-motion .local-folder-shelf .shelf-project:is(:hover,:focus-visible) .folder-art{transform:none!important}
+
+/* Scale each folder as a complete object, including its paper layers. */
+body.desktop-workspace .local-folder-shelf .folder-art{animation:none}
+body.desktop-workspace .clara-overview-actions .atelier-tools>button>.icon:first-child{width:25px;height:25px;padding:7px}
+
+/* Continuity pass: the interface feels like one workspace with moving objects. */
+.motion-page-ghost{position:fixed;z-index:3;overflow:hidden;pointer-events:none;contain:paint;opacity:1}
+.motion-page-ghost .page{margin:0;max-width:none;animation:none!important}
+.motion-page-ghost *{pointer-events:none!important;animation:none!important;transition:none!important}
+body.desktop-workspace .atlas-guide{transform-origin:200px 200px}
+body.desktop-workspace .atlas-center{transform-origin:center;transform-box:fill-box}
+body.desktop-workspace .ribbon-meter>i,body.desktop-workspace .volume-map-used{transform-origin:left center}
+body.desktop-workspace .atlas-sector path{transition:transform 450ms var(--motion-ease),filter 350ms,opacity 350ms;stroke-linejoin:round}
+body.desktop-workspace .atlas-sector:is(:hover,:focus-visible) path{transform:scale(1.045);filter:drop-shadow(0 5px 6px color-mix(in srgb,var(--accent) 20%,transparent))}
+body.desktop-workspace .atlas-context>h2{letter-spacing:-.04em}
+body.desktop-workspace .atlas-volume-facts>div{transition:background-color 180ms;border-radius:6px}
+body.desktop-workspace .atlas-volume-facts>div:hover{background:var(--surface);padding-inline:8px}
+body.desktop-workspace .system-ribbon>button{border-radius:0 9px 9px 0;padding-block:9px;transition:background-color 180ms,transform 240ms var(--motion-ease)}
+body.desktop-workspace .system-ribbon>button:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+body.desktop-workspace .ribbon-meter{height:6px}
+body.desktop-workspace .ribbon-meter>i{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 72%,var(--desk-paper)),var(--accent))}
+body.desktop-workspace .local-folder-shelf .shelf-project{position:relative;isolation:isolate;border-radius:18px}
+body.desktop-workspace .local-folder-shelf .shelf-project:before{content:'';position:absolute;inset:4px;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--accent) 5%,transparent);opacity:0;transform:scale(.95);transition:opacity 220ms,transform 420ms var(--motion-ease)}
+body.desktop-workspace .local-folder-shelf .shelf-project:is(:hover,:focus-visible,[aria-expanded=true]):before{opacity:1;transform:none}
+body.desktop-workspace .local-folder-shelf .folder-face{transition:transform 620ms var(--motion-ease),box-shadow 400ms}
+body.desktop-workspace .local-folder-shelf .folder-paper{transition:transform 650ms var(--motion-ease)}
+body.desktop-workspace .local-folder-shelf .shelf-project:is(:hover,:focus-visible) .folder-face{transform:rotateX(-28deg) rotate(-2deg) translateY(2px);box-shadow:0 14px 12px -10px #203c3945,inset 0 1px 1px #ffffff30}
+body.desktop-workspace .local-folder-shelf .shelf-project:is(:hover,:focus-visible) .paper-front{transform:translateY(-22px) rotate(-6deg)}
+body.desktop-workspace .local-folder-shelf .shelf-project:is(:hover,:focus-visible) .paper-back{transform:translateY(-16px) rotate(8deg)}
+body.desktop-workspace .toggle:after{transition:transform 320ms var(--motion-ease),box-shadow 200ms}
+body.desktop-workspace .toggle:active:after{box-shadow:0 2px 5px #173c3540}
+body.desktop-workspace .segment button{transition:background-color 200ms,box-shadow 200ms,color 200ms}
+body.desktop-workspace .theme-swatch{transition:transform 350ms var(--motion-ease),box-shadow 250ms}
+body.desktop-workspace .theme-swatch:hover{transform:translateY(-3px)}
+body.desktop-workspace .notch-shell{transition:width 550ms var(--motion-ease),border-radius 550ms var(--motion-ease),box-shadow 350ms,background-color 250ms}
+body.desktop-workspace .is-open .notch-panel{transition:opacity 320ms 70ms,transform 500ms var(--motion-ease),visibility 0s}
+body.desktop-workspace .pulse-action:hover>.icon{transform:translateY(-3px)}
+body.desktop-workspace .dialog[open]{animation:clara-dialog-arrive 330ms var(--motion-ease)}
+body.desktop-workspace .dialog[open]::backdrop{animation:clara-backdrop-arrive 220ms ease-out}
+@keyframes clara-dialog-arrive{from{opacity:.2;transform:translateY(12px) scale(.975)}to{opacity:1;transform:none}}
+@keyframes clara-backdrop-arrive{from{opacity:0}to{opacity:1}}
+body.desktop-workspace .toast{animation:clara-toast-arrive 320ms var(--motion-ease)}
+@keyframes clara-toast-arrive{from{opacity:0;translate:0 12px;scale:.97}to{opacity:1;translate:0 0;scale:1}}
+body.desktop-workspace ::selection{background:var(--accent-soft);color:var(--accent-ink)}
+body.desktop-workspace ::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--muted) 32%,var(--bg));border:2px solid var(--bg)}
+body.desktop-workspace ::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+body.desktop-workspace input,body.desktop-workspace textarea{caret-color:var(--accent)}
+body.motion-suspended *,body.motion-suspended *:before,body.motion-suspended *:after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+ .motion-page-ghost{display:none}
+ body.desktop-workspace .atlas-sector:is(:hover,:focus-visible) path{transform:none}
+ body.desktop-workspace .local-folder-shelf .shelf-project:before{transform:none}
+}
+body.desktop-workspace.reduce-motion .atlas-sector:is(:hover,:focus-visible) path{transform:none}
+
+body.desktop-workspace,body.desktop-workspace :is(.workspace,main,.sidebar,.toolbar,.app-footer,.assistant-panel){transition:background-color 360ms ease,color 240ms ease,border-color 240ms ease}
+body.desktop-workspace .atlas-sector path{transition:transform 450ms var(--motion-ease),filter 350ms,opacity 350ms,fill 360ms}
+body.desktop-workspace :is(.atlas-guide,.atlas-tick){transition:stroke 360ms}
+
+/* The two rail capsules fit their controls. Free space belongs between them. */
+body.desktop-workspace .sidebar>.desktop-navigation{flex:0 0 auto;min-height:auto;height:auto;padding:7px 5px;gap:4px;border-radius:22px}
+body.desktop-workspace .desktop-navigation .nav-link{height:50px;min-height:50px;gap:5px}
+body.desktop-workspace .brand{flex:0 0 35px;margin-bottom:22px}
+body.desktop-workspace .desktop-global{flex:0 0 auto;margin-top:auto;padding:7px 5px;gap:4px;background:var(--sidebar);border:1px solid color-mix(in srgb,var(--line) 65%,transparent);border-radius:21px}
+body.desktop-workspace .desktop-global>.nav-link:first-child{height:48px;min-height:48px;margin:0;gap:5px}
+body.desktop-workspace .desktop-global>:is(.nav-link,.sidebar-command){height:36px;min-height:36px;border-radius:13px;position:relative}
+body.desktop-workspace .desktop-global>:is(.nav-link,.sidebar-command):is(:hover,:focus-visible){background:var(--desk-paper);color:var(--accent)}
+body.desktop-workspace .desktop-global>.active{background:var(--desk-paper);box-shadow:0 3px 8px -5px #17382b40;color:var(--accent)}
+body.desktop-workspace .desktop-global>[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)}
+body.desktop-workspace .desktop-global>a[href="#settings"]:is(:hover,:focus-visible)>.icon{transform:rotate(45deg)}
+body.desktop-workspace .desktop-global>a[href="#history"]:is(:hover,:focus-visible)>.icon{transform:rotate(-16deg)}
+body.desktop-workspace .desktop-global>[data-notch-action]:is(:hover,:focus-visible)>.icon{transform:scale(1.12)}
+body.desktop-workspace .desktop-global [data-desktop=assistant]:is(:hover,:focus-visible)>.icon{transform:translateY(-2px) rotate(-6deg)}
+body.desktop-workspace .brand img{transition:transform 500ms var(--motion-ease)}
+body.desktop-workspace .brand:is(:hover,:focus-visible) img{transform:rotate(-12deg) scale(1.08)}
+body.desktop-workspace .desktop-navigation .nav-link .nav-text{transition:color 180ms,translate 250ms var(--motion-ease)}
+body.desktop-workspace .desktop-navigation .nav-link:is(:hover,:focus-visible) .nav-text{translate:0 1px;color:var(--accent)}
+.rail-tooltip{position:fixed;z-index:140;pointer-events:none;background:var(--desk-paper);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:11px;line-height:1.4;box-shadow:0 7px 20px -9px #18372d40;white-space:nowrap}
+.rail-tooltip[hidden]{display:none}
+@media(max-height:740px){
+ body.desktop-workspace .brand{margin-bottom:13px}
+ body.desktop-workspace .sidebar>.desktop-navigation{padding-block:6px;gap:3px}
+ body.desktop-workspace .desktop-navigation .nav-link{height:44px;min-height:44px}
+ body.desktop-workspace .desktop-global{padding-block:5px;gap:2px;margin-top:auto}
+ body.desktop-workspace .desktop-global>.nav-link:first-child{height:42px;min-height:42px}
+ body.desktop-workspace .desktop-global>:is(.nav-link,.sidebar-command){height:32px;min-height:32px}
+}
+body.desktop-workspace .sidebar{gap:14px}
+@media(prefers-reduced-motion:reduce){body.desktop-workspace .brand img,body.desktop-workspace .desktop-global .icon{transform:none!important}}
+body.desktop-workspace.reduce-motion .brand img,body.desktop-workspace.reduce-motion .desktop-global .icon{transform:none!important}
+
+@media(max-height:640px){
+ body.desktop-workspace .sidebar{padding-block:10px;gap:10px}
+ body.desktop-workspace .brand{flex-basis:28px;height:28px;margin-bottom:4px}
+ body.desktop-workspace .brand img{width:27px;height:27px}
+ body.desktop-workspace .desktop-navigation .nav-link{height:40px;min-height:40px;gap:3px}
+ body.desktop-workspace .desktop-global>.nav-link:first-child{height:38px;min-height:38px}
+ body.desktop-workspace .desktop-global>:is(.nav-link,.sidebar-command){height:30px;min-height:30px}
+}
+
+/* The theme spreads from the control, keeping the old workspace underneath. */
+html.theme-reveal::view-transition-old(root),
+html.theme-reveal::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.theme-reveal::view-transition-old(root){z-index:1}
+html.theme-reveal::view-transition-new(root){z-index:2}
+html.theme-reveal::view-transition-group(root){animation:none}
+html.theme-reveal *,html.theme-reveal *:before,html.theme-reveal *:after{transition:none!important}
+body.desktop-workspace .instrument-track>i{transform-origin:left center}
+body.desktop-workspace [data-motion-value]{font-variant-numeric:tabular-nums}
+
+/* A selected folder remains open while its inspector is visible. */
+body.desktop-workspace .atlas-graduations{transform-origin:200px 200px}
+body.desktop-workspace .atelier-folder-detail{animation:none}
+body.desktop-workspace .local-folder-shelf .shelf-project[aria-expanded=true] .folder-face{transform:rotateX(-22deg) rotate(-1deg) translateY(2px)}
+body.desktop-workspace .local-folder-shelf .shelf-project[aria-expanded=true] .paper-front{transform:translateY(-18px) rotate(-4deg)}
+body.desktop-workspace .local-folder-shelf .shelf-project[aria-expanded=true] .paper-back{transform:translateY(-12px) rotate(6deg)}
+body.desktop-workspace .local-folder-shelf .shelf-project[aria-expanded=true] .shelf-name{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){
+ body.desktop-workspace .local-folder-shelf .shelf-project[aria-expanded=true] :is(.folder-face,.paper-front,.paper-back){transform:none}
+}
+body.desktop-workspace.reduce-motion .local-folder-shelf .shelf-project[aria-expanded=true] :is(.folder-face,.paper-front,.paper-back){transform:none}
+
+/* Preserve the Windows caption area after all shared toolbar rules. */
+body.desktop-workspace.is-native .toolbar{padding-right:155px}
+
+.optimization-tools>button,.optimization-finding{transition:background-color 160ms,color 160ms}
+.optimization-tools>button:hover>span strong{color:var(--blue)}
+.optimization-tools>button>.icon:last-child{transition:transform 250ms var(--motion-ease)}
+.optimization-tools>button:hover>.icon:last-child{transform:translateX(4px)}
+.optimization-intro.is-reading .optimization-instrument>i{animation:clara-working 2.5s linear infinite}

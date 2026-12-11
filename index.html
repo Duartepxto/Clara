@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f9fb"><meta name="description" content="Clara. Um lugar para cuidar do teu PC.">
+  <link rel="preload" href="assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <title>Clara — O teu PC, em ordem.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/clara-mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="experience.css">
+  <link rel="stylesheet" href="notch.css">
+  <link rel="stylesheet" href="chrome.css">
+  <link rel="stylesheet" href="atelier.css">
+  <link rel="stylesheet" href="local.css">
+  <link rel="stylesheet" href="desktop.css">
+  <link rel="stylesheet" href="native.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="workbench.css">
+  <link rel="stylesheet" href="pages.css">
+  <link rel="stylesheet" href="interactions.css">
+</head>
+<body>
+<!-- THESIS: Clara is a directly usable Windows workspace: selected objects open content
+and evidence in place. The rejected shield-and-form opening is replaced.
+OWN-WORLD: Craft/Fey paper and graphite; Manrope interface, Inter data, saved user accent.
+STORY: Choose real files, review a copy, inspect resources and prepare a reinstall.
+FIRST VIEWPORT: Protection places source and destination objects across a working stage,
+with a compact review rail. Library and software open contextual content beside the list.
+FORM: Code-led Operate; seed clara-direct-workspaces-20261022. Dragging a followed folder
+only changes selection; file writes still require an explicit reviewed copy.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review,
+the verdict, DESIGN.md, and every shipping raster carrying its provenance. -->
+  <a class="skip-link" href="#main">Saltar para o conteúdo</a>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Navegação principal"></aside>
+    <div id="scrim" class="sidebar-scrim"></div>
+    <div class="workspace"><header id="toolbar" class="toolbar"></header><main id="main" tabindex="-1"></main><footer class="app-footer"><span class="status-dot"></span> Ambiente de demonstração <span class="footer-divider">·</span> Os teus ficheiros estão intactos.<span class="footer-end">Feito para teres tudo sob controlo.</span></footer></div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="dialog" class="dialog"></dialog>
+  <div id="tour"></div>
+  <div id="clara-notch" class="clara-notch"></div>
+  <input id="import-file" type="file" accept="application/json,.json" hidden>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "name": "clara-desktop",
+  "version": "0.20.0",
+  "description": "Clara — um lugar para cuidar do teu PC.",
+  "main": "electron/main.cjs",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "electron .",
+    "preview": "node server.mjs",
+    "icons": "node scripts/build-icons.mjs",
+    "dist:win": "npm run icons && electron-builder --win --x64",
+    "check": "node --check app.js && node --check experience.js && node --check notch.js && node --check desktop.js && node --check assistant.js && node --check workspace-model.js && node --check server.mjs && node --check local.js && node --check local-api.mjs && node --check backup-engine.mjs && node --check motion.js && node --check native-ui.js && node --check storage-view.js && node --check storage-engine.mjs && node --check electron/main.cjs && node --check electron/preload.cjs && node --check maintenance-engine.mjs && node --check optimization.js && node --check optimization-model.js && node --check environment-profile.js && node --check package-service.mjs && node --check telemetry-service.mjs && node --check live-monitor.js && node --check treemap.js && node --check restart.js && node --check boot-investigation.js && node --check page-scenes.js && node --check reinstall-service.mjs && node --check protection-desk.js && node --check library-inspector.js && node --check app-catalog.js && node --check history-explorer.js && node --check workspace-input.js",
+    "test:maintenance": "node --test scripts/test-maintenance.mjs"
+  },
+  "build": {
+    "appId": "pt.clara.desktop",
+    "productName": "Clara",
+    "directories": {
+      "output": "release/craft-fey"
+    },
+    "files": [
+      "*.js",
+      "*.mjs",
+      "*.css",
+      "index.html",
+      "electron/**/*",
+      "assets/**/*",
+      "scripts/windows-read.ps1",
+      "scripts/windows-monitor.ps1",
+      "package.json",
+      "scripts/windows-investigate.ps1"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "scripts/windows-read.ps1",
+      "scripts/windows-monitor.ps1",
+      "scripts/windows-investigate.ps1"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "artifactName": "Clara-${version}-Instalar.${ext}"
+    },
+    "portable": {
+      "artifactName": "Clara-${version}-Portatil.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^44.9.0",
+    "electron-builder": "^26.15.3",
+    "sharp": "^0.35.5"
+  }
+}

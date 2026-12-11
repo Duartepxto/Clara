@@ -1,0 +1,988 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-19T16:38:38.920878+00:00",
+  "title": "Design System: Clara",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Warm Desk"
+      },
+      "sidebar": {
+        "role": "neutral",
+        "displayName": "Warm Rail"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Soft Utility"
+      },
+      "surface-hover": {
+        "role": "neutral",
+        "displayName": "Utility Hover"
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Graphite"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Quiet Slate"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline Silver"
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Action alias / selected family"
+      },
+      "blue-soft": {
+        "role": "primary",
+        "displayName": "Selection alias / selected family"
+      },
+      "stage": {
+        "role": "neutral",
+        "displayName": "Spatial Ground"
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "Verified Green",
+        "tonalRamp": [
+          "oklch(15% 0.12 150)",
+          "oklch(26% 0.12 150)",
+          "oklch(38% 0.12 150)",
+          "oklch(49% 0.12 150)",
+          "oklch(61% 0.12 150)",
+          "oklch(72% 0.12 150)",
+          "oklch(84% 0.12 150)",
+          "oklch(95% 0.12 150)"
+        ]
+      },
+      "green-soft": {
+        "role": "secondary",
+        "displayName": "Soft Verified Green",
+        "tonalRamp": [
+          "oklch(15% 0.025 150)",
+          "oklch(26% 0.025 150)",
+          "oklch(38% 0.025 150)",
+          "oklch(49% 0.025 150)",
+          "oklch(61% 0.025 150)",
+          "oklch(72% 0.025 150)",
+          "oklch(84% 0.025 150)",
+          "oklch(95% 0.025 150)"
+        ]
+      },
+      "orange": {
+        "role": "secondary",
+        "displayName": "Caution Ochre",
+        "tonalRamp": [
+          "oklch(15% 0.1 65)",
+          "oklch(26% 0.1 65)",
+          "oklch(38% 0.1 65)",
+          "oklch(49% 0.1 65)",
+          "oklch(61% 0.1 65)",
+          "oklch(72% 0.1 65)",
+          "oklch(84% 0.1 65)",
+          "oklch(95% 0.1 65)"
+        ]
+      },
+      "orange-soft": {
+        "role": "secondary",
+        "displayName": "Soft Caution Ochre",
+        "tonalRamp": [
+          "oklch(15% 0.04 80)",
+          "oklch(26% 0.04 80)",
+          "oklch(38% 0.04 80)",
+          "oklch(49% 0.04 80)",
+          "oklch(61% 0.04 80)",
+          "oklch(72% 0.04 80)",
+          "oklch(84% 0.04 80)",
+          "oklch(95% 0.04 80)"
+        ]
+      },
+      "red": {
+        "role": "secondary",
+        "displayName": "Error Red",
+        "tonalRamp": [
+          "oklch(15% 0.14 25)",
+          "oklch(26% 0.14 25)",
+          "oklch(38% 0.14 25)",
+          "oklch(49% 0.14 25)",
+          "oklch(61% 0.14 25)",
+          "oklch(72% 0.14 25)",
+          "oklch(84% 0.14 25)",
+          "oklch(95% 0.14 25)"
+        ]
+      },
+      "videos": {
+        "role": "secondary",
+        "displayName": "Memory Apricot",
+        "tonalRamp": [
+          "oklch(15% 0.13 55)",
+          "oklch(26% 0.13 55)",
+          "oklch(38% 0.13 55)",
+          "oklch(49% 0.13 55)",
+          "oklch(61% 0.13 55)",
+          "oklch(72% 0.13 55)",
+          "oklch(84% 0.13 55)",
+          "oklch(95% 0.13 55)"
+        ]
+      },
+      "apps": {
+        "role": "secondary",
+        "displayName": "Tool Cornflower",
+        "tonalRamp": [
+          "oklch(15% 0.13 260)",
+          "oklch(26% 0.13 260)",
+          "oklch(38% 0.13 260)",
+          "oklch(49% 0.13 260)",
+          "oklch(61% 0.13 260)",
+          "oklch(72% 0.13 260)",
+          "oklch(84% 0.13 260)",
+          "oklch(95% 0.13 260)"
+        ]
+      },
+      "system": {
+        "role": "secondary",
+        "displayName": "System Slate",
+        "tonalRamp": [
+          "oklch(15% 0.03 255)",
+          "oklch(26% 0.03 255)",
+          "oklch(38% 0.03 255)",
+          "oklch(49% 0.03 255)",
+          "oklch(61% 0.03 255)",
+          "oklch(72% 0.03 255)",
+          "oklch(84% 0.03 255)",
+          "oklch(95% 0.03 255)"
+        ]
+      },
+      "projects": {
+        "role": "secondary",
+        "displayName": "Project Sage",
+        "tonalRamp": [
+          "oklch(15% 0.07 170)",
+          "oklch(26% 0.07 170)",
+          "oklch(38% 0.07 170)",
+          "oklch(49% 0.07 170)",
+          "oklch(61% 0.07 170)",
+          "oklch(72% 0.07 170)",
+          "oklch(84% 0.07 170)",
+          "oklch(95% 0.07 170)"
+        ]
+      },
+      "other": {
+        "role": "secondary",
+        "displayName": "Archive Lilac",
+        "tonalRamp": [
+          "oklch(15% 0.07 310)",
+          "oklch(26% 0.07 310)",
+          "oklch(38% 0.07 310)",
+          "oklch(49% 0.07 310)",
+          "oklch(61% 0.07 310)",
+          "oklch(72% 0.07 310)",
+          "oklch(84% 0.07 310)",
+          "oklch(95% 0.07 310)"
+        ]
+      },
+      "orbit-paper": {
+        "role": "neutral",
+        "displayName": "Orbit Paper"
+      },
+      "pulse-bg": {
+        "role": "neutral",
+        "displayName": "Sage Pulse Graphite"
+      },
+      "pulse-fg": {
+        "role": "neutral",
+        "displayName": "Pulse Paper"
+      },
+      "pulse-muted": {
+        "role": "neutral",
+        "displayName": "Pulse Slate"
+      },
+      "pulse-line": {
+        "role": "neutral",
+        "displayName": "Pulse Hairline"
+      },
+      "pulse-mint": {
+        "role": "primary",
+        "displayName": "Pulse light accent alias"
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Workbench Sage",
+        "tonalRamp": [
+          "oklch(15% 0.08 155)",
+          "oklch(26% 0.08 155)",
+          "oklch(38% 0.08 155)",
+          "oklch(49% 0.08 155)",
+          "oklch(61% 0.08 155)",
+          "oklch(72% 0.08 155)",
+          "oklch(84% 0.08 155)",
+          "oklch(95% 0.08 155)"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Deep Sage",
+        "tonalRamp": [
+          "oklch(15% 0.08 155)",
+          "oklch(26% 0.08 155)",
+          "oklch(38% 0.08 155)",
+          "oklch(49% 0.08 155)",
+          "oklch(61% 0.08 155)",
+          "oklch(72% 0.08 155)",
+          "oklch(84% 0.08 155)",
+          "oklch(95% 0.08 155)"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Soft Sage",
+        "tonalRamp": [
+          "oklch(15% 0.025 155)",
+          "oklch(26% 0.025 155)",
+          "oklch(38% 0.025 155)",
+          "oklch(49% 0.025 155)",
+          "oklch(61% 0.025 155)",
+          "oklch(72% 0.025 155)",
+          "oklch(84% 0.025 155)",
+          "oklch(95% 0.025 155)"
+        ]
+      },
+      "accent-light": {
+        "role": "primary",
+        "displayName": "Light Sage",
+        "tonalRamp": [
+          "oklch(15% 0.055 155)",
+          "oklch(26% 0.055 155)",
+          "oklch(38% 0.055 155)",
+          "oklch(49% 0.055 155)",
+          "oklch(61% 0.055 155)",
+          "oklch(72% 0.055 155)",
+          "oklch(84% 0.055 155)",
+          "oklch(95% 0.055 155)"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Sage Ink",
+        "tonalRamp": [
+          "oklch(15% 0.05 155)",
+          "oklch(26% 0.05 155)",
+          "oklch(38% 0.05 155)",
+          "oklch(49% 0.05 155)",
+          "oklch(61% 0.05 155)",
+          "oklch(72% 0.05 155)",
+          "oklch(84% 0.05 155)",
+          "oklch(95% 0.05 155)"
+        ]
+      },
+      "iris": {
+        "role": "primary",
+        "displayName": "Workbench Iris",
+        "tonalRamp": [
+          "oklch(15% 0.13 290)",
+          "oklch(26% 0.13 290)",
+          "oklch(38% 0.13 290)",
+          "oklch(49% 0.13 290)",
+          "oklch(61% 0.13 290)",
+          "oklch(72% 0.13 290)",
+          "oklch(84% 0.13 290)",
+          "oklch(95% 0.13 290)"
+        ]
+      },
+      "iris-hover": {
+        "role": "primary",
+        "displayName": "Deep Iris",
+        "tonalRamp": [
+          "oklch(15% 0.13 290)",
+          "oklch(26% 0.13 290)",
+          "oklch(38% 0.13 290)",
+          "oklch(49% 0.13 290)",
+          "oklch(61% 0.13 290)",
+          "oklch(72% 0.13 290)",
+          "oklch(84% 0.13 290)",
+          "oklch(95% 0.13 290)"
+        ]
+      },
+      "iris-soft": {
+        "role": "primary",
+        "displayName": "Soft Iris",
+        "tonalRamp": [
+          "oklch(15% 0.025 290)",
+          "oklch(26% 0.025 290)",
+          "oklch(38% 0.025 290)",
+          "oklch(49% 0.025 290)",
+          "oklch(61% 0.025 290)",
+          "oklch(72% 0.025 290)",
+          "oklch(84% 0.025 290)",
+          "oklch(95% 0.025 290)"
+        ]
+      },
+      "iris-light": {
+        "role": "primary",
+        "displayName": "Light Iris",
+        "tonalRamp": [
+          "oklch(15% 0.055 290)",
+          "oklch(26% 0.055 290)",
+          "oklch(38% 0.055 290)",
+          "oklch(49% 0.055 290)",
+          "oklch(61% 0.055 290)",
+          "oklch(72% 0.055 290)",
+          "oklch(84% 0.055 290)",
+          "oklch(95% 0.055 290)"
+        ]
+      },
+      "iris-ink": {
+        "role": "primary",
+        "displayName": "Iris Ink",
+        "tonalRamp": [
+          "oklch(15% 0.08 290)",
+          "oklch(26% 0.08 290)",
+          "oklch(38% 0.08 290)",
+          "oklch(49% 0.08 290)",
+          "oklch(61% 0.08 290)",
+          "oklch(72% 0.08 290)",
+          "oklch(84% 0.08 290)",
+          "oklch(95% 0.08 290)"
+        ]
+      },
+      "amber": {
+        "role": "primary",
+        "displayName": "Workbench Amber",
+        "tonalRamp": [
+          "oklch(15% 0.09 65)",
+          "oklch(26% 0.09 65)",
+          "oklch(38% 0.09 65)",
+          "oklch(49% 0.09 65)",
+          "oklch(61% 0.09 65)",
+          "oklch(72% 0.09 65)",
+          "oklch(84% 0.09 65)",
+          "oklch(95% 0.09 65)"
+        ]
+      },
+      "amber-hover": {
+        "role": "primary",
+        "displayName": "Deep Amber",
+        "tonalRamp": [
+          "oklch(15% 0.09 65)",
+          "oklch(26% 0.09 65)",
+          "oklch(38% 0.09 65)",
+          "oklch(49% 0.09 65)",
+          "oklch(61% 0.09 65)",
+          "oklch(72% 0.09 65)",
+          "oklch(84% 0.09 65)",
+          "oklch(95% 0.09 65)"
+        ]
+      },
+      "amber-soft": {
+        "role": "primary",
+        "displayName": "Soft Amber",
+        "tonalRamp": [
+          "oklch(15% 0.025 65)",
+          "oklch(26% 0.025 65)",
+          "oklch(38% 0.025 65)",
+          "oklch(49% 0.025 65)",
+          "oklch(61% 0.025 65)",
+          "oklch(72% 0.025 65)",
+          "oklch(84% 0.025 65)",
+          "oklch(95% 0.025 65)"
+        ]
+      },
+      "amber-light": {
+        "role": "primary",
+        "displayName": "Light Amber",
+        "tonalRamp": [
+          "oklch(15% 0.07 65)",
+          "oklch(26% 0.07 65)",
+          "oklch(38% 0.07 65)",
+          "oklch(49% 0.07 65)",
+          "oklch(61% 0.07 65)",
+          "oklch(72% 0.07 65)",
+          "oklch(84% 0.07 65)",
+          "oklch(95% 0.07 65)"
+        ]
+      },
+      "amber-ink": {
+        "role": "primary",
+        "displayName": "Amber Ink",
+        "tonalRamp": [
+          "oklch(15% 0.07 65)",
+          "oklch(26% 0.07 65)",
+          "oklch(38% 0.07 65)",
+          "oklch(49% 0.07 65)",
+          "oklch(61% 0.07 65)",
+          "oklch(72% 0.07 65)",
+          "oklch(84% 0.07 65)",
+          "oklch(95% 0.07 65)"
+        ]
+      },
+      "dark-bg": {
+        "role": "neutral",
+        "displayName": "Dark Workbench",
+        "tonalRamp": [
+          "oklch(15% 0.025 260)",
+          "oklch(26% 0.025 260)",
+          "oklch(38% 0.025 260)",
+          "oklch(49% 0.025 260)",
+          "oklch(61% 0.025 260)",
+          "oklch(72% 0.025 260)",
+          "oklch(84% 0.025 260)",
+          "oklch(95% 0.025 260)"
+        ]
+      },
+      "dark-sidebar": {
+        "role": "neutral",
+        "displayName": "Dark Chrome",
+        "tonalRamp": [
+          "oklch(15% 0.025 260)",
+          "oklch(26% 0.025 260)",
+          "oklch(38% 0.025 260)",
+          "oklch(49% 0.025 260)",
+          "oklch(61% 0.025 260)",
+          "oklch(72% 0.025 260)",
+          "oklch(84% 0.025 260)",
+          "oklch(95% 0.025 260)"
+        ]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Dark Utility",
+        "tonalRamp": [
+          "oklch(15% 0.025 260)",
+          "oklch(26% 0.025 260)",
+          "oklch(38% 0.025 260)",
+          "oklch(49% 0.025 260)",
+          "oklch(61% 0.025 260)",
+          "oklch(72% 0.025 260)",
+          "oklch(84% 0.025 260)",
+          "oklch(95% 0.025 260)"
+        ]
+      },
+      "dark-surface-hover": {
+        "role": "neutral",
+        "displayName": "Dark Utility Hover",
+        "tonalRamp": [
+          "oklch(15% 0.025 260)",
+          "oklch(26% 0.025 260)",
+          "oklch(38% 0.025 260)",
+          "oklch(49% 0.025 260)",
+          "oklch(61% 0.025 260)",
+          "oklch(72% 0.025 260)",
+          "oklch(84% 0.025 260)",
+          "oklch(95% 0.025 260)"
+        ]
+      },
+      "dark-text": {
+        "role": "neutral",
+        "displayName": "Dark Theme Paper",
+        "tonalRamp": [
+          "oklch(15% 0.015 260)",
+          "oklch(26% 0.015 260)",
+          "oklch(38% 0.015 260)",
+          "oklch(49% 0.015 260)",
+          "oklch(61% 0.015 260)",
+          "oklch(72% 0.015 260)",
+          "oklch(84% 0.015 260)",
+          "oklch(95% 0.015 260)"
+        ]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Dark Theme Slate",
+        "tonalRamp": [
+          "oklch(15% 0.03 260)",
+          "oklch(26% 0.03 260)",
+          "oklch(38% 0.03 260)",
+          "oklch(49% 0.03 260)",
+          "oklch(61% 0.03 260)",
+          "oklch(72% 0.03 260)",
+          "oklch(84% 0.03 260)",
+          "oklch(95% 0.03 260)"
+        ]
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "Dark Hairline",
+        "tonalRamp": [
+          "oklch(15% 0.025 260)",
+          "oklch(26% 0.025 260)",
+          "oklch(38% 0.025 260)",
+          "oklch(49% 0.025 260)",
+          "oklch(61% 0.025 260)",
+          "oklch(72% 0.025 260)",
+          "oklch(84% 0.025 260)",
+          "oklch(95% 0.025 260)"
+        ]
+      },
+      "dark-accent-soft": {
+        "role": "primary",
+        "displayName": "Dark Sage Selection",
+        "tonalRamp": [
+          "oklch(15% 0.04 155)",
+          "oklch(26% 0.04 155)",
+          "oklch(38% 0.04 155)",
+          "oklch(49% 0.04 155)",
+          "oklch(61% 0.04 155)",
+          "oklch(72% 0.04 155)",
+          "oklch(84% 0.04 155)",
+          "oklch(95% 0.04 155)"
+        ]
+      },
+      "pulse-iris-bg": {
+        "role": "neutral",
+        "displayName": "Iris Pulse Graphite",
+        "tonalRamp": [
+          "oklch(15% 0.025 290)",
+          "oklch(26% 0.025 290)",
+          "oklch(38% 0.025 290)",
+          "oklch(49% 0.025 290)",
+          "oklch(61% 0.025 290)",
+          "oklch(72% 0.025 290)",
+          "oklch(84% 0.025 290)",
+          "oklch(95% 0.025 290)"
+        ]
+      },
+      "pulse-amber-bg": {
+        "role": "neutral",
+        "displayName": "Amber Pulse Graphite",
+        "tonalRamp": [
+          "oklch(15% 0.025 65)",
+          "oklch(26% 0.025 65)",
+          "oklch(38% 0.025 65)",
+          "oklch(49% 0.025 65)",
+          "oklch(61% 0.025 65)",
+          "oklch(72% 0.025 65)",
+          "oklch(84% 0.025 65)",
+          "oklch(95% 0.025 65)"
+        ]
+      },
+      "desk-paper": {
+        "role": "neutral",
+        "displayName": "Inset White Paper"
+      },
+      "dark-desk-paper": {
+        "role": "neutral",
+        "displayName": "Dark Inset Paper"
+      },
+      "dark-stage": {
+        "role": "neutral",
+        "displayName": "Dark Spatial Ground"
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Page Headline",
+        "purpose": "Current atelier desktop page titles in the system font; separate demonstration retains its inherited scale."
+      },
+      "home-headline": {
+        "displayName": "Home Headline",
+        "purpose": "Slightly larger demonstration overview title."
+      },
+      "title": {
+        "displayName": "Section Title",
+        "purpose": "Compact content group headings."
+      },
+      "body": {
+        "displayName": "Operational Body",
+        "purpose": "Tables, details and explanatory copy."
+      },
+      "label": {
+        "displayName": "Control Label",
+        "purpose": "Compact buttons and navigation."
+      },
+      "metric": {
+        "displayName": "Storage Metric",
+        "purpose": "Storage totals and summary strips."
+      },
+      "local-headline": {
+        "purpose": "Desktop page headings: 28px, weight550, line-height1.2, tracking-.8px; final native.css Clara atelier block is authoritative.",
+        "displayName": "Local page headline"
+      }
+    },
+    "shadows": [
+      {
+        "name": "navigation-active",
+        "value": "0 3px 9px -5px #1b352b55",
+        "purpose": "Selected atelier navigation item."
+      },
+      {
+        "name": "primary-action",
+        "value": "0 3px 7px #4b6caa14",
+        "purpose": "Small resting action elevation."
+      },
+      {
+        "name": "folder-face",
+        "value": "0 9px 9px -8px #2c405943,inset 0 1px 1px #ffffff30",
+        "purpose": "Physical separation between layered folder pieces."
+      },
+      {
+        "name": "command-foreground",
+        "value": "0 25px 100px #15203930,0 4px 10px #1520390c",
+        "purpose": "Foreground local action palette."
+      },
+      {
+        "name": "detail-drawer",
+        "value": "-20px 0 80px #16274618",
+        "purpose": "Right-side contextual detail layer."
+      },
+      {
+        "name": "pulse-compact",
+        "value": "0 12px 30px -18px #1c352b50",
+        "purpose": "Final atelier Pulse shell shadow."
+      },
+      {
+        "name": "pulse-expanded",
+        "value": "0 12px 30px -18px #1c352b50",
+        "purpose": "Final atelier Pulse shell shadow."
+      },
+      {
+        "name": "workspace",
+        "value": "none",
+        "purpose": "Flat full-window utility framing; structure comes from tone and separators."
+      },
+      {
+        "name": "rail",
+        "value": "none",
+        "purpose": "Flat full-window utility framing; structure comes from tone and separators."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Shared settling curve."
+      },
+      {
+        "name": "folder-hover",
+        "value": "180ms object lift; 620ms face; 650ms papers",
+        "purpose": "Local folder lifts 4px with pointer tilt, opens its front face and separates paper layers on hover/focus. No idle animation."
+      },
+      {
+        "name": "orbit-state",
+        "value": ".32s opacity/filter, .5s transform",
+        "purpose": "Category selection and hover."
+      },
+      {
+        "name": "drawer-entry",
+        "value": ".35s",
+        "purpose": "Contextual drawer arrival."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce / body.reduce-motion",
+        "purpose": "Disable motion. Interrupted geometry tweens settle to final data; hidden documents cancel script animations, remove departure ghosts and pause CSS animations."
+      },
+      {
+        "name": "instant-render",
+        "value": "animation: none !important",
+        "purpose": "Separate demonstration category changes avoid replaying entrance animation; desktop uses bounded route and changed-value feedback."
+      },
+      {
+        "name": "pulse-expand",
+        "value": ".44s cubic-bezier(.22,1,.36,1)",
+        "purpose": "One shell expands in width as the reveal grid opens; content rises from -7px."
+      },
+      {
+        "name": "pulse-progress",
+        "value": ".24s linear",
+        "purpose": "Selected family progress fills scale from the left."
+      },
+      {
+        "name": "pulse-working",
+        "value": "1.5s transfer dots / 1.2s alternating glyph bars",
+        "purpose": "Running operation indicators; disabled for reduced motion."
+      },
+      {
+        "name": "rail-tooltip",
+        "value": ".18s hover delay / immediate on focus",
+        "purpose": "Written names for compact icons."
+      },
+      {
+        "value": "1.5s ease-out infinite",
+        "name": "diagnostic-listen",
+        "purpose": "Expanding outline while requesting a diagnostic snapshot; disabled under reduced motion."
+      },
+      {
+        "name": "atelier-instrument-entry",
+        "value": "760ms ratio; 850ms guide; 220ms ticks with 6ms stagger",
+        "purpose": "Interpolate real used/free arc geometry and restore exact final paths. Center stays upright; changed center settles over 350ms."
+      },
+      {
+        "name": "desktop-selection",
+        "value": "300ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Rail and tab selected surfaces move between active positions."
+      },
+      {
+        "name": "desktop-route",
+        "value": "420ms incoming; 180ms outgoing",
+        "purpose": "Directional page continuity follows rail movement. Outgoing clone is inert and accessibility-hidden; actions are immediate."
+      },
+      {
+        "name": "changed-reading",
+        "value": "360ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Changed non-disk written readings settle from 7px below."
+      },
+      {
+        "name": "folder-entry",
+        "value": "500ms; stagger 40ms, capped at 200ms",
+        "purpose": "Folder collection arrival after route or tab change."
+      },
+      {
+        "name": "folder-layout",
+        "value": "540ms artwork / 460ms label",
+        "purpose": "Preserve folder identity across shelf/list by interpolating prior position and size into the next layout."
+      },
+      {
+        "name": "resource-fill",
+        "value": "650ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Ribbon meters and volume fills scale from the left to the current measurement."
+      },
+      {
+        "name": "icon-acknowledgement",
+        "value": "330ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Pointer and keyboard presses share a small icon compression and rebound."
+      },
+      {
+        "name": "dialog-arrival",
+        "value": "330ms dialog / 220ms backdrop",
+        "purpose": "Dialog opacity, 12px translation and .975 scale settle together."
+      },
+      {
+        "name": "theme-transition",
+        "value": "360ms surface/fill/stroke; 240ms text/borders",
+        "purpose": "Blend theme colors while keeping measured state and object positions stable."
+      },
+      {
+        "name": "operational-row-entry",
+        "value": "340ms; delay capped at 100ms",
+        "purpose": "Reveal up to 12 operational rows after route or tab changes."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "desktop-window-minimum",
+        "value": "720px × 500px"
+      },
+      {
+        "name": "compact-rail",
+        "value": "950px"
+      },
+      {
+        "name": "assistant-overlay",
+        "value": "1200px"
+      },
+      {
+        "name": "compact-overview-container",
+        "value": "960px"
+      },
+      {
+        "name": "compact-workspace-container",
+        "value": "670px"
+      },
+      {
+        "name": "compact-window-height",
+        "value": "740px"
+      },
+      {
+        "name": "page-maximum-width",
+        "value": "1580px"
+      }
+    ],
+    "desktopScope": {
+      "toolbar": "64px final cascade",
+      "functionalBoundary": "Local draft only; no inference, repairs, actual startup/process control or recovery.",
+      "platform": "Windows desktop only",
+      "assistant": "360px optional pane; overlay at <=1150px",
+      "version": "atelier 0.9.1",
+      "sourceAuthority": "native.css final Clara atelier block; local.js volumeAtlas/overview; desktop.js data-page",
+      "footer": "32px",
+      "pulse": "hidden at rest; 270x40px compact, 480px expanded, top73px",
+      "rail": "86px / 80px at <=1150px",
+      "main": "White paper; 24px top-left corner; 29px 34px 36px padding, 25px compact, 33px 44px 42px wide; no maximum width",
+      "overview": "Instrument + 245px task list with 30px gap; 205px/20px compact, 290px/40px wide; lower three-column folder collection",
+      "tabs": "17px selected pills; 11px labels; no underline"
+    },
+    "nativeComponentConstraints": {
+      "source": "native.css and electron/main.cjs",
+      "scope": "Observed component exceptions, not additions to the general type/radius scales.",
+      "chrome": "1420 × 960px initial window; 1000 × 720px minimum; final toolbar 64px, native assistant header 60px, Windows overlay 46px. Controls are no-drag. Later atelier toolbar padding is 36px horizontal; assistant-open right padding 25px. Native visual QA remains unestablished.",
+      "identity": "Authored Sage C/fold SVG mark and paper-tile SVG icon; generated PNG/ICO. Rail 32px image in 40px slot; About image 82px and title 26px.",
+      "folderPicker": "36 × 38px; radius 9px; icon 17px.",
+      "scanProgress": "Radius 18px; heading 20px; indeterminate motion 1.5s ease-in-out alternate, removed for reduced motion.",
+      "explorer": "Two equal columns, 35px gap, 25px padding, 20px radius, chart maximum 410px; entry list maximum height 420px. Inspector title 24px; map size labels 10px.",
+      "smallShapes": "Breadcrumb radius 6px; map-entry and selected-row radii 5px.",
+      "dataMeaning": "Folder explorer colors distinguish measured siblings, not category types; logical size, partial coverage and grouped remainder remain written.",
+      "atelierTypography": "Page 28px; location 20px; collection 17px; context 25px / 23px compact; rail/timestamps/footer 9px; task tabs 11px; folder name/status 12px/10px. Component roles only, not a new general scale.",
+      "dial": "50 ticks at 2% intervals; longer every fifth tick; occupied/free/capacity fact rows; center value29px, caption10px, embedded label8px."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Compact action using the selected family accent; white text in light and dark themes.",
+      "html": "<button class=\"ds-primary\">Conhecer o meu PC</button>",
+      "css": ".ds-primary{font:550 11px -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;background:var(--accent,#397560);color:#fff;border:0;border-radius:12px;padding:10px 15px;min-height:36px;cursor:pointer;box-shadow:0 4px 10px -6px var(--accent-ink,#234838);transition:background .18s,box-shadow .18s}.ds-primary:hover{background:var(--accent-hover,#2c624f);box-shadow:0 3px 9px #006cdb25}.ds-primary:focus-visible{outline:2px solid var(--blue,#397560);outline-offset:4px}.ds-primary:active{transform:translateY(1px)}.ds-primary:disabled{opacity:.5;cursor:default}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Paper action with a thin structural edge.",
+      "html": "<button class=\"ds-secondary\">Ver projetos</button>",
+      "css": ".ds-secondary{font:550 11px -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;background:var(--desk-paper,#fff);color:var(--text,#29313e);border:1px solid var(--line,#dce3ed);border-radius:12px;padding:10px 15px;min-height:36px;cursor:pointer;box-shadow:0 1px 2px #18263805;transition:background .18s}.ds-secondary:hover{background:var(--surface,#f1f4f8)}.ds-secondary:focus-visible{outline:2px solid var(--blue,#397560);outline-offset:4px}.ds-secondary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Project search",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled desktop library search; combines with Todas as pastas / Por copiar task filters.",
+      "html": "<label class=\"ds-search\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"m15 15 5 5\"/></svg><input aria-label=\"Pesquisar projetos\" placeholder=\"Encontrar um projeto…\"></label>",
+      "css": ".ds-search{display:flex;position:relative;align-items:center;width:245px;max-width:100%}.ds-search svg{position:absolute;left:11px;width:15px;height:15px;fill:none;stroke:var(--muted,#667285);stroke-width:1.65;pointer-events:none}.ds-search input{width:100%;min-width:0;min-height:36px;font:12px -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;padding:9px 11px 9px 34px;border:1px solid var(--line,#dce3ed);border-radius:11px;background:var(--bg,#fbfcfe);color:var(--text,#29313e);caret-color:var(--blue,#397560)}.ds-search input::placeholder{color:var(--muted,#667285)}.ds-search input:hover{border-color:#b8bec7}.ds-search input:focus-visible{outline:3px solid var(--blue,#397560);outline-offset:4px}"
+    },
+    {
+      "name": "Labelled desktop navigation",
+      "kind": "nav",
+      "refersTo": "nav-active",
+      "description": "Six task areas in an 86px rail (80px at <=1150px); 23px navigation tray, 56px items, 16px corners and persistent 9px labels. Contextual tabs are 17px pills. Final native.css atelier block is authoritative.",
+      "html": "<nav class=\"ds-desktop-nav\" aria-label=\"Áreas principais\"><button aria-current=\"page\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/></svg><span>PC</span></button><button><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M4 15h16M8 18h1\"/></svg><span>Espaço</span></button></nav>",
+      "css": ".ds-desktop-nav{width:56px;display:flex;flex-direction:column;gap:6px;padding:9px 5px;background:var(--sidebar,#e8e8e1);border:1px solid var(--line,#dddfd5);border-radius:23px;font-family:\"Segoe UI\",sans-serif}.ds-desktop-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:56px;border:0;border-radius:16px;background:transparent;color:var(--muted,#626e64);font:500 9px \"Segoe UI\",sans-serif;cursor:pointer;transition:background .2s,color .2s,transform .25s cubic-bezier(.16,1,.3,1)}.ds-desktop-nav button[aria-current=page]{background:var(--desk-paper,#fff);color:var(--blue,#397560);box-shadow:0 3px 9px -5px #1b352b55}.ds-desktop-nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6}.ds-desktop-nav button:hover{transform:translateY(-1px)}.ds-desktop-nav button:focus-visible{outline:2px solid var(--blue,#397560);outline-offset:4px}.ds-desktop-nav button:active{transform:translateY(1px)}@media(prefers-reduced-motion:reduce){.ds-desktop-nav button{transition:none}}"
+    },
+    {
+      "name": "Verified badge",
+      "kind": "chip",
+      "refersTo": "badge-success",
+      "description": "Noninteractive semantic status with a written label.",
+      "html": "<span class=\"ds-badge\"><svg aria-hidden=\"true\" viewBox=\"0 0 16 16\"><path d=\"m3 8 3 3 7-7\"/></svg>Cópia verificada</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;gap:5px;font:10px -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;padding:4px 7px;border-radius:6px;background:var(--green-soft,#e9f5ed);color:var(--green,#21804b);white-space:nowrap}.ds-badge svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5}"
+    },
+    {
+      "name": "Storage category",
+      "kind": "custom",
+      "description": "Separate demonstration inspector row connecting a synthetic category color, label and exact size.",
+      "html": "<button class=\"ds-category\"><i></i><span>Vídeos e memórias</span><strong>286 GB</strong><svg aria-hidden=\"true\" viewBox=\"0 0 16 16\"><path d=\"m6 4 4 4-4 4\"/></svg></button>",
+      "css": ".ds-category{display:flex;align-items:center;gap:9px;width:100%;padding:15px 0;border:0;border-bottom:1px solid var(--line,#dce3ed);background:transparent;color:var(--text,#29313e);text-align:left;font:11px -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;cursor:pointer}.ds-category i{width:7px;height:7px;border-radius:50%;background:#e99558}.ds-category strong{margin-left:auto;font-size:11px;font-weight:500;white-space:nowrap}.ds-category svg{width:12px;height:12px;fill:none;stroke:var(--muted,#667285);stroke-width:1.65}.ds-category:hover{color:var(--blue,#397560)}.ds-category:focus-visible{outline:3px solid var(--blue,#397560);outline-offset:4px}.ds-category:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Project folder",
+      "kind": "custom",
+      "description": "Dimensional folder shared by the real tracked library and separate demonstration; full object/name/status form one button. Tracked paths do not imply scanned content; recorded copies refer to captured versions. Motion refinement uses 145 × 102px artwork, 125 × 88px in narrow content, and scales the complete object to 48% for list rows.",
+      "html": "<button class=\"ds-project\"><span class=\"ds-folder\"><span class=\"ds-back\"></span><span class=\"ds-paper ds-paper-back\"></span><span class=\"ds-paper ds-paper-front\"><svg aria-hidden=\"true\" viewBox=\"0 0 120 70\"><rect width=\"120\" height=\"70\" fill=\"#e5edf0\"/><circle cx=\"93\" cy=\"18\" r=\"9\" fill=\"#f1d8ad\"/><path d=\"M0 55 32 19 67 57 92 31 120 61V70H0Z\" fill=\"#a1b8aa\"/><path d=\"m0 65 40-27 39 32H0Z\" fill=\"#6f9181\"/></svg></span><span class=\"ds-face\"></span></span><strong>Serra de Sintra</strong><small>86,4 GB · Por guardar</small></button>",
+      "css": ".ds-project{display:flex;flex-direction:column;align-items:flex-start;background:none;border:0;border-bottom:1px solid transparent;padding:14px 14px 16px;border-radius:17px;color:var(--text,#29313e);cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;text-align:left}.ds-folder{display:block;position:relative;width:150px;height:106px;margin:9px auto 0;perspective:500px}.ds-back{position:absolute;inset:19px 2px 0;background:#b8c8e9;border:1px solid #8a9fc8;border-radius:5px 7px 6px 6px;transform:rotate(-3deg);transform-origin:bottom}.ds-back:before{content:\"\";position:absolute;top:-9px;left:-1px;width:57px;height:12px;border-radius:6px 12px 0 0;background:#b8c8e9;border-top:1px solid #8a9fc8;border-left:1px solid #8a9fc8}.ds-paper{position:absolute;left:15px;right:15px;bottom:9px;height:83px;background:#fff;border:1px solid #aeb6c51f;border-radius:3px;z-index:1;box-shadow:0 2px 4px #22375408;transition:transform .65s cubic-bezier(.16,1,.3,1)}.ds-paper-back{transform:translateY(-9px) rotate(4deg);background:#f9fafb}.ds-paper-front{transform:translateY(-5px) rotate(-5deg);padding:5px;overflow:hidden}.ds-paper svg{width:100%;height:100%}.ds-face{position:absolute;inset:41px 0 0;background:linear-gradient(140deg,#b8c8e9,#9cb2df);border:1px solid #8a9fc8;border-top-color:#ffffff90;z-index:2;border-radius:4px 4px 7px 7px;box-shadow:0 9px 9px -8px #2c405943,inset 0 1px 1px #ffffff30;transform:rotateX(-13deg) rotate(-2deg);transform-origin:bottom;transition:transform .65s cubic-bezier(.16,1,.3,1)}.ds-project strong{font-size:12px;font-weight:550;line-height:1.4;margin-top:13px}.ds-project small{font-size:10px;line-height:1.5;color:var(--muted,#667285);margin-top:5px}.ds-project:hover{border-bottom-color:var(--line,#dce3ed)}.ds-project:hover .ds-face{transform:rotateX(-24deg) rotate(-2deg) translateY(2px)}.ds-project:hover .ds-paper-front{transform:translateY(-19px) rotate(-7deg)}.ds-project:hover .ds-paper-back{transform:translateY(-18px) rotate(7deg)}.ds-project:focus-visible{outline:3px solid var(--blue,#397560);outline-offset:4px}.ds-project:active{transform:translateY(1px)}@media(prefers-reduced-motion:reduce){.ds-paper,.ds-face{transition:none}} .ds-folder{filter:saturate(.8);transition:transform .45s cubic-bezier(.16,1,.3,1),filter .3s}.ds-project:hover{background:var(--bg,#f1f0eb)}.ds-project:hover .ds-folder{transform:translateY(-5px) rotate(-2deg);filter:saturate(1)}@media(prefers-reduced-motion:reduce){.ds-folder{transition:none}}"
+    },
+    {
+      "name": "Command option",
+      "kind": "custom",
+      "description": "Selected row in the separate demonstration action finder. The local workspace opens an explicit action list.",
+      "html": "<button class=\"ds-command\" role=\"option\" aria-selected=\"true\"><span class=\"ds-command-icon\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m12 3 8 3v6c0 5-8 9-8 9S4 17 4 12V6Z\"/><path d=\"m8 12 3 3 5-6\"/></svg></span><span><strong>Verificar cópias de segurança</strong><small>Projetos pendentes · HDD Arquivo</small></span></button>",
+      "css": ".ds-command{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:8px;background:color-mix(in srgb,var(--accent,#397560) 25%,transparent);text-align:left;color:var(--text,#29313e);cursor:pointer;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}.ds-command-icon{display:grid;place-items:center;width:33px;height:33px;border-radius:8px;background:var(--bg,#fbfcfe);flex-shrink:0}.ds-command svg{width:16px;height:16px;fill:none;stroke:var(--blue,#397560);stroke-width:1.65}.ds-command strong{display:block;font-size:12px;font-weight:500;line-height:1.4}.ds-command small{display:block;color:var(--muted,#667285);font-size:10px;margin-top:4px}.ds-command:hover{background:color-mix(in srgb,var(--accent,#397560) 25%,transparent)}.ds-command:focus-visible{outline:3px solid var(--blue,#397560);outline-offset:4px}.ds-command:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Enabled switch",
+      "kind": "custom",
+      "description": "Compact native-like switch with an accessible checked state.",
+      "html": "<button class=\"ds-switch\" role=\"switch\" aria-label=\"Animações suaves\" aria-checked=\"true\"></button>",
+      "css": ".ds-switch{display:inline-block;position:relative;width:32px;height:19px;padding:0;border:0;background:var(--accent,#397560);border-radius:30px;cursor:pointer;transition:background .2s}.ds-switch:before{content:\"\";position:absolute;left:2px;top:2px;width:15px;height:15px;background:#fff;border-radius:50%;box-shadow:0 1px 3px #0002;transform:translateX(13px);transition:transform .25s cubic-bezier(.16,1,.3,1)}.ds-switch[aria-checked=false]{background:#c8cdd3}.ds-switch[aria-checked=false]:before{transform:none}.ds-switch:hover{filter:brightness(.97)}.ds-switch:focus-visible{outline:3px solid var(--blue,#397560);outline-offset:4px}.ds-switch:active{transform:translateY(1px)}@media(prefers-reduced-motion:reduce){.ds-switch,.ds-switch:before{transition:none}}"
+    },
+    {
+      "name": "Clara Pulse / demonstration",
+      "kind": "custom",
+      "refersTo": "pulse-panel",
+      "description": "Explicitly synthetic demonstration specimen shown expanded for inspection. Runtime Pulse starts hidden at rest, appears compact for operations and opens detail on request. Selected theme/accent material matches the canvas.",
+      "html": "<section class=\"ds-pulse\" aria-label=\"Controlo rápido do PC\"><button class=\"ds-pulse-trigger\" aria-expanded=\"true\" aria-controls=\"ds-pulse-body\"><span class=\"ds-pulse-glyph\" aria-hidden=\"true\">▂▅█▃</span><strong>Controlo rápido</strong><span>CPU 18%</span><svg aria-hidden=\"true\" viewBox=\"0 0 16 16\"><path d=\"m4 10 4-4 4 4\"/></svg></button><div id=\"ds-pulse-body\" class=\"ds-pulse-body\"><h2>O teu PC, agora.</h2><div class=\"ds-pulse-resources\"><button>Processador<strong>18<small>%</small></strong><span class=\"ds-pulse-bars ds-pulse-cpu\"></span><small>12 núcleos</small></button><button>Memória<strong>10,4<small> GB</small></strong><span class=\"ds-pulse-bars ds-pulse-ram\"></span><small>32 GB no total</small></button><button>SSD<strong>412<small> GB</small></strong><span class=\"ds-pulse-bars ds-pulse-disk\"></span><small>588 GB livres</small></button></div><div class=\"ds-pulse-backup\"><span class=\"ds-pulse-shield\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m12 3 8 3v6c0 5-8 9-8 9S4 17 4 12V6Z\"/><path d=\"m8 12 3 3 5-6\"/></svg><i>2</i></span><div><strong>88,2 GB por proteger</strong><p>2 projetos sem cópia verificada.</p></div><button class=\"ds-pulse-primary\">Guardar →</button></div><div class=\"ds-pulse-shortcuts\"><button><span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M4 15h16M8 18h1\"/></svg></span>Analisar disco</button><button><span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m14 3 7 7-11 11-7-7ZM7 10l7 7\"/></svg></span>Rever limpeza</button><button><span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M4 10a8 8 0 1 1 1 9M4 4v6h6\"/></svg></span>Reinstalar</button></div></div><footer class=\"ds-pulse-footer\"><button>Todas as ações <kbd>Ctrl K</kbd></button><span>Dados de exemplo</span></footer></section>",
+      "css": ".ds-pulse{--pulse-fg:#f5f7fa;--pulse-muted:#b0b8c5;--pulse-line:#ffffff0d;--pulse-mint:var(--accent-light,#c0e2cd);width:480px;max-width:100%;background:var(--pulse-bg,#252c29);color:var(--pulse-fg);border:1px solid #ffffff16;border-radius:23px;box-shadow:0 3px 8px #1a243214;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-variant-numeric:tabular-nums;color-scheme:dark}.ds-pulse button{font-family:inherit;cursor:pointer;border:0}.ds-pulse svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.4}.ds-pulse-trigger{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 16px;background:transparent;color:var(--pulse-fg);font-size:11px}.ds-pulse-trigger strong{flex:1;text-align:left;font-weight:550}.ds-pulse-trigger>span:last-of-type{font-size:10px;color:var(--pulse-muted)}.ds-pulse-trigger>svg{width:10px;height:10px}.ds-pulse-glyph{color:var(--pulse-mint)}.ds-pulse-body{padding:12px 23px 0}.ds-pulse h2{font-size:21px;line-height:1.25;letter-spacing:-.6px;font-weight:550;margin:0 0 22px}.ds-pulse-resources{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:25px}.ds-pulse-resources button{min-width:0;text-align:left;background:none;color:var(--pulse-muted);font-size:10px;padding:0;border-radius:7px}.ds-pulse-resources strong{display:block;color:var(--pulse-fg);font-size:22px;font-weight:450;line-height:1.3;letter-spacing:-.5px;margin-top:3px}.ds-pulse-resources strong small{font-size:10px;letter-spacing:0}.ds-pulse-resources small{font-size:9px;color:var(--pulse-muted)}.ds-pulse-bars{display:block;height:16px;margin:12px 0 9px;background:repeating-linear-gradient(90deg,#ffffff10 0 4px,transparent 4px 7px);position:relative}.ds-pulse-bars:before{content:\"\";position:absolute;inset:0 auto 0 0;width:18%;background:repeating-linear-gradient(90deg,#c0e2cd 0 4px,transparent 4px 7px)}.ds-pulse-ram:before{width:32.5%;background:repeating-linear-gradient(90deg,var(--accent-light,#c0e2cd) 0 4px,transparent 4px 7px)}.ds-pulse-disk:before{width:41.2%;background:repeating-linear-gradient(90deg,var(--accent-light,#c0e2cd) 0 4px,transparent 4px 7px)}.ds-pulse-backup{display:flex;align-items:center;gap:13px;padding:17px 0;border-top:1px solid var(--pulse-line);border-bottom:1px solid var(--pulse-line)}.ds-pulse-shield{position:relative;display:grid;place-items:center;flex-shrink:0;width:41px;height:46px;border-radius:13px;background:#c0e2cd0b;border:1px solid #c0e2cd1c;color:var(--pulse-mint)}.ds-pulse-shield i{position:absolute;right:-3px;bottom:-2px;width:15px;height:15px;display:grid;place-items:center;border-radius:50%;font-size:8px;font-style:normal;color:var(--accent-ink,#234838);background:var(--pulse-mint)}.ds-pulse-backup>div{flex:1;min-width:0}.ds-pulse-backup strong{display:block;font-size:12px;font-weight:500}.ds-pulse-backup p{font-size:10px;color:var(--pulse-muted);margin:4px 0 0}.ds-pulse-primary{border-radius:22px;padding:9px 12px;font-size:10px;font-weight:600;background:var(--pulse-mint);color:#20362c;white-space:nowrap}.ds-pulse-primary:hover{background:#d0efdf}.ds-pulse-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:21px 0 24px}.ds-pulse-shortcuts button{display:flex;flex-direction:column;align-items:center;gap:9px;background:none;color:var(--pulse-muted);font-size:10px;padding:0;border-radius:12px}.ds-pulse-shortcuts button>span{display:grid;place-items:center;width:40px;height:40px;background:#ffffff07;border:1px solid #ffffff09;border-radius:14px;color:#d2dbe8;transition:transform .3s cubic-bezier(.16,1,.3,1),background .2s}.ds-pulse-shortcuts button:hover>span{transform:translateY(-3px);background:#ffffff10}.ds-pulse-footer{display:flex;align-items:center;justify-content:space-between;padding:14px 23px 17px;background:#0000000d;color:var(--pulse-muted);font-size:9px}.ds-pulse-footer button{color:inherit;background:none;font-size:10px;padding:3px 0}.ds-pulse-footer kbd{font:8px inherit;background:#ffffff0a;padding:3px 5px;border-radius:5px;margin-left:8px}.ds-pulse-trigger:hover{background:#ffffff06}.ds-pulse-resources button:hover strong,.ds-pulse-footer button:hover{color:var(--pulse-mint)}.ds-pulse button:focus-visible{outline:2px solid var(--accent-light,#c0e2cd);outline-offset:4px}.ds-pulse-trigger:focus-visible{outline-offset:-5px!important}.ds-pulse-primary:active{transform:translateY(1px)}@media(max-width:640px){.ds-pulse{border-radius:23px}.ds-pulse-body{padding:14px 18px 0}.ds-pulse-resources{gap:12px}.ds-pulse-resources strong{font-size:20px}.ds-pulse-backup{gap:10px}.ds-pulse-backup strong{font-size:11px}.ds-pulse-backup p{font-size:9px}.ds-pulse-primary{font-size:9px;padding:9px 10px}.ds-pulse-footer{padding:13px 18px 17px}.ds-pulse-footer kbd{display:none}}@media(prefers-reduced-motion:reduce){.ds-pulse-shortcuts button>span{transition:none}}.ds-pulse{--pulse-fg:var(--text,#29313e);--pulse-muted:var(--muted,#667285);--pulse-line:var(--line,#dce2d7);--pulse-mint:var(--blue,#397560);background:var(--pulse-bg,color-mix(in srgb,var(--accent-soft,#eaf2ed) 76%,var(--bg,#f7f8f4)));border-color:var(--line,#dce2d7);color-scheme:normal;box-shadow:0 12px 30px -18px #1c352b50}.ds-pulse-trigger{height:40px;padding:0 18px}.ds-pulse-trigger strong{font-size:12px}.ds-pulse-trigger>span:last-of-type{font-size:11px}.ds-pulse-primary{background:var(--accent,#397560);color:white}.ds-pulse-primary:hover{background:var(--accent-hover,#2c624f)}.ds-pulse-shortcuts button>span{background:var(--accent-soft,#eaf2ed);color:var(--text,#29313e);border-color:var(--line,#dce2d7)}.ds-pulse:focus-within{outline-color:var(--blue,#397560)}.ds-pulse-bars:before{background:repeating-linear-gradient(90deg,var(--blue,#397560) 0 4px,transparent 4px 7px)}"
+    },
+    {
+      "name": "Clara Pulse / local before reading",
+      "kind": "custom",
+      "refersTo": "pulse-panel",
+      "description": "Expanded specimen before a real reading: written unavailable values and zero fills. Runtime starts hidden at rest; compact shell is 270 × 40px, expands to 480px, at top73px. Theme/accent-integrated material; actual snapshots only.",
+      "html": "<section class=\"ds-pulse\" aria-label=\"Controlo rápido do PC\"><button class=\"ds-pulse-trigger\" aria-expanded=\"true\" aria-controls=\"ds-pulse-body\"><span class=\"ds-pulse-glyph\" aria-hidden=\"true\">▂▅█▃</span><strong>Controlo rápido</strong><span>Por verificar</span><svg aria-hidden=\"true\" viewBox=\"0 0 16 16\"><path d=\"m4 10 4-4 4 4\"/></svg></button><div id=\"ds-pulse-body\" class=\"ds-pulse-body\"><h2>Controlo rápido</h2><div class=\"ds-pulse-resources\"><button>Processador<strong>—<small>%</small></strong><span class=\"ds-pulse-bars ds-pulse-cpu\"></span><small>Leitura pontual</small></button><button>Memória<strong>—<small> GB</small></strong><span class=\"ds-pulse-bars ds-pulse-ram\"></span><small>Ainda por ler</small></button><button>Disco<strong>—<small> GB</small></strong><span class=\"ds-pulse-bars ds-pulse-disk\"></span><small>Espaço livre</small></button></div><div class=\"ds-pulse-backup\"><span class=\"ds-pulse-shield\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m12 3 8 3v6c0 5-8 9-8 9S4 17 4 12V6Z\"/><path d=\"m8 12 3 3 5-6\"/></svg></span><div><strong>Sem cópias registadas.</strong><p>Começa por conhecer o teu PC.</p></div><button class=\"ds-pulse-primary\">Guardar →</button></div><div class=\"ds-pulse-shortcuts\"><button><span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M4 15h16M8 18h1\"/></svg></span>Diagnóstico</button><button><span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m14 3 7 7-11 11-7-7ZM7 10l7 7\"/></svg></span>Aplicações</button><button><span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M4 10a8 8 0 1 1 1 9M4 4v6h6\"/></svg></span>A tua Clara</button></div></div><footer class=\"ds-pulse-footer\"><button>Todas as ações <kbd>Ctrl K</kbd></button><span>No teu computador</span></footer></section>",
+      "css": ".ds-pulse{--pulse-fg:#f5f7fa;--pulse-muted:#b0b8c5;--pulse-line:#ffffff0d;--pulse-mint:var(--accent-light,#c0e2cd);width:480px;max-width:100%;background:var(--pulse-bg,#252c29);color:var(--pulse-fg);border:1px solid #ffffff16;border-radius:23px;box-shadow:0 3px 8px #1a243214;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;font-variant-numeric:tabular-nums;color-scheme:dark}.ds-pulse button{font-family:inherit;cursor:pointer;border:0}.ds-pulse svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.4}.ds-pulse-trigger{display:flex;align-items:center;gap:10px;width:100%;height:36px;padding:0 16px;background:transparent;color:var(--pulse-fg);font-size:11px}.ds-pulse-trigger strong{flex:1;text-align:left;font-weight:550}.ds-pulse-trigger>span:last-of-type{font-size:10px;color:var(--pulse-muted)}.ds-pulse-trigger>svg{width:10px;height:10px}.ds-pulse-glyph{color:var(--pulse-mint)}.ds-pulse-body{padding:12px 23px 0}.ds-pulse h2{font-size:21px;line-height:1.25;letter-spacing:-.6px;font-weight:550;margin:0 0 22px}.ds-pulse-resources{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:25px}.ds-pulse-resources button{min-width:0;text-align:left;background:none;color:var(--pulse-muted);font-size:10px;padding:0;border-radius:7px}.ds-pulse-resources strong{display:block;color:var(--pulse-fg);font-size:22px;font-weight:450;line-height:1.3;letter-spacing:-.5px;margin-top:3px}.ds-pulse-resources strong small{font-size:10px;letter-spacing:0}.ds-pulse-resources small{font-size:9px;color:var(--pulse-muted)}.ds-pulse-bars{display:block;height:16px;margin:12px 0 9px;background:repeating-linear-gradient(90deg,#ffffff10 0 4px,transparent 4px 7px);position:relative}.ds-pulse-bars:before{content:\"\";position:absolute;inset:0 auto 0 0;width:18%;background:repeating-linear-gradient(90deg,#c0e2cd 0 4px,transparent 4px 7px)}.ds-pulse-ram:before{width:32.5%;background:repeating-linear-gradient(90deg,var(--accent-light,#c0e2cd) 0 4px,transparent 4px 7px)}.ds-pulse-disk:before{width:41.2%;background:repeating-linear-gradient(90deg,var(--accent-light,#c0e2cd) 0 4px,transparent 4px 7px)}.ds-pulse-backup{display:flex;align-items:center;gap:13px;padding:17px 0;border-top:1px solid var(--pulse-line);border-bottom:1px solid var(--pulse-line)}.ds-pulse-shield{position:relative;display:grid;place-items:center;flex-shrink:0;width:41px;height:46px;border-radius:13px;background:#c0e2cd0b;border:1px solid #c0e2cd1c;color:var(--pulse-mint)}.ds-pulse-shield i{position:absolute;right:-3px;bottom:-2px;width:15px;height:15px;display:grid;place-items:center;border-radius:50%;font-size:8px;font-style:normal;color:var(--accent-ink,#234838);background:var(--pulse-mint)}.ds-pulse-backup>div{flex:1;min-width:0}.ds-pulse-backup strong{display:block;font-size:12px;font-weight:500}.ds-pulse-backup p{font-size:10px;color:var(--pulse-muted);margin:4px 0 0}.ds-pulse-primary{border-radius:22px;padding:9px 12px;font-size:10px;font-weight:600;background:var(--pulse-mint);color:#20362c;white-space:nowrap}.ds-pulse-primary:hover{background:#d0efdf}.ds-pulse-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:21px 0 24px}.ds-pulse-shortcuts button{display:flex;flex-direction:column;align-items:center;gap:9px;background:none;color:var(--pulse-muted);font-size:10px;padding:0;border-radius:12px}.ds-pulse-shortcuts button>span{display:grid;place-items:center;width:40px;height:40px;background:#ffffff07;border:1px solid #ffffff09;border-radius:14px;color:#d2dbe8;transition:transform .3s cubic-bezier(.16,1,.3,1),background .2s}.ds-pulse-shortcuts button:hover>span{transform:translateY(-3px);background:#ffffff10}.ds-pulse-footer{display:flex;align-items:center;justify-content:space-between;padding:14px 23px 17px;background:#0000000d;color:var(--pulse-muted);font-size:9px}.ds-pulse-footer button{color:inherit;background:none;font-size:10px;padding:3px 0}.ds-pulse-footer kbd{font:8px inherit;background:#ffffff0a;padding:3px 5px;border-radius:5px;margin-left:8px}.ds-pulse-trigger:hover{background:#ffffff06}.ds-pulse-resources button:hover strong,.ds-pulse-footer button:hover{color:var(--pulse-mint)}.ds-pulse button:focus-visible{outline:2px solid var(--accent-light,#c0e2cd);outline-offset:4px}.ds-pulse-trigger:focus-visible{outline-offset:-5px!important}.ds-pulse-primary:active{transform:translateY(1px)}@media(max-width:640px){.ds-pulse{border-radius:23px}.ds-pulse-body{padding:14px 18px 0}.ds-pulse-resources{gap:12px}.ds-pulse-resources strong{font-size:20px}.ds-pulse-backup{gap:10px}.ds-pulse-backup strong{font-size:11px}.ds-pulse-backup p{font-size:9px}.ds-pulse-primary{font-size:9px;padding:9px 10px}.ds-pulse-footer{padding:13px 18px 17px}.ds-pulse-footer kbd{display:none}}@media(prefers-reduced-motion:reduce){.ds-pulse-shortcuts button>span{transition:none}}.ds-pulse-cpu:before,.ds-pulse-ram:before,.ds-pulse-disk:before{width:0}.ds-pulse{background:var(--pulse-bg,#252c29)}.ds-pulse-primary{background:var(--accent-light,#c0e2cd);color:var(--accent-ink,#234838)}.ds-pulse{--pulse-fg:var(--text,#29313e);--pulse-muted:var(--muted,#667285);--pulse-line:var(--line,#dce2d7);--pulse-mint:var(--blue,#397560);background:var(--pulse-bg,color-mix(in srgb,var(--accent-soft,#eaf2ed) 76%,var(--bg,#f7f8f4)));border-color:var(--line,#dce2d7);color-scheme:normal;box-shadow:0 12px 30px -18px #1c352b50}.ds-pulse-trigger{height:40px;padding:0 18px}.ds-pulse-trigger strong{font-size:12px}.ds-pulse-trigger>span:last-of-type{font-size:11px}.ds-pulse-primary{background:var(--accent,#397560);color:white}.ds-pulse-primary:hover{background:var(--accent-hover,#2c624f)}.ds-pulse-shortcuts button>span{background:var(--accent-soft,#eaf2ed);color:var(--text,#29313e);border-color:var(--line,#dce2d7)}.ds-pulse:focus-within{outline-color:var(--blue,#397560)}.ds-pulse-bars:before{background:repeating-linear-gradient(90deg,var(--blue,#397560) 0 4px,transparent 4px 7px)}"
+    },
+    {
+      "name": "Accent family choice",
+      "kind": "button",
+      "refersTo": "palette-option",
+      "description": "Selected Sage option from the three-family chooser. Palette and light/dark preference are independent. The pressed state includes a written name, fill, border and check.",
+      "html": "<button class=\"ds-palette\" aria-pressed=\"true\"><span class=\"ds-palette-swatch\" aria-hidden=\"true\"></span><strong>Sálvia</strong><small>Um pouco de calma.</small><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"m5 12 4 4 10-10\"/></svg></button>",
+      "css": ".ds-palette{display:grid;grid-template-columns:40px 1fr 18px;gap:4px 12px;align-items:center;min-width:190px;max-width:250px;padding:14px;border:1px solid var(--line,#dce3ed);border-radius:11px;text-align:left;background:var(--bg,#fbfcfe);color:var(--text,#29313e);font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;cursor:pointer}.ds-palette-swatch{grid-row:1/3;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent-light,#c0e2cd) 50%,var(--accent,#397560) 50%);box-shadow:inset 0 0 0 1px #00000008}.ds-palette strong{font-size:13px;font-weight:550}.ds-palette small{font-size:10px;color:var(--muted,#667285)}.ds-palette svg{grid-column:3;grid-row:1/3;width:15px;height:15px;fill:none;stroke:var(--blue,#397560);stroke-width:1.65;opacity:0}.ds-palette[aria-pressed=true]{background:var(--accent-soft,#eaf2ed);border-color:var(--accent,#397560)}.ds-palette[aria-pressed=true] svg{opacity:1}.ds-palette:hover{border-color:var(--accent,#397560)}.ds-palette:focus-visible{outline:3px solid var(--blue,#397560);outline-offset:4px}.ds-palette:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Diagnostic disclosure",
+      "kind": "custom",
+      "description": "Native disclosure for a missing diagnostic reading. Written unavailable status and limitation remain visible; details expands the explanation.",
+      "html": "<details class=\"ds-diagnostic\"><summary><span><strong>O que os discos reportam</strong><small>O controlador ou as permissões não disponibilizaram este estado.</small></span><span class=\"ds-diagnostic-status\">Indisponível</span><svg aria-hidden=\"true\" viewBox=\"0 0 16 16\"><path d=\"m4 6 4 4 4-4\"/></svg></summary><p>Estado exposto pelo Windows. Não substitui uma cópia, um teste físico ou uma análise SMART completa.</p></details>",
+      "css": ".ds-diagnostic{border-bottom:1px solid var(--line,#dce3ed);color:var(--text,#29313e);font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}.ds-diagnostic summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:17px;padding:20px 0}.ds-diagnostic summary::-webkit-details-marker{display:none}.ds-diagnostic summary>span:first-child{flex:1;min-width:0}.ds-diagnostic strong{display:block;font-size:13px;font-weight:550;line-height:1.5}.ds-diagnostic small{display:block;font-size:11px;color:var(--muted,#667285);line-height:1.7;margin-top:5px;overflow-wrap:anywhere}.ds-diagnostic-status{font-size:10px;color:var(--muted,#667285);flex-shrink:0}.ds-diagnostic svg{width:12px;height:12px;fill:none;stroke:var(--muted,#667285);stroke-width:1.65;transition:transform .25s}.ds-diagnostic[open] svg{transform:rotate(180deg)}.ds-diagnostic p{font-size:12px;line-height:1.9;color:var(--muted,#667285);padding:0 0 24px;max-width:850px;margin:0}.ds-diagnostic summary:hover strong{color:var(--blue,#397560)}.ds-diagnostic summary:focus-visible{outline:3px solid var(--blue,#397560);outline-offset:4px}@media(max-width:640px){.ds-diagnostic summary{gap:11px;flex-wrap:wrap;padding:19px 0}.ds-diagnostic summary>span:first-child{flex-basis:100%}.ds-diagnostic svg{margin-left:auto}.ds-diagnostic strong{font-size:12px}}@media(prefers-reduced-motion:reduce){.ds-diagnostic svg{transition:none}}"
+    },
+    {
+      "name": "Reviewed copy plan",
+      "kind": "custom",
+      "refersTo": "local-copy-plan",
+      "description": "Pre-write review pattern. Paths/count below are a labelled preview, not a completed copy. Actual runtime presents reviewed user-selected paths and a fresh destination before the explicit real-copy action.",
+      "html": "<section class=\"ds-copy-plan\"><h2>Confirma esta cópia.</h2><dl><div><dt>Conteúdo</dt><dd>Contagem da pasta escolhida</dd></div><div><dt>Nova pasta</dt><dd>Destino revisto pelo utilizador</dd></div><div><dt>Verificação</dt><dd>SHA-256 de cada ficheiro</dd></div></dl><p>Esta ação escreve uma cópia real no destino acima. Os originais ficam no lugar. Pastas com ligações/junções precisam de ser copiadas separadamente.</p><button type=\"button\">Criar esta cópia real</button><small>Pré-visualização do componente. A primeira versão ainda requer confirmação de abertura dos ficheiros e outra cópia independente antes de uma reinstalação.</small></section>",
+      "css": ".ds-copy-plan{padding:25px;background:var(--accent-soft,#eaf2ed);border-radius:21px;color:var(--text,#29313e);font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;max-width:620px}.ds-copy-plan h2{font-size:21px;font-weight:500;letter-spacing:-.5px;margin:0}.ds-copy-plan dl{margin:20px 0}.ds-copy-plan dl>div{display:flex;gap:25px;justify-content:space-between;padding:13px 0;font-size:12px;border-bottom:1px solid color-mix(in srgb,var(--accent,#397560) 12%,transparent)}.ds-copy-plan dt{color:var(--muted,#667285);flex-shrink:0}.ds-copy-plan dd{margin:0;text-align:right;overflow-wrap:anywhere;min-width:0}.ds-copy-plan p{font-size:12px;line-height:1.9;color:var(--muted,#667285);margin:0 0 20px}.ds-copy-plan button{font:550 11px -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;background:var(--accent,#397560);color:#fff;border:0;border-radius:12px;padding:10px 16px;min-height:36px;cursor:pointer}.ds-copy-plan button:hover{background:var(--accent-hover,#2c624f)}.ds-copy-plan button:focus-visible{outline:3px solid var(--blue,#397560);outline-offset:4px}.ds-copy-plan button:active{transform:translateY(1px)}.ds-copy-plan small{display:block;font-size:10px;line-height:1.8;color:var(--muted,#667285);margin-top:18px}@media(max-width:640px){.ds-copy-plan{padding:22px}.ds-copy-plan dl>div{flex-direction:column;gap:8px}.ds-copy-plan dd{text-align:left}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Personal Workbench",
+    "overview": "Clara is a Windows desktop workbench for understanding a PC and protecting personal work. A pale tray and inset white paper surface, graphite text, restrained Sage/Iris/Amber accents, radial storage instruments and authored dimensional folders give operational information a clear, tangible home. The Solar reference informs restrained object character and rounded controls.\n\nThis is the applied **atelier 0.11.0 Windows desktop prototype**. PC opens with the real used/free volume orbit, a compact CPU/memory/uptime ribbon and a folder collection. Richer, smooth transitions connect pages, measured arcs and folder layouts while preserving the Personal Workbench identity. Six task areas, written rail labels and contextual tabs organize work; an optional assistant pane prepares a local draft. Electron adds native window controls, folder selection and Explorer reveal; explicit metadata scans add a real folder explorer. The professional desktop and motion research in DESIGN-RESEARCH.md informs this organization. ARCHITECTURE.md records functional boundaries. Earlier 0.6 homepage guidance about a persistent storage/inventory inspector is superseded.\n\nSource authority follows the actual cascade: styles.css → experience.css → notch.css → chrome.css → atelier.css → local.css → desktop.css → native.css → **motion.css**. motion.js owns route, selection, changed-value and object feedback; electron/main.cjs sizes the opening window to the primary display work area; workspace-model.js owns area/tab labels; desktop.js sets data-page and composes desktop views and read-only process/startup tables; local.js owns real readings, folders, scans and copies; storage-view.js renders metadata exploration; native-ui.js enhances folder fields; assistant.js owns the draft pane; notch.js owns quick controls and operation summaries. The demonstration remains separate and retains its synthetic category explorer and workflows.\n\nReview disposition: **ship**, scoped to the 0.11.0 Windows renderer source and still captures in .impeccable/review/flow11 (desktop.png and pc-small.png). No material regression was found; this does not certify temporal smoothness or runtime performance. The previous **ship** disposition applies only to the 0.10.0 renderer refinement. The finish reviewer found no material defect in the five valid captures under .impeccable/review/motion10: desktop.png, pc-small.png, library-list.png, protection-small.png and dark-pulse.png. The earlier 0.9.1 renderer review found no material geometry defect, with evidence in .impeccable/review/atelier10/desktop.png, dark-pulse.png, storage.png and pc-small.png; Earlier captures do not validate 0.11.0. Native window visual QA and approval beyond the scoped renderer remain unestablished. Empty tracked-library captures still limit populated-state coverage. The copy engine remains a first implementation without a complete exercised copy/recovery cycle. AI inference, repairs, process termination, startup editing and recovery remain unimplemented.\n\n0.11.1: compact content-sized navigation and bottom utility capsules; whitespace remains between capsules. Utility labels support pointer and keyboard, with restrained per-icon feedback. Scoped 0.11.1 renderer review: ship; no material regression in the normal and 720 × 500 captures.",
+    "keyCharacteristics": [
+      "A full-window desktop shell with six labelled areas and task tabs.",
+      "Proportional volume orbit, map and list with written readings.",
+      "Dimensional folders in the local library and the separate demonstration.",
+      "One accent family shared by canvas, controls and theme-integrated Pulse.",
+      "Portuguese actions, capture timestamps, missing-data states and explicit copy review.",
+      "Compact real-resource ribbon, persisted shelf/list choice and smooth object continuity that respects reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Shared Accent Rule",
+        "body": "Apply the selected family consistently; reserve category colors for data and semantic colors for status.",
+        "section": "colors"
+      },
+      {
+        "name": "The Quiet Type Rule",
+        "body": "Keep operational labels short and calm; use hierarchy rather than increasing every weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Object Depth Rule",
+        "body": "Concentrate physical depth in objects and overlays; avoid enclosing each operational row in another card.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do preserve radial charts and dimensional folders in the native workspace and demonstration.",
+      "Do maintain six task areas, persistent written rail labels and contextual tabs.",
+      "Do keep proportions, exact written values, timestamps and unknown states aligned.",
+      "Do keep Pulse hidden at rest and integrated with the selected theme.",
+      "Do distinguish drafts, planned capabilities, real evidence and labelled examples.",
+      "Do retain keyboard interaction, focus and reduced motion.",
+      "Do use brief feedback for navigation, changed values and actions while keeping the workbench still at rest."
+    ],
+    "donts": [
+      "Don't replace the explorer and shelf with repetitive generic dashboard cards.",
+      "Don't restore the superseded 0.6 persistent homepage inspector.",
+      "Don't add smartphone navigation or phone QA requirements to this Windows target.",
+      "Don't present assistant drafts as model responses or investigation as executed repairs.",
+      "Don't mix demonstration measurements into local diagnostics or verification.",
+      "Don't treat a checklist, reported disk health or an unexercised copy engine as recovery validation."
+    ],
+    "reviewDisposition": {
+      "scope": "0.14.0 motion continuity, source only",
+      "verdict": "no material source blockers; visual verification pending",
+      "evidence": [
+        "VERIFICATION.md",
+        "motion.js",
+        "assistant.js",
+        "local.js",
+        "desktop.js"
+      ],
+      "limitation": "Syntax passed; zero-width meter transition corrected after review. Browser observation unavailable, so temporal and layout quality remain unverified."
+    }
+  }
+}

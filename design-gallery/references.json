@@ -1,0 +1,162 @@
+[
+  {
+    "id": "fey",
+    "name": "Fey",
+    "tag": "Desktop · referência histórica",
+    "tone": "Escuro / precisão",
+    "note": "Gráficos com protagonismo, tipografia compacta e dados bem alinhados.",
+    "clara": "Diagnóstico, recursos e gráficos de armazenamento.",
+    "images": [
+      "https://ph-files.imgix.net/ad8ac3df-a048-4102-b4ad-c6bc39e7d999.jpeg?auto=compress",
+      "https://cdn.prod.website-files.com/657200a14a8bb54310a3f9c0/6573356c113b8bbb5bac022d_Hero%20Section-%20Second%20Image.png"
+    ],
+    "source": "https://www.producthunt.com/products/fey",
+    "motion": "https://emilkowal.ski/ui/great-animations",
+    "motionLabel": "Demos de movimento compatíveis (Emil; não são Fey)",
+    "context": "O site atual anuncia a integração na Wealthsimple; estas imagens documentam o produto anterior."
+  },
+  {
+    "id": "superlist",
+    "name": "Superlist",
+    "tag": "Desktop / web",
+    "tone": "Cor / organização",
+    "note": "Cor com intenção, listas com personalidade e separação clara de áreas.",
+    "clara": "Página inicial, projetos e passos de reinstalação.",
+    "images": [
+      "https://framerusercontent.com/images/Phd9aIZqoVQ1Fa1b71cdzFkU.png",
+      "https://cdn.mos.cms.futurecdn.net/DrujLpcKWpgdC4whSDtP8e.png"
+    ],
+    "source": "https://www.superlist.com/",
+    "context": "Comparar as composições clara e escura, não apenas a cor de destaque."
+  },
+  {
+    "id": "craft",
+    "name": "Craft",
+    "tag": "Desktop / web",
+    "tone": "Claro / editorial",
+    "note": "Conteúdo em primeiro plano, miniaturas legíveis e navegação com hierarquia.",
+    "clara": "Biblioteca de projetos e ficheiros com detalhe contextual.",
+    "images": [
+      "https://mintcdn.com/craft-support/i6CE6W2a4t-4UUEp/images/organize-and-find/tags/en/content/tags-view.png?s=6066426e1e9141601e6c27e916cc27f3",
+      "https://mintcdn.com/craft-support/i6CE6W2a4t-4UUEp/images/plan-and-do/calendar/en/content/accessing-calendar.gif?s=34ea587d4e63a281d660b3d0a600ade2"
+    ],
+    "source": "https://support.craft.do/en/organize-and-find/tags",
+    "motion": "https://support.craft.do/en/plan-and-do/calendar",
+    "motionLabel": "GIF de navegação do próprio produto"
+  },
+  {
+    "id": "arc",
+    "name": "Arc",
+    "tag": "Desktop · interface do browser",
+    "tone": "Espaços / navegação",
+    "note": "Moldura colorida e espaços de trabalho com identidade própria.",
+    "clara": "Alternar entre o PC, os projetos e a preparação de uma reinstalação.",
+    "images": [
+      "https://regmedia.co.uk/2023/07/28/arc_1-1_screenie.jpg",
+      "https://miro.medium.com/v2/resize%3Afit%3A1400/0%2AghRvcIKWWFnlLxXp"
+    ],
+    "source": "https://arc.net/",
+    "motion": "https://designspells.com/spells/file-gets-tossed-into-the-library-when-downloading-a-file-in-arc",
+    "motionLabel": "Referência de movimento na biblioteca",
+    "context": "Capturas históricas de Arc; o site atual também apresenta Dia."
+  },
+  {
+    "id": "eagle",
+    "name": "Eagle",
+    "tag": "Desktop · biblioteca de ficheiros",
+    "tone": "Visual / funcional",
+    "note": "Miniaturas, categorias e pré-visualizações que ajudam a encontrar conteúdo.",
+    "clara": "Os teus clips, vídeos de bicicleta, imagens e ficheiros de projetos.",
+    "images": [
+      "https://r2-web.eagle.cool/blog/post/why-eagle/en/8c2e362b-cb5c-4e72-966d-2c005dcbf7b1.webp",
+      "https://r2-web.eagle.cool/blog/post/how-to-organize-media-library/en/69c0d174-d93e-4a6f-b15b-098d717dd55d.webp"
+    ],
+    "source": "https://en.eagle.cool/",
+    "video": "https://r2-web.eagle.cool/media/home-feature-browse_VP9.webm",
+    "motion": "https://en.eagle.cool/#browse",
+    "motionLabel": "Pré-visualizações e navegação do produto"
+  },
+  {
+    "id": "anytype",
+    "name": "Anytype",
+    "tag": "Desktop · objetos e relações",
+    "tone": "Espacial / explorável",
+    "note": "Objetos relacionados e mapa de ligações em vez de depender apenas de listas.",
+    "clara": "Explorar relações entre projetos, pastas e cópias.",
+    "images": [
+      "https://blog.edumoov.com/content/images/2024/03/AnyType_03.jpg",
+      "https://doc.anytype.io/anytype-docs/~gitbook/image?dpr=3&quality=100&sign=233253b1&sv=2&url=https%3A%2F%2F2112047522-files.gitbook.io%2F~%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252FJbcKxgThRdSa4vZyLbvH%252Fuploads%252Fgit-blob-977562c545ef064b626ce5d64b8bfea706cd121a%252Fimage.png%3Falt%3Dmedia&width=768"
+    ],
+    "source": "https://anytype.io/",
+    "motion": "https://doc.anytype.io/anytype-docs/advanced/feature-list-by-platform/graph",
+    "motionLabel": "Como funciona o mapa",
+    "context": "Um grafo só faria sentido na Clara quando mostrasse relações reais e úteis."
+  },
+  {
+    "id": "things",
+    "name": "Things",
+    "tag": "Desktop · Mac",
+    "tone": "Calmo / tátil",
+    "note": "Poucos elementos, hierarquia clara e expansão dos detalhes no próprio contexto.",
+    "clara": "Revisão de ações, resultados de diagnóstico e preparação de cópias.",
+    "images": [
+      "https://static.culturedcode.com/things/videos/2017-05-18-website-videos/1-design-hotels-3-mac-2.png",
+      "https://static.culturedcode.com/things/videos/2017-05-18-website-videos/3-upcoming-mac-2.png"
+    ],
+    "source": "https://culturedcode.com/things/features/",
+    "video": "https://static.culturedcode.com/things/videos/2017-05-18-website-videos/1-design-hotels-3-mac-2.mp4",
+    "motion": "https://culturedcode.com/things/features/",
+    "motionLabel": "Expansão de um item — vídeo oficial",
+    "context": "A referência é a qualidade da interação; não é necessário adotar o aspeto tão discreto."
+  },
+  {
+    "id": "mymind",
+    "name": "mymind",
+    "tag": "Web · biblioteca pessoal",
+    "tone": "Conteúdo / descoberta",
+    "note": "Imagens e conteúdo tornam-se a paisagem da aplicação; navegação visual simples.",
+    "clara": "Uma biblioteca mais pessoal de vídeos, projetos e memórias.",
+    "images": [
+      "https://www.creativeboom.com/upload/articles/e6/e683522c2d5a66b7fdf6f5d783142318133701cf_1888.jpg",
+      "https://storage.ghost.io/c/ce/27/ce27a3ef-1519-4f17-a161-c8cdf7793306/content/images/2023/01/ss-2023-01-30-184151.png"
+    ],
+    "source": "https://mymind.com/",
+    "motion": "https://mymind.com/videos",
+    "motionLabel": "Apresentação oficial da interface",
+    "context": "A grelha serve para navegar em conteúdo real; não para distribuir todos os controlos por cartões."
+  },
+  {
+    "id": "notboring",
+    "name": "Not Boring",
+    "tag": "Mobile · referência de materiais e movimento",
+    "tone": "Expressivo / 3D",
+    "note": "Números com volume, materiais, luz e física como parte do carácter da ferramenta.",
+    "clara": "Discos, pastas, indicadores e controlos com presença e resposta tátil visual.",
+    "images": [
+      "https://cdn.prod.website-files.com/5f52cb73016fed9a30bb4d95/602cf9d3ce0c80797de3228a_weather-hero.jpg",
+      "https://cdn.prod.website-files.com/5f52cb73016fed9a30bb4d95/66db5035f84b150415046b22_6023adcb9e3258424f467b62_rain.jpeg"
+    ],
+    "source": "https://notbor.ing/product/weather",
+    "motion": "https://notbor.ing/",
+    "motionLabel": "Explorar as aplicações e os materiais",
+    "context": "De Andy Allen / Andy Works. Inspiração para detalhes em PC; não é uma proposta de versão mobile."
+  },
+  {
+    "id": "family",
+    "name": "Family",
+    "tag": "Mobile · referência de microinterações",
+    "tone": "Fluido / elástico",
+    "note": "Continuidade entre ecrãs, controlos que mudam de forma e atenção ao feedback.",
+    "clara": "Pulse, seleção de ações, progresso e painéis que se expandem.",
+    "images": [
+      "https://benji.org/media/family-values/01.png",
+      "https://benji.org/media/family-values/02.png"
+    ],
+    "source": "https://benji.org/family-values",
+    "video": "https://benji.org/media/family-values/49.mp4",
+    "videoPoster": "https://benji.org/media/family-values/49.png",
+    "motion": "https://benji.org/family-values",
+    "motionLabel": "Demos e explicações da própria equipa",
+    "context": "Benji Taylor descreve e credita a equipa no artigo. É referência de movimento; o layout da Clara continua a ser para PC."
+  }
+]

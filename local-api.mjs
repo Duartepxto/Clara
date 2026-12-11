@@ -1,0 +1,93 @@
+import {createPackageService} from './package-service.mjs';
+import {telemetrySnapshot} from './telemetry-service.mjs';
+import {browseFiles,saveRestartPlan,inspectRestartPlan} from './reinstall-service.mjs';
+import {inspectTemporaryFiles} from './maintenance-engine.mjs';
+import {execFile,spawn} from 'node:child_process';
+import {promises as fs} from 'node:fs';
+import {randomBytes} from 'node:crypto';
+import path from 'node:path';
+import {planBackup,startBackup,getBackup,cancelBackup} from './backup-engine.mjs';
+import {startStorageScan,getStorageScan,cancelStorageScan} from './storage-engine.mjs';
+let saving=Promise.resolve(),maintenanceReading=null;
+const token=randomBytes(32).toString('hex');let reading=null,lastDiagnostics=null;
+const dataDir=process.env.CLARA_DATA_DIR||path.join(process.cwd(),'.clara-data');
+export const packageService=createPackageService({dataDir:path.join(dataDir,'packages')});
+const allowedHosts=new Set(['127.0.0.1:4173','localhost:4173']);
+const allowedOrigins=new Set(['http://127.0.0.1:4173','http://localhost:4173']);
+function json(res,status,value){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(JSON.stringify(value))}
+async function body(req,limit=12000){const chunks=[];let bytes=0;for await(const chunk of req){const buffer=Buffer.isBuffer(chunk)?chunk:Buffer.from(chunk);bytes+=buffer.length;if(bytes>limit)throw Object.assign(Error('Pedido demasiado grande.'),{status:413});chunks.push(buffer)}try{return JSON.parse(Buffer.concat(chunks).toString('utf8')||'{}')}catch{throw Object.assign(Error('Pedido inválido.'),{status:400})}}
+async function windows(kind){
+ if(process.platform!=='win32')throw Error('Esta ligação local requer Windows.');
+ return new Promise((resolve,reject)=>execFile('powershell.exe',['-NoProfile','-NonInteractive','-File',path.join(process.env.CLARA_SCRIPTS_DIR||path.join(process.cwd(),'scripts'),kind==='investigate'?'windows-investigate.ps1':'windows-read.ps1'),...(kind==='investigate'?[]:['-Kind',kind])],{windowsHide:true,timeout:kind==='investigate'?90000:45000,maxBuffer:8*1024*1024,encoding:'utf8'},(err,stdout)=>{if(err)return reject(Error('O Windows não disponibilizou esta leitura. Tenta novamente na sessão local.'));try{resolve(JSON.parse(stdout.replace(/^\uFEFF/,'')))}catch{reject(Error('Não foi possível interpretar a resposta do Windows.'))}}));
+}
+const settingsPages=Object.freeze({storage:'ms-settings:storagesense',startup:'ms-settings:startupapps',apps:'ms-settings:appsfeatures',power:'ms-settings:powersleep',updates:'ms-settings:windowsupdate',recovery:'ms-settings:recovery'});
+async function openWindowsTool(name){
+ const tools={memory:['mdsched.exe',[]],reliability:['perfmon.exe',['/rel']]};
+ if(process.platform!=='win32'||!Object.hasOwn(tools,name))throw Object.assign(Error('Ferramenta não disponível.'),{status:400});
+ const [file,args]=tools[name];await new Promise((resolve,reject)=>{const child=spawn(path.join(process.env.SystemRoot||'C:\\Windows','System32',file),args,{windowsHide:true,stdio:'ignore'});child.once('error',()=>reject(Error('Não foi possível abrir esta ferramenta do Windows.')));child.once('spawn',()=>{child.unref();resolve()})});return {opened:true,tool:name};
+}
+async function openSettings(page){
+ if(process.platform!=='win32'||!Object.hasOwn(settingsPages,page))throw Object.assign(Error('Página do Windows não disponível.'),{status:400});
+ await new Promise((resolve,reject)=>execFile(path.join(process.env.SystemRoot||'C:\\Windows','explorer.exe'),[settingsPages[page]],{windowsHide:true,timeout:10000,maxBuffer:65536},error=>error?reject(Error('Não foi possível abrir as Definições do Windows nesta sessão.')):resolve()));
+ return {opened:true,page};
+}
+async function inspectMaintenance(){
+ const failures=[];
+ if(!reading)reading=windows('diagnostics').finally(()=>reading=null);
+ const results=await Promise.allSettled([reading,windows('processes'),windows('startup'),inspectTemporaryFiles()]);
+ const [report,processes,startup,temporary]=results.map((item,index)=>{if(item.status==='fulfilled')return item.value;failures.push(['Diagnóstico indisponível.','Processos indisponíveis.','Arranque indisponível.','Temporários indisponíveis.'][index]);return null});
+ if(report)lastDiagnostics=report;
+ return {capturedAt:new Date().toISOString(),report,processes,startup,temporary,failures};
+}
+async function history(){try{const h=JSON.parse(await fs.readFile(path.join(dataDir,'backups.json'),'utf8'));return Array.isArray(h)?h.map(row=>row.phase==='running'&&getBackup()?.id!==row.id?{...row,phase:'error',stage:'Sessão anterior interrompida',error:'A sessão local terminou antes da confirmação. A pasta de destino pode conter uma cópia parcial.'}:row):[]}catch{return []}}
+async function verifiedCopies(){try{const rows=JSON.parse(await fs.readFile(path.join(dataDir,'verified-copies.json'),'utf8'));if(Array.isArray(rows))return rows}catch{}return (await history()).filter(row=>row.phase==='complete')}
+async function saveJob(job){
+ await fs.mkdir(dataDir,{recursive:true});
+ if(job.phase==='complete'){
+  const copies=await verifiedCopies(),source=job.source.replace(/[\\/]+$/,'').toLowerCase();
+  const kept=copies.filter(row=>row.source.replace(/[\\/]+$/,'').toLowerCase()!==source);kept.unshift(job);
+  const temp=path.join(dataDir,'verified-copies.tmp');await fs.writeFile(temp,JSON.stringify(kept,null,2));await fs.rename(temp,path.join(dataDir,'verified-copies.json'));
+ }
+ const rows=await history(),existing=rows.findIndex(row=>row.id===job.id);if(existing!==-1)rows.splice(existing,1);rows.unshift(job);
+ const temp=path.join(dataDir,'backups.tmp');await fs.writeFile(temp,JSON.stringify(rows.slice(0,100),null,2));await fs.rename(temp,path.join(dataDir,'backups.json'));
+}
+function persist(job){const next=saving.then(()=>saveJob(job));saving=next.catch(()=>{});return next}
+export async function localApi(req,res,pathname){
+ if(!pathname.startsWith('/api/'))return false;
+ if(!allowedHosts.has(req.headers.host)||req.headers.origin&&!allowedOrigins.has(req.headers.origin)||req.headers['sec-fetch-site']==='cross-site'){json(res,403,{error:'Acesso local apenas.'});return true}
+ try{
+  if(pathname==='/api/session'&&req.method==='GET'){json(res,200,{token,platform:process.platform,capabilities:['diagnostics','app-inventory','verified-copy','maintenance-inspection','windows-settings','environment-plans','package-install']});return true}
+  if(req.headers['x-clara-token']!==token){json(res,403,{error:'Reabre a Clara para renovar a sessão local.'});return true}
+  if(pathname==='/api/telemetry'&&req.method==='GET')json(res,200,telemetrySnapshot());
+  else if(pathname==='/api/investigate'&&req.method==='POST'){await body(req);json(res,200,await windows('investigate'))}
+  else if(pathname==='/api/windows-tool'&&req.method==='POST'){const input=await body(req);json(res,200,await openWindowsTool(input.tool))}
+  else if(pathname==='/api/files/browse'&&req.method==='POST')json(res,200,await browseFiles(await body(req)));
+  else if(pathname==='/api/reinstall/inspect'&&req.method==='POST')json(res,200,await inspectRestartPlan(await body(req,2*1024*1024)));
+  else if(pathname==='/api/reinstall/save'&&req.method==='POST'){const input=await body(req,2*1024*1024);if(!lastDiagnostics||Date.now()-Date.parse(lastDiagnostics.capturedAt)>60000)lastDiagnostics=await windows('diagnostics');json(res,200,await saveRestartPlan(input,await verifiedCopies(),lastDiagnostics.volumes))}
+  else if(pathname==='/api/diagnostics'&&req.method==='POST'){
+   if(!reading)reading=windows('diagnostics').finally(()=>reading=null);
+   lastDiagnostics=await reading;json(res,200,lastDiagnostics);
+  }else if(pathname==='/api/maintenance'&&req.method==='POST'){await body(req);if(!maintenanceReading)maintenanceReading=inspectMaintenance().finally(()=>maintenanceReading=null);json(res,200,await maintenanceReading)}
+  else if(pathname==='/api/windows-settings'&&req.method==='POST'){const input=await body(req);json(res,200,await openSettings(input.page))}
+  else if(pathname==='/api/packages/export'&&req.method==='POST'){await body(req);json(res,200,await packageService.exportPackages())}
+  else if(pathname==='/api/packages/start'&&req.method==='POST'){const input=await body(req);json(res,202,packageService.start(input.packages,input.confirmed))}
+  else if(pathname==='/api/packages/status'&&req.method==='GET')json(res,200,{job:packageService.status()});
+  else if(pathname==='/api/packages/stop'&&req.method==='POST'){const {id}=await body(req);json(res,200,{job:packageService.stop(id)})}
+  else if(pathname==='/api/reveal'&&req.method==='POST'){const input=await body(req);if(typeof input.path!=='string'||input.path.length>32768||! /^[a-z]:[\\/]/i.test(input.path)||input.path.includes('\0'))throw Object.assign(Error('Caminho Windows inválido.'),{status:400});await fs.access(input.path);await new Promise((resolve,reject)=>execFile(path.join(process.env.SystemRoot||'C:\\Windows','explorer.exe'),['/select,',path.resolve(input.path)],{windowsHide:true,timeout:10000},e=>e?reject(Error('Não foi possível abrir este caminho.')):resolve()));json(res,200,{opened:true})}
+  else if(pathname==='/api/apps'&&req.method==='POST')json(res,200,await windows('apps'));
+  else if(pathname==='/api/processes'&&req.method==='POST')json(res,200,await windows('processes'));
+  else if(pathname==='/api/startup'&&req.method==='POST')json(res,200,await windows('startup'));
+  else if(pathname==='/api/storage/start'&&req.method==='POST'){if(getBackup()?.phase==='running')throw Error('Termina a cópia antes de iniciar a análise.');json(res,202,await startStorageScan(await body(req)))}
+  else if(pathname==='/api/storage/status'&&req.method==='GET')json(res,200,{scan:getStorageScan()});
+  else if(pathname==='/api/storage/cancel'&&req.method==='POST'){const {id}=await body(req);json(res,200,{scan:cancelStorageScan(id)})}
+  else if(pathname==='/api/backup/plan'&&req.method==='POST'){
+   if(getStorageScan()?.phase==='running')throw Error('Termina a análise antes de preparar uma cópia.');
+   const input=await body(req);if(!lastDiagnostics||Date.now()-Date.parse(lastDiagnostics.capturedAt)>60000)lastDiagnostics=await windows('diagnostics');json(res,200,await planBackup(input,lastDiagnostics.volumes));
+  }else if(pathname==='/api/backup/start'&&req.method==='POST'){const input=await body(req);json(res,202,startBackup(input.planId,persist))}
+  else if(pathname==='/api/backup/status'&&req.method==='GET')json(res,200,{job:getBackup()});
+  else if(pathname==='/api/backup/history'&&req.method==='GET')json(res,200,{history:await history(),verifiedCopies:await verifiedCopies()});
+  else if(pathname==='/api/backup/cancel'&&req.method==='POST'){const {id}=await body(req);json(res,200,{job:cancelBackup(id)})}
+  else json(res,404,{error:'Operação não disponível.'});
+ }catch(error){json(res,error.status||500,{error:error.message||'Não foi possível concluir a operação.'})}
+ return true;
+}

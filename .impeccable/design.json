@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-22T11:33:14.878759+00:00",
+  "title": "Design System: Clara Craft + Fey · 0.20.0",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Paper"
+      },
+      "sidebar": {
+        "role": "neutral",
+        "displayName": "Sidebar grey"
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Graphite ink"
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Cobalt action"
+      },
+      "dark-bg": {
+        "role": "neutral",
+        "displayName": "Graphite dark"
+      }
+    },
+    "typographyMeta": {
+      "body": {
+        "displayName": "Manrope UI",
+        "purpose": "UI, headings, dialogs, assistant and Pulse; locally bundled."
+      },
+      "measurement": {
+        "displayName": "Inter measurements",
+        "purpose": "Radial center and compact numeric readings; locally bundled."
+      },
+      "workspace-label": {
+        "displayName": "Operational label",
+        "purpose": "Scoped 10px Manrope labels; workspace metadata spans 9–12px."
+      },
+      "workspace-row": {
+        "displayName": "Content row",
+        "purpose": "11px working lists."
+      },
+      "workspace-metadata": {
+        "displayName": "Compact metadata",
+        "purpose": "9px Inter file size and metadata. 8px miniature/narrow connection labels are local exceptions, not body text."
+      },
+      "workspace-title": {
+        "displayName": "Detail title",
+        "purpose": "21px contextual headings."
+      },
+      "catalog-count": {
+        "displayName": "Inventory count",
+        "purpose": "Measured software count, distinct from the decorative 54px empty-state monogram."
+      }
+    },
+    "shadows": [
+      {
+        "name": "light-floating",
+        "value": "0 12px 32px -16px #1d2b4233",
+        "purpose": "Floating UI in light mode."
+      },
+      {
+        "name": "dark-floating",
+        "value": "0 16px 38px -18px #0009",
+        "purpose": "Floating UI in dark mode."
+      },
+      {
+        "name": "navigation-selection",
+        "value": "0 1px 3px #1823330b",
+        "purpose": "Small selected navigation lift."
+      },
+      {
+        "name": "scene-drive",
+        "value": "0 5px 0 var(--surface-hover),0 9px 15px #00000008",
+        "purpose": "Dimensional volume face."
+      },
+      {
+        "name": "archive-case",
+        "value": "inset 0 0 0 4px var(--desk-paper),0 12px 30px #0000000a",
+        "purpose": "Archive body rim and lift."
+      },
+      {
+        "name": "protection-disk",
+        "value": "0 6px 0 var(--surface),0 9px 13px #0000000b",
+        "purpose": "Local destination disk geometry."
+      },
+      {
+        "name": "protection-folder-front",
+        "value": "0 8px 10px #0000000a",
+        "purpose": "Folder front depth."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Shared WAAPI easing."
+      },
+      {
+        "name": "heading-entry",
+        "value": "280ms first / 180ms return",
+        "purpose": "Heading entrance."
+      },
+      {
+        "name": "surface-entry",
+        "value": "380ms first / 240ms return; stagger capped at 108ms / 36ms",
+        "purpose": "Bounded page entrance."
+      },
+      {
+        "name": "theme",
+        "value": "680ms",
+        "purpose": "Circular theme transition."
+      },
+      {
+        "name": "measurement",
+        "value": "780ms",
+        "purpose": "Known real value interpolation."
+      },
+      {
+        "name": "meter",
+        "value": "650ms",
+        "purpose": "Meter updates."
+      },
+      {
+        "name": "assistant-layout",
+        "value": "420ms",
+        "purpose": "Assistant opening and layout FLIP."
+      },
+      {
+        "name": "drive-lift",
+        "value": "400ms cubic-bezier(.2,.7,.2,1)",
+        "purpose": "Drive object response."
+      },
+      {
+        "name": "archive-app-response",
+        "value": "500ms cubic-bezier(.2,.7,.2,1)",
+        "purpose": "Archive and app-stack response."
+      },
+      {
+        "name": "transfer-packet",
+        "value": "2s ease-in-out infinite; 70px travel",
+        "purpose": "Copy transfer motif."
+      },
+      {
+        "name": "workspace-object",
+        "value": "400ms cubic-bezier(.2,.7,.2,1)",
+        "purpose": "Protection folder/paper/disk hover response."
+      },
+      {
+        "name": "workspace-reveal",
+        "value": "250–300ms ease-out; opacity and translateY(7px)",
+        "purpose": "Picker, inspector, history and measured detail reveal."
+      },
+      {
+        "name": "boot-grow",
+        "value": "450ms cubic-bezier(.2,.7,.2,1)",
+        "purpose": "Selectable measured boot bar entrance."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "instrument-compact",
+        "value": "1080px content"
+      },
+      {
+        "name": "resources-row",
+        "value": "860px content"
+      },
+      {
+        "name": "content-compact",
+        "value": "640px content"
+      },
+      {
+        "name": "instrument-stack",
+        "value": "450px content"
+      },
+      {
+        "name": "narrow-sidebar",
+        "value": "760px window"
+      },
+      {
+        "name": "compact-height",
+        "value": "680px window height"
+      },
+      {
+        "name": "task-object-compact",
+        "value": "1000px container"
+      },
+      {
+        "name": "task-grid-stack",
+        "value": "760px container"
+      },
+      {
+        "name": "task-object-minimal",
+        "value": "480px container"
+      },
+      {
+        "name": "direct-detail-stack",
+        "value": "500px container"
+      }
+    ],
+    "desktopScope": "Windows PC; 184px labelled sidebar, 164px narrow. Browser local toolbar hidden. Native caption/drag strip 46px. Minimum window 720 × 500 is direction scope; renderer behavior unobserved.",
+    "focus": {
+      "outline": "2px solid var(--blue)",
+      "offset": "4px"
+    },
+    "source": {
+      "cascade": "index.html loads interactions.css after pages.css and workbench.css; direct workspace overrides extend shared shell tokens.",
+      "files": [
+        "workbench.css",
+        "desktop.js",
+        "local.js",
+        "motion.js",
+        "index.html",
+        "package.json",
+        ".impeccable/craft-fey-direction.md",
+        "pages.css",
+        "page-scenes.js",
+        "restart.js",
+        "boot-investigation.js",
+        ".impeccable/task-surfaces-20261022.md",
+        "interactions.css",
+        "protection-desk.js",
+        "library-inspector.js",
+        "app-catalog.js",
+        "history-explorer.js",
+        "workspace-input.js",
+        "optimization.js",
+        "live-monitor.js",
+        "notch.js",
+        ".impeccable/direct-workspaces-20261022.md"
+      ],
+      "version": "0.20.0",
+      "seed": "clara-direct-workspaces-20261022"
+    },
+    "sceneScope": "Operate; Windows desktop only, code-led without an approved comp. Direct source/content/destination/review workspace, user-followed folder inspector, registry software details, copy timeline, measured findings, recorded resource samples and selected boot. Appearance miniature is labelled as a preview. No invented local folders or measurements. Existing archive/storage geometry remains; oversized Protection shield is superseded. Reduced-motion preference parity remains unestablished.",
+    "pulse": {
+      "position": "bottom right; 24px right, 40px bottom",
+      "terminalDismiss": "4000ms; error 8000ms",
+      "preservation": "Open/focused summaries and running operations do not auto-dismiss."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Compact accent action with white label.",
+      "html": "<button class=\"ds-primary\">Ler o PC</button>",
+      "css": ".ds-primary{font:550 12px/1.45 Manrope,'Segoe UI',sans-serif;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:7px;min-height:35px;padding:8px 12px;box-shadow:0 2px 3px -2px #1117}.ds-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}.ds-primary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}.ds-primary:disabled{opacity:.5;cursor:default}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Paper control for a secondary task.",
+      "html": "<button class=\"ds-secondary\">Rever plano</button>",
+      "css": ".ds-secondary{font:550 12px/1.45 Manrope,'Segoe UI',sans-serif;background:var(--desk-paper);color:var(--text);border:1px solid var(--line);border-radius:7px;min-height:35px;padding:8px 12px}.ds-secondary:hover{background:var(--surface)}.ds-secondary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}.ds-secondary:disabled{opacity:.5;cursor:default}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Compact paper field with visible focus.",
+      "html": "<input class=\"ds-input\" aria-label=\"Nome da pasta\" placeholder=\"Nome da pasta\">",
+      "css": ".ds-input{font:13px Manrope,'Segoe UI',sans-serif;min-height:38px;border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:var(--desk-paper);color:var(--text);caret-color:var(--blue)}.ds-input:focus{box-shadow:0 0 0 3px var(--accent-soft)}.ds-input:focus-visible{outline:2px solid var(--blue);outline-offset:4px}"
+    },
+    {
+      "name": "Workspace content row",
+      "kind": "custom",
+      "description": "Flat native button for real content; hover/selected surface and visible focus.",
+      "html": "<button class=\"ds-workspace-row\"><span>Nome do ficheiro</span><small>Metadados</small></button>",
+      "css": ".ds-workspace-row{display:flex;align-items:center;gap:9px;width:100%;padding:11px 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--text);text-align:left;font:450 11px Manrope,sans-serif}.ds-workspace-row small{margin-left:auto;color:var(--muted);font:450 9px Inter,sans-serif}.ds-workspace-row:hover,.ds-workspace-row[aria-pressed=true]{background:var(--surface)}.ds-workspace-row:focus-visible{outline:2px solid var(--accent);outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Craft + Fey",
+    "overview": "Paper and graphite with labelled navigation, dimensional folders and real radial charts, extended by direct working surfaces in 0.20.0. Real contents, software, copy records and measured samples carry interaction. Source records are not visual approval.",
+    "keyCharacteristics": [
+      "Manrope UI and Inter measurements",
+      "Small icons with visible labels",
+      "Persistent cobalt and five alternate accents",
+      "Dimensional folders and radial charts retained",
+      "Direct content selection with adjacent evidence and explicit review"
+    ],
+    "rules": [
+      {
+        "name": "Shared Accent",
+        "body": "Controls, charts and Pulse share appearance state.",
+        "section": "colors"
+      },
+      {
+        "name": "Single Navigation",
+        "body": "Sidebar owns global movement; headings own genuine task actions.",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "Do preserve real/unavailable/demo distinctions.",
+      "Do preserve keyboard, reduced motion and final data on interruption."
+    ],
+    "donts": [
+      "Don't restore the rejected card-heavy composition or duplicate toolbar.",
+      "Don't imply live AI or native cleanup deletion.",
+      "Don't claim fidelity, fluidity, resolutions or user acceptance without permitted evidence.",
+      "Don't restore the oversized Protection shield or disconnected generic form.",
+      "Don't invent local folders, health scores or resource samples."
+    ],
+    "reviewDisposition": {
+      "scope": "0.20.0 source documentation",
+      "verdict": "Five source fixes resolved: stale plan revision, completion source/destination matching, keyboard focus, picker pagination and persistence warning. No visual or end-to-end approval.",
+      "evidence": [
+        "Source-derived design extraction",
+        "Implementation session reported syntax check passed",
+        "Seven new resources delivered HTTP 200",
+        "One raster asset, zero missing provenance metadata",
+        "Final Windows build exit 0; 14 files match app.asar; version 0.20.0"
+      ],
+      "limitation": "Mechanical detector ran once, advisory fonts/type/radius drift against stale documentation; not a clean visual approval. Only supplied screenshot shows the previous rejected composition. Renderer observation remains prohibited; no alternate capture, current visual approval or runtime keyboard/motion/DPI verification. No copy/restore/install cycle exercised; installer not executed."
+    }
+  }
+}

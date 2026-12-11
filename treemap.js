@@ -1,0 +1,19 @@
+// Squarified treemap. Areas use measured logical bytes, including explicit
+// aggregates for entries omitted by the scanner's bounded response.
+export function treemapLayout(items,box){
+ const values=items.filter(n=>n.bytes>0).sort((a,b)=>b.bytes-a.bytes),total=values.reduce((sum,n)=>sum+n.bytes,0);
+ if(!total||box.width<=0||box.height<=0)return [];
+ const scale=box.width*box.height/total,pending=values.map(node=>({node,area:node.bytes*scale})),result=[];
+ let x=box.x,y=box.y,w=box.width,h=box.height,row=[];
+ function worst(list,side){if(!list.length)return Infinity;const sum=list.reduce((s,n)=>s+n.area,0),min=Math.min(...list.map(n=>n.area)),max=Math.max(...list.map(n=>n.area));return Math.max(side*side*max/(sum*sum),sum*sum/(side*side*min))}
+ function place(){const sum=row.reduce((s,n)=>s+n.area,0),vertical=w>=h,thickness=sum/(vertical?h:w);let offset=0;for(const item of row){const length=item.area/thickness;result.push({node:item.node,x:vertical?x:x+offset,y:vertical?y+offset:y,width:vertical?thickness:length,height:vertical?length:thickness});offset+=length}if(vertical){x+=thickness;w=Math.max(0,w-thickness)}else{y+=thickness;h=Math.max(0,h-thickness)}row=[]}
+ while(pending.length){const next=pending[0],side=Math.min(w,h);if(!row.length||worst([...row,next],side)<=worst(row,side)){row.push(pending.shift())}else place()}
+ if(row.length)place();return result;
+}
+export function storageTreemap({node,selectedPath,esc,format}){
+ const palette=['#718cc5','#72a897','#b095be','#c49a6d','#6c9fae','#b28a8f'];let count=0;
+ function children(parent){const list=(parent.children||[]).filter(n=>n.bytes>0);const remainder=Math.max(0,parent.bytes-list.reduce((sum,n)=>sum+n.bytes,0));return remainder?[...list,{name:'Outros itens medidos',bytes:remainder,aggregate:true}]:list}
+ function draw(parent,box,depth=0,inherited){return treemapLayout(children(parent),box).map((tile,index)=>{count++;const n=tile.node,color=inherited||palette[index%palette.length],x=tile.x+.7,y=tile.y+.7,w=Math.max(0,tile.width-1.4),h=Math.max(0,tile.height-1.4),nested=n.directory&&depth<2&&count<280&&w>95&&h>75&&children(n).length;const label=w>64&&h>27,capacity=Math.max(1,Math.floor((w-14)/6.4)),name=n.name.length>capacity?n.name.slice(0,Math.max(1,capacity-1))+'…':n.name;return `<g class="treemap-tile ${n.directory?'is-directory':'is-file'} ${n.path===selectedPath?'is-selected':''}" ${n.aggregate?'':`role="button" tabindex="0" data-local="scan-select" data-id="${esc(n.path)}" ${n.directory?'data-treemap-zoom="'+esc(n.path)+'"':''} aria-label="${esc(n.name)}, ${format(n.bytes)}${n.directory?', pasta. Enter para entrar.':''}"`}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${color}" fill-opacity="${n.aggregate ? 0.35 : n.directory ? 0.32 : 0.76}"/><title>${esc(n.name)} · ${format(n.bytes)}${n.unread?' · Leitura incompleta':''}</title>${label?`<text x="${x+7}" y="${y+16}" class="treemap-name">${esc(name)}</text>${!nested&&h>47?`<text x="${x+7}" y="${y+33}" class="treemap-size">${format(n.bytes)}</text>`:''}`:''}</g>${nested?draw(n,{x:x+4,y:y+25,width:Math.max(0,w-8),height:Math.max(0,h-29)},depth+1,color):''}`}).join('')}
+ if(!node.bytes)return '<div class="treemap-empty">Não há ficheiros com tamanho medido nesta pasta.</div>';
+ return `<div class="treemap-toolbar"><label>Realçar nome ou extensão <input class="input" id="treemap-filter" placeholder="Ex.: .mp4, .zip, projetos…"></label><span>${format(node.bytes)} medidos</span></div><div class="space-treemap"><svg viewBox="0 0 1000 640" role="group" aria-label="Mapa de espaço de ${esc(node.name)}. A área representa o tamanho lógico dos ficheiros.">${draw(node,{x:0,y:0,width:1000,height:640})}</svg></div><p class="treemap-instructions">Clica para selecionar. Duplo clique ou Enter numa pasta para ampliar. O realce mantém as áreas originais.</p>`;
+}

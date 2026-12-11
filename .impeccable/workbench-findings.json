@@ -1,0 +1,132 @@
+[
+  {
+    "antipattern": "layout-transition",
+    "name": "Layout property animation",
+    "description": "Animating width, height, padding, or margin causes layout thrash and janky performance. Use transform and opacity instead, or grid-template-rows for height animations.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\duart\\Documents\\ChatGPT\\opa\\motion.css",
+    "line": 190,
+    "snippet": "transition: padding"
+  },
+  {
+    "antipattern": "layout-transition",
+    "name": "Layout property animation",
+    "description": "Animating width, height, padding, or margin causes layout thrash and janky performance. Use transform and opacity instead, or grid-template-rows for height animations.",
+    "severity": "warning",
+    "category": "quality",
+    "file": "C:\\Users\\duart\\Documents\\ChatGPT\\opa\\motion.css",
+    "line": 209,
+    "snippet": "transition: width"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\duart\\Documents\\ChatGPT\\opa\\motion.css",
+    "line": 14,
+    "snippet": "Undocumented color #17382b40 is outside DESIGN.md colors",
+    "ignoreValue": "#17382b40"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\duart\\Documents\\ChatGPT\\opa\\motion.css",
+    "line": 74,
+    "snippet": "Undocumented color #142d2533 is outside DESIGN.md colors",
+    "ignoreValue": "#142d2533"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\duart\\Documents\\ChatGPT\\opa\\motion.css",
+    "line": 134,
+    "snippet": "Undocumented color #122c2355 is outside DESIGN.md colors",
+    "ignoreValue": "#122c2355"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\duart\\Documents\\ChatGPT\\opa\\motion.css",
+    "line": 201,
+    "snippet": "Undocumented color #203c3945 is outside DESIGN.md colors",
+    "ignoreValue": "#203c3945"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\duart\\Documents\\ChatGPT\\opa\\motion.css",
+    "line": 205,
+    "snippet": "Undocumented color #173c3540 is outside DESIGN.md colors",
+    "ignoreValue": "#173c3540"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\duart\\Documents\\ChatGPT\\opa\\motion.css",
+    "line": 242,
+    "snippet": "Undocumented color #17382b40 is outside DESIGN.md colors",
+    "ignoreValue": "#17382b40"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\duart\\Documents\\ChatGPT\\opa\\motion.css",
+    "line": 252,
+    "snippet": "Undocumented color #18372d40 is outside DESIGN.md colors",
+    "ignoreValue": "#18372d40"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\duart\\Documents\\ChatGPT\\opa\\motion.css",
+    "line": 316,
+    "snippet": "Undocumented color #30233f40 is outside DESIGN.md colors",
+    "ignoreValue": "#30233f40"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\duart\\Documents\\ChatGPT\\opa\\motion.css",
+    "line": 387,
+    "snippet": "Undocumented color #00000015 is outside DESIGN.md colors",
+    "ignoreValue": "#00000015"
+  },
+  {
+    "antipattern": "design-system-color",
+    "name": "Color outside DESIGN.md",
+    "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+    "severity": "advisory",
+    "category": "quality",
+    "file": "C:\\Users\\duart\\Documents\\ChatGPT\\opa\\motion.css",
+    "line": 394,
+    "snippet": "Undocumented color #25192c70 is outside DESIGN.md colors",
+    "ignoreValue": "#25192c70"
+  }
+]

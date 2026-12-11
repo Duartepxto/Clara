@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.impeccable/review/
+*.log
+.clara-data/
+release/
+.clara-dev/
+
+.impeccable/video-tools/
+.impeccable/reference-video/
+
+# Configuração e segredos locais
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
