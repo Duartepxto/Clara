@@ -3,7 +3,7 @@
 <h1 align="center">Clara</h1>
 <p align="center">Diagnóstico, otimização e manutenção do teu PC Windows.</p>
 <p align="center">Português · <a href="README.en.md">English</a></p>
-<p align="center"><a href="#o-que-já-faz">Funcionalidades</a> · <a href="#executar-no-windows">Executar</a> · <a href="CHANGELOG.md">Novidades</a> · <a href="docs/ROADMAP.md">Roadmap</a></p>
+<p align="center"><a href="#instalar"><b>Instalar</b></a> · <a href="#o-que-já-faz">Funcionalidades</a> · <a href="#executar-no-windows">Executar</a> · <a href="CHANGELOG.md">Novidades</a> · <a href="docs/ROADMAP.md">Roadmap</a></p>
 
 A **Clara** ajuda-te a perceber por que é que o PC está lento, o que ocupa espaço e que alterações vale a pena fazer. Reúne as leituras do Windows e as ferramentas de manutenção num só sítio, com revisão das alterações antes de as aplicares.
 
@@ -27,6 +27,18 @@ A **Clara** ajuda-te a perceber por que é que o PC está lento, o que ocupa esp
 | Revisão de espaço | Explorar pastas de programas e dados do utilizador sem correspondência exata no inventário. Medir a pasta antes de decidir. |
 | Assistente | Preparar um pedido com evidência selecionada, guardar um caso local e copiar ou exportar Markdown para o Codex. |
 | Diagnóstico | Investigar lentidão, falhas de aplicações, arranque e dispositivos com leituras e eventos do Windows. |
+
+## Instalar
+
+**[⬇ Descarregar o instalador da Clara 0.27.0 (Windows x64)](https://github.com/Duartepxto/Clara/releases/download/v0.27.0-teste/Clara-0.27.0-Instalar.exe)**
+
+1. Descarrega o `Clara-0.27.0-Instalar.exe` e abre-o.
+2. O Windows pode mostrar «O Windows protegeu o PC», porque esta versão de testes ainda não está assinada. Carrega em **Mais informações** e depois em **Executar mesmo assim**.
+3. Escolhe a pasta e conclui. A instalação é só para o teu utilizador e não pede permissões de administrador. Fica um atalho no ambiente de trabalho e no menu Iniciar.
+
+Preferes não instalar? Usa a [versão portátil](https://github.com/Duartepxto/Clara/releases/download/v0.27.0-teste/Clara-0.27.0-Portatil.exe), que abre sem instalação. Todas as versões e os hashes SHA-256 estão em [Releases](https://github.com/Duartepxto/Clara/releases).
+
+Para desinstalar, usa **Definições → Aplicações** do Windows.
 
 ## Executar no Windows
 

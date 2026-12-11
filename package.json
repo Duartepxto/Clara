@@ -1,6 +1,6 @@
 {
   "name": "clara-desktop",
-  "version": "0.26.0",
+  "version": "0.27.0",
   "description": "Clara — um lugar para cuidar do teu PC.",
   "main": "electron/main.cjs",
   "license": "UNLICENSED",

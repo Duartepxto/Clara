@@ -3,7 +3,7 @@
 <h1 align="center">Clara</h1>
 <p align="center">Troubleshooting, optimization, and maintenance for your Windows PC.</p>
 <p align="center"><a href="README.md">Português</a> · English</p>
-<p align="center"><a href="#features">Features</a> · <a href="#run-on-windows">Run</a> · <a href="CHANGELOG.en.md">Changelog</a> · <a href="docs/ROADMAP.en.md">Roadmap</a></p>
+<p align="center"><a href="#install"><b>Install</b></a> · <a href="#features">Features</a> · <a href="#run-on-windows">Run</a> · <a href="CHANGELOG.en.md">Changelog</a> · <a href="docs/ROADMAP.en.md">Roadmap</a></p>
 
 **Clara** helps you work out why your PC is slow, what is taking up disk space, and which settings are worth changing. It brings Windows readings and maintenance tools together and lets you review changes before applying them.
 
@@ -27,6 +27,18 @@
 | Space review | Inspect program and app data folders without an exact inventory match. Measure a folder before deciding what to do with it. |
 | Assistant | Prepare a request with selected evidence, save a local case, and copy or export Markdown to use in Codex. |
 | Troubleshooting | Investigate slow app launches, crashes, boot delays, and device problems with readings and Windows events. |
+
+## Install
+
+**[⬇ Download the Clara 0.27.0 installer (Windows x64)](https://github.com/Duartepxto/Clara/releases/download/v0.27.0-teste/Clara-0.27.0-Instalar.exe)**
+
+1. Download `Clara-0.27.0-Instalar.exe` and open it.
+2. Windows may show "Windows protected your PC" because this test build is not signed yet. Select **More info** and then **Run anyway**.
+3. Pick a folder and finish. It installs for your user only and does not ask for administrator rights. It adds a desktop and Start menu shortcut.
+
+Prefer not to install? Use the [portable build](https://github.com/Duartepxto/Clara/releases/download/v0.27.0-teste/Clara-0.27.0-Portatil.exe), which runs without installing. All builds and their SHA-256 hashes are on [Releases](https://github.com/Duartepxto/Clara/releases).
+
+To uninstall, use Windows **Settings → Apps**.
 
 ## Run on Windows
 

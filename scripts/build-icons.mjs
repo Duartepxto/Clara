@@ -1,7 +1,8 @@
 import sharp from 'sharp';
+import {fileURLToPath} from 'node:url';
 import {readFile,writeFile} from 'node:fs/promises';
 const source=await readFile(new URL('../assets/clara-icon.svg',import.meta.url));
-await sharp(source).resize(512,512).png().toFile(new URL('../assets/icon.png',import.meta.url).pathname.replace(/^\/([A-Za-z]:)/,'$1'));
+await sharp(source).resize(512,512).png().toFile(fileURLToPath(new URL('../assets/icon.png',import.meta.url)));
 // Keep provenance in the PNG itself so packaging never discards the asset's origin.
 const pngURL=new URL('../assets/icon.png',import.meta.url),png=await readFile(pngURL);
 const text=Buffer.from('impeccable:prompt\0Origin: original Clara SVG identity in assets/clara-icon.svg, authored for this project; rasterised by sharp in scripts/build-icons.mjs. Not an AI-generated image.','latin1');
