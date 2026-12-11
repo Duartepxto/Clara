@@ -2,6 +2,12 @@
 
 Português · [English](CHANGELOG.en.md)
 
+## 0.26.0
+
+- Nova interface desktop a partir do protótipo da Clara, com navegação lateral, temas claro e escuro e uma Visão geral com seis métricas e processos.
+- Recursos tem uma página própria para desempenho e arranque. No mapa de espaço, os cartões de volume abrem a análise desse disco.
+- O Pulse mostra o progresso de operações e encaminha para o resultado.
+
 ## 0.25.0
 
 - Assistente com seleção de evidência, revisão do texto, casos locais e exportação para o Codex.

@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/clara-mark.svg" width="64" alt=""></p>
+<p align="center"><img src="assets/clara-handoff-mark.svg" width="64" alt=""></p>
 
 <h1 align="center">Clara</h1>
 <p align="center">Investiga falhas, revê o espaço e prepara as tuas aplicações.</p>
@@ -7,12 +7,13 @@
 
 A Clara é uma aplicação desktop para Windows. Junta diagnóstico por sintomas, armazenamento, revisão de aplicações e uma lista portátil para reinstalar software.
 
-A versão de desenvolvimento atual é a **0.25.0**.
+A versão de desenvolvimento atual é a **0.26.0**.
 
 ## O que já faz
 
 | Área | O que podes fazer |
 | --- | --- |
+| Recursos | Acompanhar CPU, memória, GPU, disco, rede e tempo ligado onde o Windows fornece leituras. Pesquisar e ordenar processos e rever o arranque. |
 | Armazenamento | Explorar o espaço por pasta e disco num mapa de tamanhos. As leituras parciais são assinaladas. |
 | As minhas apps | Rever o inventário e a utilização observada, ordenar por tamanho, abrir a gestão de aplicações do Windows e exportar, importar e instalar um perfil WinGet. |
 | Drivers | Consultar códigos, versões e histórico, pesquisar ofertas no Windows Update e guardar uma referência para comparar após uma alteração. |
@@ -20,7 +21,7 @@ A versão de desenvolvimento atual é a **0.25.0**.
 | Limpeza de temporários | Selecionar ficheiros da pasta Temp do utilizador e enviá-los para a Reciclagem com confirmação na app Windows. |
 | Revisão de espaço | Explorar pastas de programas e dados do utilizador sem correspondência exata no inventário. Medir a pasta antes de decidir. |
 | Assistente | Preparar um pedido com evidência selecionada, guardar um caso local e copiar ou exportar Markdown para o Codex. |
-| Diagnóstico e recursos | Investigar lentidão, falhas de aplicações, arranque e dispositivos. Consultar CPU, memória, GPU quando disponível e eventos do Windows. |
+| Diagnóstico | Investigar lentidão, falhas de aplicações, arranque e dispositivos com leituras e eventos do Windows. |
 
 ## Executar no Windows
 

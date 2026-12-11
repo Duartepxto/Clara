@@ -1,326 +1,350 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T11:23:15Z",
-  "title": "Design System: Clara Craft + Fey · 0.20.0",
+  "generatedAt": "2026-12-11T15:58:19.175Z",
+  "title": "Design System: Clara",
   "extensions": {
     "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Clara blue",
+        "tonalRamp": ["oklch(15% 0.185 256.1)", "oklch(26% 0.185 256.1)", "oklch(38% 0.185 256.1)", "oklch(49% 0.185 256.1)", "oklch(61% 0.185 256.1)", "oklch(72% 0.185 256.1)", "oklch(84% 0.185 256.1)", "oklch(95% 0.185 256.1)"]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Pressed blue",
+        "tonalRamp": ["oklch(15% 0.164 255.9)", "oklch(26% 0.164 255.9)", "oklch(38% 0.164 255.9)", "oklch(49% 0.164 255.9)", "oklch(61% 0.164 255.9)", "oklch(72% 0.164 255.9)", "oklch(84% 0.164 255.9)", "oklch(95% 0.164 255.9)"]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Blue selection",
+        "tonalRamp": ["oklch(15% 0.022 250.2)", "oklch(26% 0.022 250.2)", "oklch(38% 0.022 250.2)", "oklch(49% 0.022 250.2)", "oklch(61% 0.022 250.2)", "oklch(72% 0.022 250.2)", "oklch(84% 0.022 250.2)", "oklch(95% 0.022 250.2)"]
+      },
+      "dark-accent": {
+        "role": "primary",
+        "displayName": "Dark mode action blue",
+        "tonalRamp": ["oklch(15% 0.180 257.4)", "oklch(26% 0.180 257.4)", "oklch(38% 0.180 257.4)", "oklch(49% 0.180 257.4)", "oklch(61% 0.180 257.4)", "oklch(72% 0.180 257.4)", "oklch(84% 0.180 257.4)", "oklch(95% 0.180 257.4)"]
+      },
+      "dark-accent-soft": {
+        "role": "primary",
+        "displayName": "Dark blue selection",
+        "tonalRamp": ["oklch(15% 0.058 255.2)", "oklch(26% 0.058 255.2)", "oklch(38% 0.058 255.2)", "oklch(49% 0.058 255.2)", "oklch(61% 0.058 255.2)", "oklch(72% 0.058 255.2)", "oklch(84% 0.058 255.2)", "oklch(95% 0.058 255.2)"]
+      },
+      "dark-accent-ink": {
+        "role": "primary",
+        "displayName": "Dark mode selection text",
+        "tonalRamp": ["oklch(15% 0.113 250.5)", "oklch(26% 0.113 250.5)", "oklch(38% 0.113 250.5)", "oklch(49% 0.113 250.5)", "oklch(61% 0.113 250.5)", "oklch(72% 0.113 250.5)", "oklch(84% 0.113 250.5)", "oklch(95% 0.113 250.5)"]
+      },
       "bg": {
         "role": "neutral",
-        "displayName": "Paper"
+        "displayName": "Lavender canvas",
+        "tonalRamp": ["oklch(15% 0.005 286.3)", "oklch(26% 0.005 286.3)", "oklch(38% 0.005 286.3)", "oklch(49% 0.005 286.3)", "oklch(61% 0.005 286.3)", "oklch(72% 0.005 286.3)", "oklch(84% 0.005 286.3)", "oklch(95% 0.005 286.3)"]
       },
       "sidebar": {
         "role": "neutral",
-        "displayName": "Sidebar grey"
+        "displayName": "Lavender rail",
+        "tonalRamp": ["oklch(15% 0.004 286.3)", "oklch(26% 0.004 286.3)", "oklch(38% 0.004 286.3)", "oklch(49% 0.004 286.3)", "oklch(61% 0.004 286.3)", "oklch(72% 0.004 286.3)", "oklch(84% 0.004 286.3)", "oklch(95% 0.004 286.3)"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "White panel",
+        "tonalRamp": ["oklch(15% 0.000 0.0)", "oklch(26% 0.000 0.0)", "oklch(38% 0.000 0.0)", "oklch(49% 0.000 0.0)", "oklch(61% 0.000 0.0)", "oklch(72% 0.000 0.0)", "oklch(84% 0.000 0.0)", "oklch(95% 0.000 0.0)"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Subdued lavender surface",
+        "tonalRamp": ["oklch(15% 0.004 286.3)", "oklch(26% 0.004 286.3)", "oklch(38% 0.004 286.3)", "oklch(49% 0.004 286.3)", "oklch(61% 0.004 286.3)", "oklch(72% 0.004 286.3)", "oklch(84% 0.004 286.3)", "oklch(95% 0.004 286.3)"]
+      },
+      "surface-hover": {
+        "role": "neutral",
+        "displayName": "Lavender hover",
+        "tonalRamp": ["oklch(15% 0.008 286.2)", "oklch(26% 0.008 286.2)", "oklch(38% 0.008 286.2)", "oklch(49% 0.008 286.2)", "oklch(61% 0.008 286.2)", "oklch(72% 0.008 286.2)", "oklch(84% 0.008 286.2)", "oklch(95% 0.008 286.2)"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Light divider",
+        "tonalRamp": ["oklch(15% 0.011 286.2)", "oklch(26% 0.011 286.2)", "oklch(38% 0.011 286.2)", "oklch(49% 0.011 286.2)", "oklch(61% 0.011 286.2)", "oklch(72% 0.011 286.2)", "oklch(84% 0.011 286.2)", "oklch(95% 0.011 286.2)"]
       },
       "text": {
         "role": "neutral",
-        "displayName": "Graphite ink"
+        "displayName": "Light mode ink",
+        "tonalRamp": ["oklch(15% 0.004 286.1)", "oklch(26% 0.004 286.1)", "oklch(38% 0.004 286.1)", "oklch(49% 0.004 286.1)", "oklch(61% 0.004 286.1)", "oklch(72% 0.004 286.1)", "oklch(84% 0.004 286.1)", "oklch(95% 0.004 286.1)"]
       },
-      "accent": {
-        "role": "primary",
-        "displayName": "Cobalt action"
+      "muted": {
+        "role": "neutral",
+        "displayName": "Light mode secondary text",
+        "tonalRamp": ["oklch(15% 0.011 286.0)", "oklch(26% 0.011 286.0)", "oklch(38% 0.011 286.0)", "oklch(49% 0.011 286.0)", "oklch(61% 0.011 286.0)", "oklch(72% 0.011 286.0)", "oklch(84% 0.011 286.0)", "oklch(95% 0.011 286.0)"]
       },
       "dark-bg": {
         "role": "neutral",
-        "displayName": "Graphite dark"
+        "displayName": "Graphite canvas",
+        "tonalRamp": ["oklch(15% 0.009 285.3)", "oklch(26% 0.009 285.3)", "oklch(38% 0.009 285.3)", "oklch(49% 0.009 285.3)", "oklch(61% 0.009 285.3)", "oklch(72% 0.009 285.3)", "oklch(84% 0.009 285.3)", "oklch(95% 0.009 285.3)"]
+      },
+      "dark-sidebar": {
+        "role": "neutral",
+        "displayName": "Graphite rail",
+        "tonalRamp": ["oklch(15% 0.010 285.4)", "oklch(26% 0.010 285.4)", "oklch(38% 0.010 285.4)", "oklch(49% 0.010 285.4)", "oklch(61% 0.010 285.4)", "oklch(72% 0.010 285.4)", "oklch(84% 0.010 285.4)", "oklch(95% 0.010 285.4)"]
+      },
+      "dark-paper": {
+        "role": "neutral",
+        "displayName": "Graphite panel",
+        "tonalRamp": ["oklch(15% 0.012 285.3)", "oklch(26% 0.012 285.3)", "oklch(38% 0.012 285.3)", "oklch(49% 0.012 285.3)", "oklch(61% 0.012 285.3)", "oklch(72% 0.012 285.3)", "oklch(84% 0.012 285.3)", "oklch(95% 0.012 285.3)"]
+      },
+      "dark-surface": {
+        "role": "neutral",
+        "displayName": "Raised graphite",
+        "tonalRamp": ["oklch(15% 0.015 285.2)", "oklch(26% 0.015 285.2)", "oklch(38% 0.015 285.2)", "oklch(49% 0.015 285.2)", "oklch(61% 0.015 285.2)", "oklch(72% 0.015 285.2)", "oklch(84% 0.015 285.2)", "oklch(95% 0.015 285.2)"]
+      },
+      "dark-surface-hover": {
+        "role": "neutral",
+        "displayName": "Graphite hover",
+        "tonalRamp": ["oklch(15% 0.018 285.2)", "oklch(26% 0.018 285.2)", "oklch(38% 0.018 285.2)", "oklch(49% 0.018 285.2)", "oklch(61% 0.018 285.2)", "oklch(72% 0.018 285.2)", "oklch(84% 0.018 285.2)", "oklch(95% 0.018 285.2)"]
+      },
+      "dark-line": {
+        "role": "neutral",
+        "displayName": "Dark divider",
+        "tonalRamp": ["oklch(15% 0.018 285.4)", "oklch(26% 0.018 285.4)", "oklch(38% 0.018 285.4)", "oklch(49% 0.018 285.4)", "oklch(61% 0.018 285.4)", "oklch(72% 0.018 285.4)", "oklch(84% 0.018 285.4)", "oklch(95% 0.018 285.4)"]
+      },
+      "dark-text": {
+        "role": "neutral",
+        "displayName": "Dark mode ink",
+        "tonalRamp": ["oklch(15% 0.003 286.4)", "oklch(26% 0.003 286.4)", "oklch(38% 0.003 286.4)", "oklch(49% 0.003 286.4)", "oklch(61% 0.003 286.4)", "oklch(72% 0.003 286.4)", "oklch(84% 0.003 286.4)", "oklch(95% 0.003 286.4)"]
+      },
+      "dark-muted": {
+        "role": "neutral",
+        "displayName": "Dark mode secondary text",
+        "tonalRamp": ["oklch(15% 0.014 286.0)", "oklch(26% 0.014 286.0)", "oklch(38% 0.014 286.0)", "oklch(49% 0.014 286.0)", "oklch(61% 0.014 286.0)", "oklch(72% 0.014 286.0)", "oklch(84% 0.014 286.0)", "oklch(95% 0.014 286.0)"]
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "Light mode success",
+        "tonalRamp": ["oklch(15% 0.130 150.5)", "oklch(26% 0.130 150.5)", "oklch(38% 0.130 150.5)", "oklch(49% 0.130 150.5)", "oklch(61% 0.130 150.5)", "oklch(72% 0.130 150.5)", "oklch(84% 0.130 150.5)", "oklch(95% 0.130 150.5)"]
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Light mode attention",
+        "tonalRamp": ["oklch(15% 0.113 65.0)", "oklch(26% 0.113 65.0)", "oklch(38% 0.113 65.0)", "oklch(49% 0.113 65.0)", "oklch(61% 0.113 65.0)", "oklch(72% 0.113 65.0)", "oklch(84% 0.113 65.0)", "oklch(95% 0.113 65.0)"]
+      },
+      "red": {
+        "role": "secondary",
+        "displayName": "Light mode error",
+        "tonalRamp": ["oklch(15% 0.191 28.9)", "oklch(26% 0.191 28.9)", "oklch(38% 0.191 28.9)", "oklch(49% 0.191 28.9)", "oklch(61% 0.191 28.9)", "oklch(72% 0.191 28.9)", "oklch(84% 0.191 28.9)", "oklch(95% 0.191 28.9)"]
+      },
+      "dark-green": {
+        "role": "secondary",
+        "displayName": "Dark mode success",
+        "tonalRamp": ["oklch(15% 0.182 151.7)", "oklch(26% 0.182 151.7)", "oklch(38% 0.182 151.7)", "oklch(49% 0.182 151.7)", "oklch(61% 0.182 151.7)", "oklch(72% 0.182 151.7)", "oklch(84% 0.182 151.7)", "oklch(95% 0.182 151.7)"]
+      },
+      "dark-amber": {
+        "role": "secondary",
+        "displayName": "Dark mode attention",
+        "tonalRamp": ["oklch(15% 0.146 80.7)", "oklch(26% 0.146 80.7)", "oklch(38% 0.146 80.7)", "oklch(49% 0.146 80.7)", "oklch(61% 0.146 80.7)", "oklch(72% 0.146 80.7)", "oklch(84% 0.146 80.7)", "oklch(95% 0.146 80.7)"]
+      },
+      "dark-red": {
+        "role": "secondary",
+        "displayName": "Dark mode error",
+        "tonalRamp": ["oklch(15% 0.163 25.8)", "oklch(26% 0.163 25.8)", "oklch(38% 0.163 25.8)", "oklch(49% 0.163 25.8)", "oklch(61% 0.163 25.8)", "oklch(72% 0.163 25.8)", "oklch(84% 0.163 25.8)", "oklch(95% 0.163 25.8)"]
+      },
+      "metric-cpu": {
+        "role": "tertiary",
+        "displayName": "Processor",
+        "tonalRamp": ["oklch(15% 0.206 255.5)", "oklch(26% 0.206 255.5)", "oklch(38% 0.206 255.5)", "oklch(49% 0.206 255.5)", "oklch(61% 0.206 255.5)", "oklch(72% 0.206 255.5)", "oklch(84% 0.206 255.5)", "oklch(95% 0.206 255.5)"]
+      },
+      "metric-memory": {
+        "role": "tertiary",
+        "displayName": "Memory",
+        "tonalRamp": ["oklch(15% 0.206 289.9)", "oklch(26% 0.206 289.9)", "oklch(38% 0.206 289.9)", "oklch(49% 0.206 289.9)", "oklch(61% 0.206 289.9)", "oklch(72% 0.206 289.9)", "oklch(84% 0.206 289.9)", "oklch(95% 0.206 289.9)"]
+      },
+      "metric-gpu": {
+        "role": "tertiary",
+        "displayName": "GPU",
+        "tonalRamp": ["oklch(15% 0.116 156.9)", "oklch(26% 0.116 156.9)", "oklch(38% 0.116 156.9)", "oklch(49% 0.116 156.9)", "oklch(61% 0.116 156.9)", "oklch(72% 0.116 156.9)", "oklch(84% 0.116 156.9)", "oklch(95% 0.116 156.9)"]
+      },
+      "metric-disk": {
+        "role": "tertiary",
+        "displayName": "Active disk",
+        "tonalRamp": ["oklch(15% 0.141 56.9)", "oklch(26% 0.141 56.9)", "oklch(38% 0.141 56.9)", "oklch(49% 0.141 56.9)", "oklch(61% 0.141 56.9)", "oklch(72% 0.141 56.9)", "oklch(84% 0.141 56.9)", "oklch(95% 0.141 56.9)"]
+      },
+      "metric-network": {
+        "role": "tertiary",
+        "displayName": "Network",
+        "tonalRamp": ["oklch(15% 0.094 212.3)", "oklch(26% 0.094 212.3)", "oklch(38% 0.094 212.3)", "oklch(49% 0.094 212.3)", "oklch(61% 0.094 212.3)", "oklch(72% 0.094 212.3)", "oklch(84% 0.094 212.3)", "oklch(95% 0.094 212.3)"]
+      },
+      "metric-uptime": {
+        "role": "tertiary",
+        "displayName": "Uptime",
+        "tonalRamp": ["oklch(15% 0.023 285.6)", "oklch(26% 0.023 285.6)", "oklch(38% 0.023 285.6)", "oklch(49% 0.023 285.6)", "oklch(61% 0.023 285.6)", "oklch(72% 0.023 285.6)", "oklch(84% 0.023 285.6)", "oklch(95% 0.023 285.6)"]
+      },
+      "pulse": {
+        "role": "neutral",
+        "displayName": "Pulse surface",
+        "tonalRamp": ["oklch(15% 0.006 285.8)", "oklch(26% 0.006 285.8)", "oklch(38% 0.006 285.8)", "oklch(49% 0.006 285.8)", "oklch(61% 0.006 285.8)", "oklch(72% 0.006 285.8)", "oklch(84% 0.006 285.8)", "oklch(95% 0.006 285.8)"]
+      },
+      "pulse-muted": {
+        "role": "neutral",
+        "displayName": "Pulse secondary text",
+        "tonalRamp": ["oklch(15% 0.017 286.0)", "oklch(26% 0.017 286.0)", "oklch(38% 0.017 286.0)", "oklch(49% 0.017 286.0)", "oklch(61% 0.017 286.0)", "oklch(72% 0.017 286.0)", "oklch(84% 0.017 286.0)", "oklch(95% 0.017 286.0)"]
+      },
+      "pulse-accent": {
+        "role": "primary",
+        "displayName": "Pulse progress",
+        "tonalRamp": ["oklch(15% 0.102 250.9)", "oklch(26% 0.102 250.9)", "oklch(38% 0.102 250.9)", "oklch(49% 0.102 250.9)", "oklch(61% 0.102 250.9)", "oklch(72% 0.102 250.9)", "oklch(84% 0.102 250.9)", "oklch(95% 0.102 250.9)"]
       }
     },
     "typographyMeta": {
       "body": {
-        "displayName": "Manrope UI",
-        "purpose": "UI, headings, dialogs, assistant and Pulse; locally bundled."
+        "displayName": "Workspace body",
+        "purpose": "Default desktop text and controls."
+      },
+      "headline": {
+        "displayName": "Page title",
+        "purpose": "Labels a workspace."
+      },
+      "title": {
+        "displayName": "Panel title",
+        "purpose": "Labels overview context and processes panels."
+      },
+      "label": {
+        "displayName": "Navigation label",
+        "purpose": "Visible beside the rail icon at standard widths."
       },
       "measurement": {
-        "displayName": "Inter measurements",
-        "purpose": "Radial center and compact numeric readings; locally bundled."
-      },
-      "workspace-label": {
-        "displayName": "Operational label",
-        "purpose": "Scoped 10px Manrope labels; workspace metadata spans 9–12px."
-      },
-      "workspace-row": {
-        "displayName": "Content row",
-        "purpose": "11px working lists."
-      },
-      "workspace-metadata": {
-        "displayName": "Compact metadata",
-        "purpose": "9px Inter file size and metadata. 8px miniature/narrow connection labels are local exceptions, not body text."
-      },
-      "workspace-title": {
-        "displayName": "Detail title",
-        "purpose": "21px contextual headings."
+        "displayName": "Live measurement",
+        "purpose": "Tabular numeric reading in an overview or Recursos tile."
       }
     },
     "shadows": [
       {
-        "name": "light-floating",
-        "value": "0 12px 32px -16px #1d2b4233",
-        "purpose": "Floating UI in light mode."
+        "name": "panel-light",
+        "value": "0 1px 2px #0000000a,0 8px 24px #0000000a",
+        "purpose": "Ambient depth under light data and content panels."
       },
       {
-        "name": "dark-floating",
-        "value": "0 16px 38px -18px #0009",
-        "purpose": "Floating UI in dark mode."
+        "name": "panel-dark",
+        "value": "0 1px 2px #0005,0 8px 24px #0003",
+        "purpose": "Ambient depth under dark data and content panels."
       },
       {
-        "name": "navigation-selection",
-        "value": "0 1px 3px #1823330b",
-        "purpose": "Small selected navigation lift."
+        "name": "metric-hover",
+        "value": "0 2px 4px #0000000d,0 16px 36px #0000001a",
+        "purpose": "Lift over the existing position when a metric can be opened."
       },
       {
-        "name": "scene-drive",
-        "value": "0 5px 0 var(--surface-hover),0 9px 15px #00000008",
-        "purpose": "Dimensional volume face."
+        "name": "tab-selection",
+        "value": "0 1px 3px #0002",
+        "purpose": "Separates the selected segment from its track."
       },
       {
-        "name": "archive-case",
-        "value": "inset 0 0 0 4px var(--desk-paper),0 12px 30px #0000000a",
-        "purpose": "Archive body rim and lift."
-      },
-      {
-        "name": "protection-disk",
-        "value": "0 6px 0 var(--surface),0 9px 13px #0000000b",
-        "purpose": "Local destination disk geometry."
-      },
-      {
-        "name": "protection-folder-front",
-        "value": "0 8px 10px #0000000a",
-        "purpose": "Folder front depth."
+        "name": "pulse-floating",
+        "value": "0 12px 34px #0005",
+        "purpose": "Separates the floating capsule from the title bar and workspace."
       }
     ],
     "motion": [
       {
-        "name": "ease",
-        "value": "cubic-bezier(.16,1,.3,1)",
-        "purpose": "Shared WAAPI easing."
+        "name": "metric-response",
+        "value": "300ms cubic-bezier(.2,.9,.3,1.2)",
+        "purpose": "Moves the overview tile on hover or press."
       },
       {
-        "name": "heading-entry",
-        "value": "280ms first / 180ms return",
-        "purpose": "Heading entrance."
+        "name": "volume-response",
+        "value": "200ms",
+        "purpose": "Transitions volume hover border and lift."
       },
       {
-        "name": "surface-entry",
-        "value": "380ms first / 240ms return; stagger capped at 108ms / 36ms",
-        "purpose": "Bounded page entrance."
-      },
-      {
-        "name": "theme",
-        "value": "680ms",
-        "purpose": "Circular theme transition."
-      },
-      {
-        "name": "measurement",
-        "value": "780ms",
-        "purpose": "Known real value interpolation."
-      },
-      {
-        "name": "meter",
-        "value": "650ms",
-        "purpose": "Meter updates."
-      },
-      {
-        "name": "assistant-layout",
-        "value": "420ms",
-        "purpose": "Assistant opening and layout FLIP."
-      },
-      {
-        "name": "drive-lift",
-        "value": "400ms cubic-bezier(.2,.7,.2,1)",
-        "purpose": "Drive object response."
-      },
-      {
-        "name": "archive-app-response",
-        "value": "500ms cubic-bezier(.2,.7,.2,1)",
-        "purpose": "Archive and app-stack response."
-      },
-      {
-        "name": "transfer-packet",
-        "value": "2s ease-in-out infinite; 70px travel",
-        "purpose": "Copy transfer motif."
-      },
-      {
-        "name": "workspace-object",
-        "value": "400ms cubic-bezier(.2,.7,.2,1)",
-        "purpose": "Protection folder/paper/disk hover response."
-      },
-      {
-        "name": "workspace-reveal",
-        "value": "250–300ms ease-out; opacity and translateY(7px)",
-        "purpose": "Picker, inspector, history and measured detail reveal."
-      },
-      {
-        "name": "boot-grow",
-        "value": "450ms cubic-bezier(.2,.7,.2,1)",
-        "purpose": "Selectable measured boot bar entrance."
+        "name": "pulse-indeterminate",
+        "value": "900ms linear infinite",
+        "purpose": "Moves the compact ring during indeterminate progress. The status survives reduced motion."
       }
     ],
     "breakpoints": [
       {
-        "name": "instrument-compact",
-        "value": "1080px content"
+        "name": "pulse-below-titlebar-viewport",
+        "value": "1150px"
       },
       {
-        "name": "resources-row",
-        "value": "860px content"
+        "name": "stacked-overview-and-resources-viewport",
+        "value": "1100px"
       },
       {
-        "name": "content-compact",
-        "value": "640px content"
+        "name": "icon-rail-viewport",
+        "value": "860px"
       },
       {
-        "name": "instrument-stack",
-        "value": "450px content"
+        "name": "stacked-details-container",
+        "value": "810px"
       },
       {
-        "name": "narrow-sidebar",
-        "value": "760px window"
-      },
-      {
-        "name": "compact-height",
-        "value": "680px window height"
-      },
-      {
-        "name": "task-object-compact",
-        "value": "1000px container"
-      },
-      {
-        "name": "task-grid-stack",
-        "value": "760px container"
-      },
-      {
-        "name": "task-object-minimal",
-        "value": "480px container"
-      },
-      {
-        "name": "saved-apps-and-investigation-stack",
-        "value": "650px container"
-      },
-      {
-        "name": "direct-detail-stack",
-        "value": "500px container"
+        "name": "compact-title-container",
+        "value": "560px"
       }
-    ],
-    "desktopScope": "Windows PC; 184px labelled sidebar, 164px narrow. Browser local toolbar hidden. Native caption/drag strip 46px. Minimum window 720 × 500 is direction scope; renderer behavior unobserved.",
-    "focus": {
-      "outline": "2px solid var(--blue)",
-      "offset": "4px"
-    },
-    "source": {
-      "cascade": "index.html loads interactions.css after pages.css and workbench.css; direct workspace overrides extend shared shell tokens.",
-      "files": [
-        "workbench.css",
-        "desktop.js",
-        "local.js",
-        "motion.js",
-        "index.html",
-        "package.json",
-        ".impeccable/craft-fey-direction.md",
-        "pages.css",
-        "page-scenes.js",
-        "restart.js",
-        "boot-investigation.js",
-        ".impeccable/task-surfaces-20261022.md",
-        "interactions.css",
-        "protection-desk.js",
-        "library-inspector.js",
-        "app-catalog.js",
-        "symptom-investigation.js",
-        "workspace-model.js",
-        "history-explorer.js",
-        "workspace-input.js",
-        "optimization.js",
-        "live-monitor.js",
-        "notch.js",
-        ".impeccable/direct-workspaces-20261022.md"
-      ],
-      "version": "0.20.0",
-      "seed": "clara-direct-workspaces-20261022"
-    },
-    "sceneScope": "Operate, Windows desktop only, source-derived. As minhas apps uses Instaladas, Guardadas and Rever espaço. Diagnóstico starts with Investigar, reusing labelled fields, flat evidence rows and the catalog detail panel for next steps. The local main menu omits projects, backups and format. The prior implementations and historical records remain in the project.",
-    "pulse": {
-      "position": "bottom right; 24px right, 40px bottom",
-      "terminalDismiss": "4000ms; error 8000ms",
-      "preservation": "Open/focused summaries and running operations do not auto-dismiss."
-    }
+    ]
   },
   "components": [
     {
       "name": "Primary action",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Compact accent action with white label.",
-      "html": "<button class=\"ds-primary\">Ler o PC</button>",
-      "css": ".ds-primary{font:550 12px/1.45 Manrope,'Segoe UI',sans-serif;background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:7px;min-height:35px;padding:8px 12px;box-shadow:0 2px 3px -2px #1117}.ds-primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}.ds-primary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}.ds-primary:disabled{opacity:.5;cursor:default}"
+      "description": "Confirmed action in the current workspace.",
+      "html": "<button class=\"clara-ds-primary\" type=\"button\">Ler diagnóstico</button>",
+      "css": ".clara-ds-primary{box-sizing:border-box;font-family:Inter,'Segoe UI',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:8px 14px;border:1px solid;border-radius:10px;font-size:13px;font-weight:550;line-height:1.45;cursor:pointer;background:var(--accent,#006bd7);border-color:var(--accent,#006bd7);color:#fff}.clara-ds-primary:hover{background:var(--accent-hover,#005bb8);border-color:var(--accent-hover,#005bb8)}.clara-ds-primary:active{transform:translateY(1px)}.clara-ds-primary:focus-visible{outline:2px solid var(--blue,#006bd7);outline-offset:3px} .clara-ds-primary:disabled{opacity:.5;cursor:default}"
     },
     {
       "name": "Secondary action",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Paper control for a secondary task.",
-      "html": "<button class=\"ds-secondary\">Rever plano</button>",
-      "css": ".ds-secondary{font:550 12px/1.45 Manrope,'Segoe UI',sans-serif;background:var(--desk-paper);color:var(--text);border:1px solid var(--line);border-radius:7px;min-height:35px;padding:8px 12px}.ds-secondary:hover{background:var(--surface)}.ds-secondary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}.ds-secondary:disabled{opacity:.5;cursor:default}"
+      "description": "Contextual link or alternative action.",
+      "html": "<button class=\"clara-ds-secondary\" type=\"button\">Ver em Recursos</button>",
+      "css": ".clara-ds-secondary{box-sizing:border-box;font-family:Inter,'Segoe UI',system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:8px 14px;border:1px solid;border-radius:10px;font-size:13px;font-weight:550;line-height:1.45;cursor:pointer;background:var(--desk-paper,#fff);border-color:var(--line,#dddde5);color:var(--text,#1d1d1f)}.clara-ds-secondary:hover{background:var(--surface-hover,#ebebf1)}.clara-ds-secondary:active{transform:translateY(1px)}.clara-ds-secondary:focus-visible{outline:2px solid var(--blue,#006bd7);outline-offset:3px}"
     },
     {
-      "name": "Input",
+      "name": "Search input",
       "kind": "input",
       "refersTo": "input",
-      "description": "Compact paper field with visible focus.",
-      "html": "<input class=\"ds-input\" aria-label=\"Nome da pasta\" placeholder=\"Nome da pasta\">",
-      "css": ".ds-input{font:13px Manrope,'Segoe UI',sans-serif;min-height:38px;border:1px solid var(--line);border-radius:7px;padding:9px 11px;background:var(--desk-paper);color:var(--text);caret-color:var(--blue)}.ds-input:focus{box-shadow:0 0 0 3px var(--accent-soft)}.ds-input:focus-visible{outline:2px solid var(--blue);outline-offset:4px}"
+      "description": "Filter the content in the current panel.",
+      "html": "<input class=\"clara-ds-input\" aria-label=\"Pesquisar processos\" placeholder=\"Nome ou PID…\">",
+      "css": ".clara-ds-input{box-sizing:border-box;font-family:Inter,'Segoe UI',system-ui,sans-serif;min-height:38px;max-width:100%;padding:9px 11px;border:1px solid var(--line,#dddde5);border-radius:10px;background:var(--surface,#f5f5f8);color:var(--text,#1d1d1f);font-size:13px;caret-color:var(--blue,#006bd7)}.clara-ds-input:focus-visible{outline:2px solid var(--blue,#006bd7);outline-offset:3px}"
     },
     {
-      "name": "Workspace content row",
+      "name": "Active sidebar link",
+      "kind": "nav",
+      "refersTo": "navigation-active",
+      "description": "An icon and readable label mark the current workspace.",
+      "html": "<a class=\"clara-ds-nav\" href=\"#overview\" aria-current=\"page\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z\"/></svg><span>Visão geral</span></a>",
+      "css": ".clara-ds-nav{box-sizing:border-box;font-family:Inter,'Segoe UI',system-ui,sans-serif;display:flex;align-items:center;gap:11px;min-height:38px;padding:9px 11px;border-radius:11px;color:var(--muted,#5c5c63);font-size:14px;font-weight:500;line-height:20px;text-decoration:none}.clara-ds-nav:hover{background:var(--surface-hover,#ebebf1);color:var(--text,#1d1d1f)}.clara-ds-nav[aria-current=page]{background:var(--accent-soft,#e3effc);color:var(--accent-ink,#005bb8)}.clara-ds-nav:focus-visible{outline:2px solid var(--blue,#006bd7);outline-offset:3px}"
+    },
+    {
+      "name": "Metric tile",
+      "kind": "card",
+      "refersTo": "metric",
+      "description": "The overview tile displays one Windows measurement and opens it in Recursos.",
+      "html": "<button class=\"clara-ds-metric\" type=\"button\"><span class=\"clara-ds-metric-label\"><span class=\"clara-ds-metric-icon\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 7h8a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1ZM10 10h4v4h-4ZM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4\"/></svg></span>Processador</span><strong>—</strong><small>A aguardar leitura</small></button>",
+      "css": ".clara-ds-metric{box-sizing:border-box;font-family:Inter,'Segoe UI',system-ui,sans-serif;display:grid;min-height:156px;width:100%;padding:16px 18px 10px;text-align:left;background:var(--desk-paper,#fff);color:var(--text,#1d1d1f);border:1px solid var(--line,#dddde5);border-radius:20px;box-shadow:var(--handoff-shadow,0 1px 2px #0000000a,0 8px 24px #0000000a);transition:transform .3s cubic-bezier(.2,.9,.3,1.2),box-shadow .3s;cursor:pointer}.clara-ds-metric-label{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600}.clara-ds-metric-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#0a84ff;color:#fff}.clara-ds-metric-icon svg{width:15px;height:15px}.clara-ds-metric strong{font-size:30px;font-weight:700;line-height:1.15;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.clara-ds-metric small{font-size:12.5px;color:var(--muted,#5c5c63)}.clara-ds-metric:hover{transform:translateY(-3px);box-shadow:0 2px 4px #0000000d,0 16px 36px #0000001a}.clara-ds-metric:active{transform:scale(.985)}.clara-ds-metric:focus-visible{outline:2px solid var(--blue,#006bd7);outline-offset:3px} @media(prefers-reduced-motion:reduce){.clara-ds-metric{transition:none}.clara-ds-metric:is(:hover,:active){transform:none}}"
+    },
+    {
+      "name": "Pulse capsule",
       "kind": "custom",
-      "description": "Flat native button for real content; hover/selected surface and visible focus.",
-      "html": "<button class=\"ds-workspace-row\"><span>Nome do ficheiro</span><small>Metadados</small></button>",
-      "css": ".ds-workspace-row{display:flex;align-items:center;gap:9px;width:100%;padding:11px 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;color:var(--text);text-align:left;font:450 11px Manrope,sans-serif}.ds-workspace-row small{margin-left:auto;color:var(--muted);font:450 9px Inter,sans-serif}.ds-workspace-row:hover,.ds-workspace-row[aria-pressed=true]{background:var(--surface)}.ds-workspace-row:focus-visible{outline:2px solid var(--accent);outline-offset:4px}"
+      "refersTo": "pulse",
+      "description": "Compact quick controls and current operation status.",
+      "html": "<button class=\"clara-ds-pulse\" type=\"button\" aria-expanded=\"false\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 7h8a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1ZM10 10h4v4h-4ZM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4\"/></svg><strong>Controlo rápido</strong><small>Por verificar</small></button>",
+      "css": ".clara-ds-pulse{box-sizing:border-box;font-family:Inter,'Segoe UI',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:9px;width:240px;max-width:100%;height:40px;padding:0 12px;border:0;border-radius:26px;background:#111114;color:#f5f5f7;box-shadow:0 12px 34px #0005;font-size:12px;cursor:pointer}.clara-ds-pulse:hover{background:linear-gradient(#ffffff06,#ffffff06),#111114}.clara-ds-pulse:active{transform:none}.clara-ds-pulse small{color:#b1b1bd}.clara-ds-pulse:focus-visible{outline:2px solid #8dc4ff;outline-offset:-2px}"
     }
   ],
   "narrative": {
-    "northStar": "Craft + Fey",
-    "overview": "Paper and graphite with labelled navigation, dimensional folders and real radial charts. Apps and symptom investigation carry the existing input, list and detail patterns forward. Visual acceptance for the current revision remains unverified.",
+    "overview": "The user-supplied Clara prototype guides the Windows desktop workspace. A lavender canvas, graphite dark mode, blue controls and compact Inter typography frame a workflow from the current state of the PC to the evidence and actions behind it.\n\n`index.html` loads `handoff.css` last. Use it as the authority for the desktop shell and the surfaces it overrides. Earlier stylesheets supply inherited rules and specialist workspace geometry. This document records source values and authored behavior. Renderer appearance and visual acceptance remain unverified.",
     "keyCharacteristics": [
-      "Manrope UI and Inter measurements",
-      "Small icons with visible labels",
-      "Persistent cobalt and five alternate accents",
-      "Dimensional folders and radial charts retained",
-      "Direct content selection with adjacent evidence and explicit review"
-    ],
-    "rules": [
-      {
-        "name": "Shared Accent",
-        "body": "Controls, charts and Pulse share appearance state.",
-        "section": "colors"
-      },
-      {
-        "name": "Single Navigation",
-        "body": "Sidebar owns global movement; headings own genuine task actions.",
-        "section": "layout"
-      }
+      "Labelled navigation with compact icons and a thin workspace title bar.",
+      "Six live Windows measurements with a separate Recursos workspace.",
+      "Light lavender and dark graphite materials with a dedicated dark Pulse capsule.",
+      "Dimensional storage and folder objects in their task views."
     ],
     "dos": [
-      "Do preserve real/unavailable/demo distinctions.",
-      "Do preserve keyboard, reduced motion and final data on interruption."
+      "Do use the labelled desktop rail, workspace breadcrumb and task controls where they are needed.",
+      "Do preserve keyboard focus, readable operation states and reduced-motion behavior.",
+      "Do keep Windows measurements and operation results distinct from demonstration data."
     ],
     "donts": [
-      "Don't restore the rejected card-heavy composition or duplicate toolbar.",
-      "Don't imply live AI or native cleanup deletion.",
-      "Don't claim fidelity, fluidity, resolutions or user acceptance without permitted evidence.",
-      "Don't restore the oversized Protection shield or disconnected generic form.",
-      "Don't invent local folders, health scores or resource samples."
-    ],
-    "reviewDisposition": {
-      "scope": "Historical October 2026 review of 0.20.0 source",
-      "verdict": "Five source fixes resolved: stale plan revision, completion source/destination matching, keyboard focus, picker pagination and persistence warning. No visual or end-to-end approval.",
-      "evidence": [
-        "Source-derived design extraction",
-        "Implementation session reported syntax check passed",
-        "Seven new resources delivered HTTP 200",
-        "One raster asset, zero missing provenance metadata",
-        "Final Windows build exit 0; 14 files match app.asar; version 0.20.0"
-      ],
-      "limitation": "Mechanical detector ran once, advisory fonts/type/radius drift against stale documentation; not a clean visual approval. Only supplied screenshot shows the previous rejected composition. Renderer observation remains prohibited; no alternate capture, current visual approval or runtime keyboard/motion/DPI verification. No copy/restore/install cycle exercised; installer not executed."
-    }
+      "Don't fill gaps in telemetry with sample values or infer a healthy state from an unavailable reading.",
+      "Don't imply connected AI or automatic repair in the assistant."
+    ]
   }
 }

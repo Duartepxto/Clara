@@ -9,6 +9,7 @@ const kinds={
 };
 
 const targets={slow:'overview',crash:'apps',device:null,boot:'overview',other:'cleanup'};
+const symptomTiles={slow:['clock','App lenta a abrir'],crash:['activity','Falhas e bloqueios'],device:['monitor','Dispositivo com problemas'],boot:['rocket','Arranque lento'],other:['search','Outro problema']};
 const normalized=value=>String(value??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
 const time=value=>new Date(value).toLocaleString('pt-PT');
 
@@ -65,16 +66,17 @@ export function createSymptomInvestigation({icon,esc,request,getRoute,render,onR
  }
  function page(){
   const target=targets[kind];
-  return `<div class="page-heading"><div><h1>Diagnóstico</h1><p>Investiga a partir do que está a acontecer.</p></div></div><div class="catalog-layout symptom-workbench"><section>
-  <form id="symptom-form"><label class="field"><span>O que estás a notar?</span><select id="symptom-kind" class="input" ${busy?'disabled':''}>${Object.entries(kinds).map(([id,value])=>`<option value="${id}" ${id===kind?'selected':''}>${value.label}</option>`).join('')}</select></label>
+  return `<div class="page-heading"><div><h1>Diagnóstico</h1><p>Investiga a partir do que está a acontecer.</p></div></div>
+  <div class="symptom-choices" role="group" aria-label="O que estás a notar?">${Object.entries(symptomTiles).map(([id,[glyph,label]])=>`<button type="button" class="overview-panel symptom-choice" data-symptom="kind" data-id="${id}" aria-pressed="${id===kind}" ${busy?'disabled':''}><span class="optimization-card-icon" aria-hidden="true">${icon(glyph)}</span>${label}</button>`).join('')}</div>
+  <div class="catalog-layout symptom-workbench"><section class="overview-panel symptom-evidence">
+  <form id="symptom-form"><h2>${kinds[kind].label}</h2><div class="symptom-query-row">
   <label class="field"><span>${kind==='slow'||kind==='crash'?'Nome da aplicação (opcional)':kind==='device'?'Nome ou tipo do dispositivo (opcional)':'Filtrar pela origem (opcional)'}</span><input id="symptom-query" class="input" maxlength="120" value="${esc(query)}"></label>
-  <button class="btn btn-primary" ${busy?'disabled':''}>${icon('search')}${busy?'A consultar os registos…':'Consultar evidência'}</button></form>
+  <button class="btn btn-primary" ${busy?'disabled aria-busy="true"':''}>${icon('search')}${busy?'A consultar…':'Consultar registos'}</button></div></form>
   ${error?`<p role="alert" class="local-error">${esc(error)}</p>`:''}${readings()}${deviceEvidence()}${driverChanges()}</section>
   <aside class="catalog-detail"><h2>Próximo passo</h2><p>${kinds[kind].next}</p>${kind==='slow'||kind==='boot'?`<button type="button" class="text-action" data-desktop="symptom-next" data-id="${kind}">${kind==='slow'?'Ver utilização de recursos':'Abrir arranque e estabilidade'} ${icon('arrow')}</button>`:target?`<a href="#${target}" class="text-action">${kind==='crash'?'Abrir As minhas apps':'Rever otimização'} ${icon('arrow')}</a>`:''}
   ${kind==='device'?'<button type="button" class="btn btn-secondary" data-desktop="open-drivers">Rever drivers e atualizações</button>':''}
   <button type="button" class="text-action" data-desktop="assistant-context" data-question="${esc(kinds[kind].label+(query.trim()?' — '+query.trim():'')+'. Ajuda-me a investigar.')}">Preparar pergunta para o Codex</button><button type="button" class="text-action" data-symptom="reliability">Abrir histórico de fiabilidade</button>${toolError?`<p role="alert">${esc(toolError)}</p>`:''}${stopwatch()}</aside></div>`;
  }
- document.addEventListener('change',event=>{if(event.target.id==='symptom-kind'&&Object.hasOwn(kinds,event.target.value)){kind=event.target.value;query='';timer=null;draw();}});
  document.addEventListener('input',event=>{if(event.target.id==='symptom-query')query=event.target.value;});
  document.addEventListener('submit',async event=>{
   if(event.target.id!=='symptom-form')return;
@@ -91,7 +93,14 @@ export function createSymptomInvestigation({icon,esc,request,getRoute,render,onR
   busy=false;draw();
  });
  document.addEventListener('click',async event=>{
-  const action=event.target.closest('[data-symptom]')?.dataset.symptom;
+  const target=event.target.closest('[data-symptom]');
+  const action=target?.dataset.symptom;
+  if(action==='kind'){
+   const next=target.dataset.id;if(busy||next===kind||!Object.hasOwn(kinds,next))return;
+   kind=next;query='';timer=null;error='';deviceError='';toolError='';draw();
+   document.querySelector(`[data-symptom="kind"][data-id="${kind}"]`)?.focus({preventScroll:true});
+   return;
+  }
   if(action==='measure'){
    if(timer===null)timer={at:performance.now(),name:query.trim()};
    else{measurements.push({seconds:(performance.now()-timer.at)/1000,name:timer.name});if(measurements.length>10)measurements.shift();timer=null;}

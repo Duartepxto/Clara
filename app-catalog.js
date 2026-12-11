@@ -123,16 +123,20 @@ export function createAppCatalog(api){
   ${action('windows','Abrir aplicações instaladas no Windows')}`;
  }
  function usageControls(){
-  if(!window.claraDesktop)return '<p class="native-read-note">A observação ao longo do tempo está disponível na aplicação Windows. Podes consultar a lista nesta preview.</p>';
+  if(!window.claraDesktop)return `<section class="overview-panel catalog-usage"><div><h2>Observação de utilização</h2><p>Disponível na aplicação Windows. A lista de aplicações pode ser consultada nesta preview.</p></div></section>`;
   const value=usageStatus;
-  return `<section class="optimization-cleanup-review"><header><div><h2>Observar utilização</h2><p>Opcional. A Clara consulta os processos da sessão cerca de uma vez por minuto enquanto a janela está aberta. Guarda contagens e datas neste PC, até 90 dias.</p></div><div class="catalog-toolbar">${action(value?.enabled?'pause-usage':'enable-usage',value?.enabled?'Pausar observação':'Ativar observação',busy||value?.loading||value?.unreadable?'disabled':'')}${value?.reads||value?.unreadable?action('clear-usage','Limpar histórico',busy?'disabled':''):''}</div></header>
-  ${value&&!value.loading?`<p class="native-read-note">${value.enabled?'Ativa':'Pausada'} · ${value.reads} leituras em ${value.days} dias${value.last?' · última leitura em '+esc(value.last):''}. ${value.issue?esc(value.issue):''}</p>`:''}</section>`;
+  const unavailable=!value||value.unreadable||value.loading;
+  const observation=value?.unreadable||value?.issue?'Indisponível':!value||value.loading?'A consultar…':value.enabled?'Ativa':value.reads?'Pausada':'Desativada';
+  return `<section class="overview-panel catalog-usage"><div><h2>Observação de utilização <span class="catalog-usage-state" data-enabled="${Boolean(value?.enabled&&!unavailable)}">${observation}</span></h2>
+   <p>${value?.reads?`${value.reads} leituras em ${value.days} dias${value.last?' · última leitura em '+esc(value.last):''}.`:'Pode ajudar a encontrar aplicações que vale a pena rever.'} ${value?.issue?esc(value.issue):''}</p>
+   <details><summary>Como funciona</summary><p>A Clara consulta os processos da sessão cerca de uma vez por minuto enquanto a janela está aberta. Guarda contagens e datas neste PC, até 90 dias.</p></details></div>
+   <div class="catalog-usage-actions">${action(value?.enabled?'pause-usage':'enable-usage',value?.enabled?'Pausar observação':'Ativar observação',busy||unavailable?'disabled':'')}${value?.reads||value?.unreadable?action('clear-usage','Limpar histórico de utilização',busy?'disabled':''):''}</div></section>`;
  }
  function installed(){
-  if(!inventory)return `${usageControls()}<p class="interaction-empty">${busy==='inventory'?'A ler o inventário e os processos desta sessão…':'Lê as aplicações para escolher o que guardar ou rever para desinstalação.'}</p>`;
+  if(!inventory)return `<section class="overview-panel catalog-empty-inventory"><span class="optimization-card-icon" aria-hidden="true">${icon('grid')}</span><div><h2>${busy==='inventory'?'A ler aplicações…':'Inventário por consultar'}</h2><p>${busy==='inventory'?'A aguardar a lista do Windows.':'Lê as aplicações instaladas para escolher o que guardar ou rever.'}</p></div></section>`;
   return `<div class="catalog-toolbar"><label class="input-wrap">${icon('search')}<input class="input" id="catalog-query" aria-label="Pesquisar aplicações" placeholder="Nome ou editor" value="${esc(query)}"></label><label><span class="sr-only">Filtrar por utilização</span><select class="input" id="catalog-usage-filter">${Object.entries({all:'Todas',review:'Candidatas a rever',observed:'Com processo observado',unknown:'Sem cobertura de utilização'}).map(([id,label])=>`<option value="${id}" ${id===usageFilter?'selected':''}>${label}</option>`).join('')}</select></label><label class="apps-review-toggle"><input type="checkbox" id="catalog-size" ${sortBySize?'checked':''}> Maior tamanho primeiro</label></div>
   <p class="native-read-note">${inventory.apps.length} aplicações registadas. Para aparecer em Candidatas a rever, uma aplicação tem de ter pelo menos 15 leituras em 7 dias diferentes nos últimos 30 dias e nenhum processo observado nesse período. Leituras pontuais podem falhar utilizações curtas.</p>
-  <div class="catalog-layout"><div class="catalog-entries">${installedRows()}</div><aside class="catalog-detail">${appDetails()}</aside></div>${usageControls()}`;
+  <div class="catalog-layout"><div class="catalog-entries">${installedRows()}</div><aside class="catalog-detail">${appDetails()}</aside></div>`;
  }
  function installProgress(){
   const job=api.packageState();
@@ -170,6 +174,7 @@ export function createAppCatalog(api){
  }
  function page(){
   return `<div class="page-heading"><div><h1>As minhas apps</h1><p>Revê o que tens e escolhe o que queres levar para a próxima instalação.</p></div>${tab==='installed'?action('read',busy==='inventory'?'A ler aplicações…':'Ler aplicações instaladas',busy?'disabled':'','primary'):''}</div>
+  ${tab==='installed'?usageControls():''}
   <nav class="tabs" aria-label="Vistas de aplicações">${Object.entries(tabs).map(([id,label])=>`<button class="tab${id===tab?' active':''}" data-catalog="tab" data-id="${id}" aria-pressed="${id===tab}">${label}</button>`).join('')}</nav>
   ${issue?`<p class="local-error" role="alert">${esc(issue)}</p>`:''}${storageIssue?`<p class="local-error" role="alert">${esc(storageIssue)}</p>`:''}${status?`<p class="native-read-note" role="status">${esc(status)}</p>`:''}
   <section class="apps-workspace">${tab==='installed'?installed():tab==='saved'?saved():review()}</section>`;
@@ -313,5 +318,5 @@ export function createAppCatalog(api){
   try{usageStatus=(await api.request('/api/app-usage/status')).usage;draw();}
   catch{usageStatus={enabled:false,issue:'Não foi possível consultar a observação nesta sessão.'};draw();}
  }
- return {page,updateInstallProgress,syncUsage};
+ return {page,updateInstallProgress,syncUsage,selectView(next){if(Object.hasOwn(tabs,next))tab=next;}};
 }

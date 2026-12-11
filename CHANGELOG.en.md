@@ -2,6 +2,12 @@
 
 [Português](CHANGELOG.md) · English
 
+## 0.26.0
+
+- New desktop interface based on Clara’s design prototype, with side navigation, light and dark themes, and an overview with six metrics and a process table.
+- Resources now has a dedicated page for performance and startup. Selecting a drive in the storage map starts a scan of that drive.
+- Pulse shows operation progress and links to the result.
+
 ## 0.25.0
 
 - Assistant with evidence selection, prompt review, local cases, and export for Codex.

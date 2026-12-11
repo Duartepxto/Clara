@@ -297,8 +297,7 @@ body.desktop-workspace.reduce-motion .local-folder-shelf .shelf-project[aria-exp
 /* Preserve the Windows caption area after all shared toolbar rules. */
 body.desktop-workspace.is-native .toolbar{padding-right:155px}
 
-.optimization-tools>button,.optimization-finding{transition:background-color 160ms,color 160ms}
+.optimization-tools>button{transition:background-color 160ms,color 160ms}
 .optimization-tools>button:hover>span strong{color:var(--blue)}
 .optimization-tools>button>.icon:last-child{transition:transform 250ms var(--motion-ease)}
 .optimization-tools>button:hover>.icon:last-child{transform:translateX(4px)}
-.optimization-intro.is-reading .optimization-instrument>i{animation:clara-working 2.5s linear infinite}
