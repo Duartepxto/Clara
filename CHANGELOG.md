@@ -2,6 +2,15 @@
 
 Português · [English](CHANGELOG.en.md)
 
+## 0.27.0 (em desenvolvimento)
+
+- **Arranque**: em Otimizar podes ativar ou desativar as apps que abrem com o Windows. A Clara muda só o interruptor deste utilizador, como o Gestor de Tarefas, pede confirmação e regista a alteração.
+- **Histórico** reúne cópias, perfis de otimização e alterações de arranque numa só lista, com filtros (Tudo, Operações, Alterações, Erros e avisos, Reversíveis) e o botão **Reverter**.
+- **Recursos** segue o protótipo: gráfico com área, mosaicos de estatística, utilização por processador lógico, «Quem mais consome» e «Está lento?».
+- **As minhas apps**: ícones com iniciais coloridas, filtros rápidos e ordenação por nome, tamanho ou menos usadas.
+- **Definições**: tamanho dos dados locais, abrir a pasta e apagar dados locais com confirmação.
+- Os gráficos dos cartões da Visão geral ocupam todo o cartão desde a primeira leitura. A notificação vazia deixou de aparecer ao abrir a app.
+
 ## 0.26.0
 
 - Nova interface desktop a partir do protótipo da Clara, com navegação lateral, temas claro e escuro e uma Visão geral com seis métricas e processos.

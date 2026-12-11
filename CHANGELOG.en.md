@@ -2,6 +2,15 @@
 
 [Português](CHANGELOG.md) · English
 
+## 0.27.0 (in development)
+
+- **Startup**: Optimize can turn apps that start with Windows on or off. Clara only flips this user's switch, like Task Manager, asks for confirmation and records the change.
+- **History** combines copies, optimization profiles and startup changes in one list, with filters and a **Revert** button.
+- **Resources** follows the prototype: area chart, stat tiles, per-core usage, top consumers and a "Feeling slow?" card.
+- **My apps**: coloured initials, quick filters and sorting by name, size or least used.
+- **Settings**: local data size, open folder and delete local data with confirmation.
+- Overview sparklines fill the card from the first reading. The empty notification no longer flashes on launch.
+
 ## 0.26.0
 
 - New desktop interface based on Clara’s design prototype, with side navigation, light and dark themes, and an overview with six metrics and a process table.

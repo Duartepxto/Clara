@@ -11,8 +11,8 @@
     "preview": "node server.mjs",
     "icons": "node scripts/build-icons.mjs",
     "dist:win": "npm run icons && electron-builder --win --x64",
-    "check": "node --check app.js && node --check experience.js && node --check notch.js && node --check desktop.js && node --check assistant.js && node --check assistant-context.js && node --check workspace-model.js && node --check server.mjs && node --check local.js && node --check local-api.mjs && node --check backup-engine.mjs && node --check motion.js && node --check native-ui.js && node --check storage-view.js && node --check storage-engine.mjs && node --check electron/main.cjs && node --check electron/preload.cjs && node --check maintenance-engine.mjs && node --check temporary-cleanup.mjs && node --check tuning-service.mjs && node --check windows-tuning.mjs && node --check driver-install-log.mjs && node --check driver-desk.js && node --check driver-evidence.js && node --check tuning-view.js && node --check optimization.js && node --check optimization-model.js && node --check environment-profile.js && node --check package-service.mjs && node --check telemetry-service.mjs && node --check live-monitor.js && node --check treemap.js && node --check restart.js && node --check boot-investigation.js && node --check page-scenes.js && node --check reinstall-service.mjs && node --check protection-desk.js && node --check library-inspector.js && node --check app-catalog.js && node --check app-review-service.mjs && node --check app-usage-service.mjs && node --check app-usage-model.js && node --check symptom-investigation.js && node --check history-explorer.js && node --check workspace-input.js",
-    "test:maintenance": "node --test scripts/test-maintenance.mjs"
+    "check": "node --check app.js && node --check experience.js && node --check notch.js && node --check desktop.js && node --check assistant.js && node --check assistant-context.js && node --check workspace-model.js && node --check server.mjs && node --check local.js && node --check local-api.mjs && node --check backup-engine.mjs && node --check motion.js && node --check native-ui.js && node --check storage-view.js && node --check storage-engine.mjs && node --check electron/main.cjs && node --check electron/preload.cjs && node --check maintenance-engine.mjs && node --check temporary-cleanup.mjs && node --check tuning-service.mjs && node --check windows-tuning.mjs && node --check driver-install-log.mjs && node --check driver-desk.js && node --check driver-evidence.js && node --check tuning-view.js && node --check optimization.js && node --check optimization-model.js && node --check environment-profile.js && node --check package-service.mjs && node --check telemetry-service.mjs && node --check startup-service.mjs && node --check live-monitor.js && node --check monogram.js && node --check treemap.js && node --check restart.js && node --check boot-investigation.js && node --check page-scenes.js && node --check reinstall-service.mjs && node --check protection-desk.js && node --check library-inspector.js && node --check app-catalog.js && node --check app-review-service.mjs && node --check app-usage-service.mjs && node --check app-usage-model.js && node --check symptom-investigation.js && node --check history-explorer.js && node --check workspace-input.js",
+    "test:maintenance": "node --test scripts/test-maintenance.mjs scripts/test-startup.mjs"
   },
   "build": {
     "appId": "pt.clara.desktop",
@@ -30,13 +30,15 @@
       "scripts/windows-read.ps1",
       "scripts/windows-monitor.ps1",
       "package.json",
-      "scripts/windows-investigate.ps1"
+      "scripts/windows-investigate.ps1",
+      "scripts/windows-startup.ps1"
     ],
     "asar": true,
     "asarUnpack": [
       "scripts/windows-read.ps1",
       "scripts/windows-monitor.ps1",
-      "scripts/windows-investigate.ps1"
+      "scripts/windows-investigate.ps1",
+      "scripts/windows-startup.ps1"
     ],
     "win": {
       "icon": "assets/icon.ico",

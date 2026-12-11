@@ -1,3 +1,4 @@
+import {windowsStartup} from './startup-service.mjs';
 import {createPackageService} from './package-service.mjs';
 import {telemetrySnapshot} from './telemetry-service.mjs';
 import {browseFiles,saveRestartPlan,inspectRestartPlan} from './reinstall-service.mjs';
@@ -56,7 +57,14 @@ async function saveJob(job){
  const temp=path.join(dataDir,'backups.tmp');await fs.writeFile(temp,JSON.stringify(rows.slice(0,100),null,2));await fs.rename(temp,path.join(dataDir,'backups.json'));
 }
 function persist(job){const next=saving.then(()=>saveJob(job));saving=next.catch(()=>{});return next}
-export async function localApi(req,res,pathname,{temporaryCleanup,tuning,appUsage}={}){
+const startupReader=windowsStartup();
+async function localDataSize(){
+ let bytes=0,files=0;const stack=[dataDir];
+ while(stack.length&&files<20000){const dir=stack.pop();let entries=[];try{entries=await fs.readdir(dir,{withFileTypes:true})}catch{continue}
+  for(const e of entries){const full=path.join(dir,e.name);if(e.isDirectory())stack.push(full);else if(e.isFile()){try{bytes+=(await fs.stat(full)).size;files++}catch{}}}}
+ return {bytes,files,path:dataDir};
+}
+export async function localApi(req,res,pathname,{temporaryCleanup,tuning,appUsage,startupControl,localData}={}){
  if(!pathname.startsWith('/api/'))return false;
  if(!allowedHosts.has(req.headers.host)||req.headers.origin&&!allowedOrigins.has(req.headers.origin)||req.headers['sec-fetch-site']==='cross-site'){json(res,403,{error:'Acesso local apenas.'});return true}
  try{
@@ -78,6 +86,24 @@ export async function localApi(req,res,pathname,{temporaryCleanup,tuning,appUsag
   }else if(pathname==='/api/temporary/recycle'&&req.method==='POST'){
    if(!temporaryCleanup)throw Object.assign(Error('A Reciclagem está disponível na aplicação Windows.'),{status:403});
    json(res,200,await temporaryCleanup.apply(await body(req)));
+  }
+  else if(pathname==='/api/local-data'&&req.method==='POST'){await body(req);json(res,200,await localDataSize())}
+  else if(pathname==='/api/local-data/clear'&&req.method==='POST'){
+   await body(req);
+   if(!localData)throw Object.assign(Error('Apagar os dados locais está disponível na aplicação Windows.'),{status:403});
+   if(getBackup()?.phase==='running'||packageService.status()?.phase==='running')throw Object.assign(Error('Espera que a cópia ou a instalação em curso terminem.'),{status:409});
+   const size=await localDataSize();
+   if(!await localData.confirm(size)){json(res,200,{cancelled:true});return true}
+   for(const name of await fs.readdir(dataDir).catch(()=>[]))await fs.rm(path.join(dataDir,name),{recursive:true,force:true});
+   json(res,200,{cleared:true});localData.done?.();
+  }
+  else if(pathname==='/api/startup-entries'&&req.method==='POST'){await body(req);json(res,200,startupControl?await startupControl.list():{capturedAt:new Date().toISOString(),items:await startupReader.list(),readOnly:true})}
+  else if(pathname.startsWith('/api/startup-entries/')){
+   if(!startupControl)throw Object.assign(Error('Ativar ou desativar o arranque está disponível na aplicação Windows.'),{status:403});
+   if(pathname==='/api/startup-entries/history'&&req.method==='GET')json(res,200,{history:await startupControl.history()});
+   else if(pathname==='/api/startup-entries/set'&&req.method==='POST')json(res,200,await startupControl.set(await body(req)));
+   else if(pathname==='/api/startup-entries/undo'&&req.method==='POST')json(res,200,await startupControl.undo((await body(req)).id));
+   else json(res,404,{error:'Pedido desconhecido.'});
   }
   else if(pathname.startsWith('/api/tuning/')){
    if(!tuning)throw Object.assign(Error('Os perfis de otimização estão disponíveis na aplicação Windows.'),{status:403});
