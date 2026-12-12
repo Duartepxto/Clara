@@ -4,6 +4,8 @@ Português · [English](CHANGELOG.en.md)
 
 ## 0.27.0 (em desenvolvimento)
 
+- Nova identidade de marca: símbolo «arco e luz», paleta, tipografia, voz e livro de marca em `brand/`. O ícone da app passa a usar o mesmo símbolo da interface. README refeito com capturas da app real e download direto.
+- Os executáveis passam a chamar-se `Clara-Instalar.exe` e `Clara-Portatil.exe`, para o link de download ficar sempre igual.
 - Novo percurso **Otimizar tudo**: analisar, limpar, arranque e espaço, um passo de cada vez, com resumo no fim. «Otimizar» passa a chamar-se «Ferramentas» para quem quer escolher cada detalhe.
 - **Arranque**: em Otimizar podes ativar ou desativar as apps que abrem com o Windows. A Clara muda só o interruptor deste utilizador, como o Gestor de Tarefas, pede confirmação e regista a alteração.
 - **Histórico** reúne cópias, perfis de otimização e alterações de arranque numa só lista, com filtros (Tudo, Operações, Alterações, Erros e avisos, Reversíveis) e o botão **Reverter**.

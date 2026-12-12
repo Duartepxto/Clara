@@ -56,10 +56,10 @@
       "createStartMenuShortcut": true,
       "installerIcon": "assets/icon.ico",
       "uninstallerIcon": "assets/icon.ico",
-      "artifactName": "Clara-${version}-Instalar.${ext}"
+      "artifactName": "Clara-Instalar.${ext}"
     },
     "portable": {
-      "artifactName": "Clara-${version}-Portatil.${ext}"
+      "artifactName": "Clara-Portatil.${ext}"
     }
   },
   "devDependencies": {

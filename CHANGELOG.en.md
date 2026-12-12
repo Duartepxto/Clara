@@ -4,6 +4,8 @@
 
 ## 0.27.0 (in development)
 
+- New brand identity: the “arc and light” symbol, palette, type, voice and a brand book in `brand/`. The app icon now uses the same symbol as the interface. README rebuilt with real app screenshots and a direct download.
+- Executables are now named `Clara-Instalar.exe` and `Clara-Portatil.exe`, so the download link never changes.
 - New **Otimizar tudo** guided flow: analyse, clean, startup and space, one step at a time, with a summary at the end. «Otimizar» is renamed «Ferramentas» for people who want fine-grained control.
 - **Startup**: Optimize can turn apps that start with Windows on or off. Clara only flips this user's switch, like Task Manager, asks for confirmation and records the change.
 - **History** combines copies, optimization profiles and startup changes in one list, with filters and a **Revert** button.

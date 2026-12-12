@@ -20,7 +20,7 @@ jobs:
         run: |
           $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
           $folder = 'release/craft-fey'
-          $packages = @("Clara-$version-Instalar.exe", "Clara-$version-Portatil.exe")
+          $packages = @("Clara-Instalar.exe", "Clara-Portatil.exe")
           $checksums = foreach ($name in $packages) {
             $hash = Get-FileHash -LiteralPath (Join-Path $folder $name) -Algorithm SHA256 -ErrorAction Stop
             "{0}  {1}" -f $hash.Hash.ToLowerInvariant(), $name
@@ -31,6 +31,6 @@ jobs:
           name: Clara-Windows-x64-${{ github.sha }}
           if-no-files-found: error
           path: |
-            release/craft-fey/Clara-*-Instalar.exe
-            release/craft-fey/Clara-*-Portatil.exe
+            release/craft-fey/Clara-Instalar.exe
+            release/craft-fey/Clara-Portatil.exe
             release/craft-fey/SHA256SUMS.txt
