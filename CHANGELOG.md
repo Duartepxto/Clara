@@ -4,6 +4,7 @@ Português · [English](CHANGELOG.en.md)
 
 ## 0.27.0 (em desenvolvimento)
 
+- A interface passa a usar a marca: Cobalto como cor principal, fundos Papel e Noite, títulos em Manrope e texto em Inter (antes a app caía na letra do sistema), e o gradiente Arco no atalho «O PC está lento?».
 - Nova identidade de marca: símbolo «arco e luz», paleta, tipografia, voz e livro de marca em `brand/`. O ícone da app passa a usar o mesmo símbolo da interface. README refeito com capturas da app real e download direto.
 - Os executáveis passam a chamar-se `Clara-Instalar.exe` e `Clara-Portatil.exe`, para o link de download ficar sempre igual.
 - Novo percurso **Otimizar tudo**: analisar, limpar, arranque e espaço, um passo de cada vez, com resumo no fim. «Otimizar» passa a chamar-se «Ferramentas» para quem quer escolher cada detalhe.

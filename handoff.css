@@ -597,3 +597,39 @@ body.desktop-workspace.reduce-motion .care-card {animation:none}
 .care-steps li[data-state=skipped]:not(:last-child)::after {background:var(--accent);opacity:.35}
 .care-steps [data-state=skipped] .care-step-dot {background:none;border:1.5px dashed var(--line);color:var(--muted)}
 .care-steps [data-state=skipped] button>span:last-child {text-decoration:line-through;text-decoration-color:var(--line)}
+
+/* ── Marca Clara (brand/) ─────────────────────────────────────────────
+   Noite, Papel e Cobalto; Manrope nos títulos, Inter na interface.
+   O gradiente «Arco» fica reservado ao símbolo e a destaques raros. */
+@font-face {font-family:"Inter";src:url("assets/fonts/InterVariable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face {font-family:"Manrope";src:url("assets/fonts/Manrope.ttf") format("truetype");font-weight:200 800;font-display:swap}
+body.desktop-workspace {--arco:linear-gradient(135deg,#7FD0FF,#2A6BFF);--display:"Manrope",Inter,"Segoe UI",sans-serif}
+body.desktop-workspace:not([data-theme=dark]) {
+  --bg:#eef1f7; --sidebar:#f7f9fc; --desk-paper:#fff; --stage:#f5f7fb;
+  --surface:#f3f5fa; --surface-hover:#e8ecf4; --line:#dde3ee;
+  --text:#0e1726; --muted:#5b6479; --handoff-border:#0e17261a;
+  --green:#13795b; --green-soft:#e2f5ee; --orange:#8a5a00; --orange-soft:#fff1d9;
+}
+body.desktop-workspace[data-theme=dark] {
+  --bg:#0b0d17; --sidebar:#0f1220; --desk-paper:#151a2b; --stage:#1b2033;
+  --surface:#1b2033; --surface-hover:#242a40; --line:#2b3249;
+  --text:#f5f7fb; --muted:#a3acc2; --handoff-border:#ffffff14;
+  --green:#2fbf8f; --green-soft:#123327; --orange:#ffb547; --orange-soft:#3a2c12;
+}
+body.desktop-workspace:is([data-accent=ink],:not([data-accent])) {
+  --accent:#2a6bff; --accent-hover:#1f5fea; --accent-soft:#e6eeff;
+  --accent-ink:#1d58db; --accent-light:#7fd0ff; --blue:#2a6bff;
+}
+body.desktop-workspace[data-theme=dark]:is([data-accent=ink],:not([data-accent])) {
+  --accent:#2a6bff; --accent-hover:#4a82ff; --accent-soft:#17264a; --accent-ink:#7fb0ff;
+}
+/* Títulos e nome em Manrope */
+body.desktop-workspace .desktop-brand-name {font:700 18px/1 var(--display);letter-spacing:-.045em}
+body.desktop-workspace[data-workspace=local] .page-heading h1 {font:700 30px/1.3 var(--display);letter-spacing:-.035em}
+body.desktop-workspace .care-card h2 {font-family:var(--display);letter-spacing:-.03em}
+body.desktop-workspace .care-banner-text strong {font-family:var(--display);font-weight:700;letter-spacing:-.02em}
+/* O Arco: só no atalho «O PC está lento?» e no fim do percurso guiado */
+body.desktop-workspace .care-banner-icon {background:var(--arco);box-shadow:0 6px 16px #2a6bff40}
+body.desktop-workspace .care-banner {background:linear-gradient(110deg,var(--accent-soft),var(--desk-paper) 72%)}
+body.desktop-workspace .care-steps [data-state=current] .care-step-dot {background:var(--arco)}
+body.desktop-workspace .sidebar .brand,body.desktop-workspace .sidebar .brand:hover {text-decoration:none}
