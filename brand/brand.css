@@ -1,0 +1,20 @@
+/* Clara — base da marca. Uma só fonte para o livro de marca, as exportações e o README. */
+@font-face{font-family:"Manrope";src:url("../assets/fonts/Manrope.ttf") format("truetype");font-weight:200 800;font-display:block}
+@font-face{font-family:"Inter";src:url("../assets/fonts/InterVariable.woff2") format("woff2");font-weight:100 900;font-display:block}
+:root{
+ /* Núcleo */
+ --noite:#0F1220;      /* Noite — fundo do símbolo, texto em claro */
+ --grafite:#1B2033;    /* Grafite — superfícies escuras */
+ --cobalto:#2A6BFF;    /* Cobalto — a cor da Clara */
+ --ceu:#7FD0FF;        /* Céu — início do arco */
+ --papel:#F5F7FB;      /* Papel — fundo claro */
+ --nevoa:#E3EAF4;      /* Névoa — linhas e superfícies */
+ --tinta:#0E1726;      /* Tinta — texto */
+ /* Funcionais (estado, nunca decoração) */
+ --menta:#2FBF8F;      /* Tudo bem */
+ --ambar:#FFB547;      /* Precisa de ti */
+ --arco:linear-gradient(135deg,var(--ceu),var(--cobalto));
+ --display:"Manrope",system-ui,sans-serif;
+ --ui:"Inter","Segoe UI",system-ui,sans-serif;
+}
+.clara-symbol{display:block}

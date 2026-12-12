@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clara — Livro de marca</title>
+<link rel="icon" type="image/svg+xml" href="logo/clara-symbol.svg">
+<link rel="stylesheet" href="brand.css">
+<style>
+*{box-sizing:border-box}
+html{background:#08090f;-webkit-font-smoothing:antialiased;scrollbar-width:none}
+body{margin:0;font-family:var(--ui);color:var(--tinta)}
+.book{display:grid;gap:28px;justify-items:center;padding:28px}
+.page{position:relative;width:min(1280px,100%);aspect-ratio:16/9;overflow:hidden;border-radius:18px;background:var(--papel);container-type:inline-size;box-shadow:0 30px 80px #0006}
+.page.dark{background:var(--noite);color:#fff}
+.in{position:absolute;inset:5.2cqw 5.6cqw}
+.folio{position:absolute;left:5.6cqw;right:5.6cqw;bottom:2.6cqw;display:flex;justify-content:space-between;font:500 .95cqw/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;opacity:.45}
+.kicker{font:600 1.05cqw/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--cobalto)}
+.dark .kicker{color:var(--ceu)}
+h2{margin:1.2cqw 0 0;font:700 4.6cqw/1.02 var(--display);letter-spacing:-.035em}
+.lede{max-width:38cqw;margin:1.6cqw 0 0;font:400 1.45cqw/1.5 var(--ui);opacity:.7}
+.wordmark{font:700 1em/1 var(--display);letter-spacing:-.045em}
+.lockup{display:inline-flex;align-items:center;gap:.32em}
+.lockup svg{width:1.05em;height:1.05em}
+/* 01 capa */
+.cover-glow{position:absolute;width:70cqw;height:70cqw;right:-22cqw;top:-18cqw;border-radius:50%;background:radial-gradient(circle,#2a6bff55,transparent 62%)}
+.cover-arc{position:absolute;right:6cqw;top:50%;width:40cqw;height:40cqw;transform:translateY(-50%)}
+.cover .lockup{font-size:8.4cqw}
+.cover .tag{margin:2.4cqw 0 0;font:500 2.5cqw/1.2 var(--display);letter-spacing:-.02em;color:#c9d6f5}
+.cover .meta{position:absolute;left:0;bottom:2.4cqw;font:500 1.05cqw/1.6 var(--ui);color:#8d97b5}
+/* 02 ideia */
+.principles{position:absolute;left:0;right:0;bottom:4cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw}
+.principle{padding:2cqw;border-radius:1.4cqw;background:#fff;border:1px solid var(--nevoa)}
+.principle b{display:block;font:700 2.1cqw/1 var(--display);letter-spacing:-.03em}
+.principle span{display:block;margin-top:.9cqw;font:400 1.15cqw/1.5 var(--ui);color:#4b5671}
+.principle i{display:block;width:2.6cqw;height:.45cqw;border-radius:1cqw;background:var(--arco);margin-bottom:1.4cqw}
+/* 03 símbolo */
+.sym-big{position:absolute;right:4cqw;top:50%;width:36cqw;height:36cqw;transform:translateY(-50%)}
+.notes{position:absolute;left:0;bottom:4cqw;display:grid;gap:1.6cqw;width:40cqw}
+.note{display:grid;grid-template-columns:3cqw 1fr;gap:1.2cqw;align-items:start}
+.note em{font:600 1cqw/1.6 var(--ui);font-style:normal;color:var(--ceu);letter-spacing:.08em}
+.note p{margin:0;font:400 1.2cqw/1.5 var(--ui);color:#c3cbe0}
+.note p b{color:#fff;font-weight:600}
+/* 04 logótipo */
+.lockups{position:absolute;left:0;right:0;top:13cqw;bottom:4cqw;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:1.4cqw}
+.tile{position:relative;display:grid;place-items:center;border-radius:1.4cqw;font-size:4.6cqw}
+.tile small{position:absolute;left:1.4cqw;bottom:1.2cqw;font:500 .9cqw/1 var(--ui);letter-spacing:.06em;text-transform:uppercase;opacity:.55}
+.tile.t-dark{grid-row:1/3;background:var(--noite);color:#fff;font-size:6.4cqw}
+.tile.t-light{background:#fff;border:1px solid var(--nevoa);color:var(--tinta)}
+.tile.t-blue{background:var(--cobalto);color:#fff}
+.space{position:absolute;inset:auto;outline:1.5px dashed #7fd0ff66;outline-offset:2.4cqw;border-radius:.4cqw}
+/* 05 regras */
+.rules{position:absolute;left:0;right:0;top:12.5cqw;bottom:4cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw}
+.rule{display:grid;grid-template-rows:1fr auto;border-radius:1.4cqw;background:#fff;border:1px solid var(--nevoa);overflow:hidden}
+.rule .stage{display:grid;place-items:center;font-size:3.1cqw;position:relative}
+.rule p{margin:0;padding:1.2cqw 1.4cqw;font:500 1.05cqw/1.4 var(--ui);border-top:1px solid var(--nevoa)}
+.rule.no p::before{content:"✕  ";color:#e5484d;font-weight:700}
+.rule.yes p::before{content:"✓  ";color:var(--menta);font-weight:700}
+/* 06 cor */
+.swatches{position:absolute;left:0;right:0;top:13cqw;bottom:9cqw;display:grid;grid-template-columns:2.2fr 1.4fr 1fr 1fr .8fr .8fr;gap:1cqw}
+.sw{display:flex;flex-direction:column;justify-content:flex-end;padding:1.4cqw;border-radius:1.4cqw;font:400 1cqw/1.5 var(--ui)}
+.sw b{font:700 1.6cqw/1.2 var(--display);letter-spacing:-.02em}
+.sw code{font:500 .95cqw/1.6 ui-monospace,Consolas,monospace;opacity:.75}
+.ratio{position:absolute;left:0;right:0;bottom:4cqw;display:flex;height:2.4cqw;border-radius:1cqw;overflow:hidden}
+.ratio-label{position:absolute;left:0;bottom:7cqw;font:500 1cqw/1 var(--ui);opacity:.5;letter-spacing:.06em;text-transform:uppercase}
+/* 07 tipo */
+.type-l{position:absolute;left:0;top:13cqw;width:44cqw}
+.type-l .aa{font:700 15cqw/0.9 var(--display);letter-spacing:-.06em;background:var(--arco);-webkit-background-clip:text;background-clip:text;color:transparent}
+.type-l p{margin:1.4cqw 0 0;font:400 1.15cqw/1.5 var(--ui);color:#4b5671}
+.scale{position:absolute;right:0;top:9cqw;width:44cqw;display:grid;gap:1.05cqw}
+.scale div{display:flex;align-items:baseline;justify-content:space-between;gap:1.6cqw;padding-bottom:1.05cqw;border-bottom:1px solid var(--nevoa)}
+.scale small{flex:none;font:500 .9cqw/1 var(--ui);color:#8a93ab;letter-spacing:.04em}
+/* 08 voz */
+.voice{position:absolute;left:0;right:0;top:13cqw;bottom:4cqw;display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw}
+.voice-col{border-radius:1.4cqw;padding:2cqw;background:#fff;border:1px solid var(--nevoa)}
+.voice-col h3{margin:0 0 1.4cqw;font:700 1.5cqw/1 var(--display)}
+.voice-col.no{background:transparent;border-style:dashed}
+.voice-col ul{list-style:none;margin:0;padding:0;display:grid;gap:1.1cqw}
+.voice-col li{font:500 1.35cqw/1.4 var(--ui)}
+.voice-col.no li{color:#8a93ab;text-decoration:line-through;text-decoration-color:#e5484d88}
+/* 09 ícone */
+.icons{position:absolute;left:0;right:0;top:15cqw;display:flex;align-items:flex-end;gap:3.4cqw}
+.icons figure{margin:0;display:grid;justify-items:center;gap:1cqw}
+.icons figcaption{font:500 .95cqw/1 var(--ui);color:#8d97b5}
+.taskbar{position:absolute;left:50%;bottom:4.6cqw;transform:translateX(-50%);display:flex;align-items:center;gap:1.2cqw;padding:.9cqw 1.6cqw;border-radius:1.2cqw;background:#ffffff14;border:1px solid #ffffff1f;backdrop-filter:blur(12px)}
+.taskbar i{display:block;width:2.6cqw;height:2.6cqw;border-radius:.7cqw;background:#ffffff1a}
+.taskbar .on{position:relative}
+.taskbar .on::after{content:"";position:absolute;left:50%;bottom:-.6cqw;width:1cqw;height:.28cqw;border-radius:1cqw;background:var(--ceu);transform:translateX(-50%)}
+/* 10 aplicações */
+.apps{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:1.2cqw}
+.mock{position:relative;border-radius:1.4cqw;overflow:hidden}
+.billboard{grid-row:1/3;background:var(--noite);color:#fff;padding:3cqw}
+.billboard .arcbg{position:absolute;right:-12cqw;bottom:-10cqw;width:38cqw;height:38cqw;opacity:.95}
+.billboard h3{position:relative;margin:0;font:700 3.6cqw/1.02 var(--display);letter-spacing:-.04em;max-width:24cqw}
+.billboard p{position:relative;margin:1.4cqw 0 0;font:400 1.15cqw/1.5 var(--ui);color:#aab4d0;max-width:20cqw}
+.billboard .lockup{position:absolute;left:3cqw;bottom:2.6cqw;font-size:2cqw}
+.post{display:flex;flex-direction:column;justify-content:space-between;padding:1.8cqw;font-size:1cqw}
+.post h4{margin:0;font:700 2.1cqw/1.05 var(--display);letter-spacing:-.035em}
+.post .lockup{font-size:1.25cqw}
+.post.p1{background:var(--arco);color:#fff}
+.post.p2{background:#fff;border:1px solid var(--nevoa)}
+.post.p3{background:var(--grafite);color:#fff}
+.steps-mini{display:flex;gap:.5cqw;margin-top:1cqw}
+.steps-mini span{flex:1;height:.4cqw;border-radius:1cqw;background:var(--nevoa)}
+.steps-mini span.on{background:var(--cobalto)}
+.tote{background:#e9e4da;display:grid;place-items:center}
+.tote .bag{position:relative;width:13cqw;height:15cqw;margin-top:2.4cqw;border-radius:.6cqw;background:var(--noite);display:grid;place-items:center;box-shadow:0 1.4cqw 2.4cqw #0003}
+.tote .bag::before{content:"";position:absolute;top:-4.4cqw;width:7cqw;height:6cqw;border:.55cqw solid #d9d2c3;border-bottom:0;border-radius:4cqw 4cqw 0 0}
+.tote .lockup{font-size:2.2cqw;color:#fff}
+.splash{background:linear-gradient(160deg,#141a2e,#0b0d18);display:grid;place-items:center}
+.splash .win{width:80%;border-radius:.8cqw;background:#0f1220;border:1px solid #ffffff1a;padding:1.4cqw;color:#fff;box-shadow:0 2cqw 3cqw #0006}
+.splash .win .lockup{font-size:1.6cqw}
+.splash .bar{height:.4cqw;margin-top:1.6cqw;border-radius:1cqw;background:#ffffff1a;overflow:hidden}
+.splash .bar i{display:block;width:62%;height:100%;background:var(--arco)}
+.splash small{display:block;margin-top:.8cqw;font:400 .85cqw/1.4 var(--ui);color:#8d97b5}
+.mock-label{position:absolute;left:1.2cqw;top:1.1cqw;font:600 .8cqw/1 var(--ui);letter-spacing:.1em;text-transform:uppercase;opacity:.55}
+/* 11 fim */
+.end{display:grid;place-items:center;text-align:center}
+.end .lockup{font-size:6cqw}
+.end p{margin:1.8cqw 0 0;font:500 1.6cqw/1.4 var(--display);color:#c9d6f5}
+.end a{display:inline-flex;align-items:center;gap:.8cqw;margin-top:2.8cqw;padding:1.2cqw 2.2cqw;border-radius:99px;background:var(--arco);color:#fff;font:600 1.3cqw/1 var(--ui);text-decoration:none}
+@media (max-width:700px){.book{padding:10px;gap:12px}.page{border-radius:10px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="g-arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FD0FF"/><stop offset="1" stop-color="#2A6BFF"/></linearGradient>
+  <symbol id="mark" viewBox="0 0 48 48"><path d="M33.5 15.5A12.5 12.5 0 1 0 33.5 32.5" fill="none" stroke="url(#g-arc)" stroke-width="5.5" stroke-linecap="round"/><circle cx="36" cy="24" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="tile" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#0F1220"/><path d="M33.5 15.5A12.5 12.5 0 1 0 33.5 32.5" fill="none" stroke="url(#g-arc)" stroke-width="5.5" stroke-linecap="round"/><circle cx="36" cy="24" r="2.5" fill="#fff"/></symbol>
+ </defs>
+</svg>
+
+<main class="book">
+
+<!-- 01 Capa -->
+<section class="page dark cover" aria-label="Capa">
+ <div class="cover-glow"></div>
+ <svg class="cover-arc" viewBox="0 0 48 48"><use href="#mark" color="#fff"/></svg>
+ <div class="in">
+  <div class="kicker">Livro de marca · 2026</div>
+  <div style="margin-top:12cqw" class="lockup"><svg><use href="#tile"/></svg><span class="wordmark">Clara</span></div>
+  <p class="tag">O teu PC, claro.</p>
+  <div class="meta">Diagnóstico, limpeza e arrumação para Windows<br>Versão 1.0 da identidade</div>
+ </div>
+</section>
+
+<!-- 02 Ideia -->
+<section class="page" aria-label="A ideia">
+ <div class="in">
+  <div class="kicker">01 — A ideia</div>
+  <h2>Claro.<br>Calmo. Teu.</h2>
+  <p class="lede">Um PC lento assusta: avisos vermelhos, pontuações inventadas, botões que prometem tudo. A Clara faz o contrário. Mostra o que vê, explica em poucas palavras e espera por ti.</p>
+  <div class="principles">
+   <div class="principle"><i></i><b>Claro</b><span>Diz o que leu no Windows. Sem notas de saúde inventadas nem números para assustar.</span></div>
+   <div class="principle"><i></i><b>Calmo</b><span>Um passo de cada vez: analisar, limpar, arrumar. Sempre com caminho de volta.</span></div>
+   <div class="principle"><i></i><b>Teu</b><span>Nada muda sem confirmares. Os dados ficam no teu PC.</span></div>
+  </div>
+ </div>
+ <div class="folio"><span>Clara</span><span>02</span></div>
+</section>
+
+<!-- 03 Símbolo -->
+<section class="page dark" aria-label="Símbolo">
+ <svg class="sym-big" viewBox="0 0 48 48">
+  <g fill="none" stroke="#ffffff1c" stroke-width=".12">
+   <circle cx="24.33" cy="24" r="12.5"/><circle cx="24.33" cy="24" r="15.25"/><circle cx="24.33" cy="24" r="9.75"/>
+   <line x1="0" y1="24" x2="48" y2="24"/><line x1="24.33" y1="0" x2="24.33" y2="48"/><line x1="33.5" y1="0" x2="33.5" y2="48"/><line x1="36" y1="0" x2="36" y2="48"/>
+   <line x1="24.33" y1="24" x2="33.5" y2="15.5"/><line x1="24.33" y1="24" x2="33.5" y2="32.5"/>
+  </g>
+  <use href="#mark" color="#fff"/>
+  <g font-family="Inter" font-size="1.3" fill="#7FD0FF"><text x="8" y="9.4">A · arco</text><text x="39.6" y="24.45">B · ponto</text></g>
+ </svg>
+ <div class="in">
+  <div class="kicker">02 — Símbolo</div>
+  <h2>Um arco<br>e uma luz.</h2>
+  <div class="notes">
+   <div class="note"><em>A</em><p><b>O arco</b> é o PC visto por inteiro: memória, disco, arranque. Abre para a direita, para a frente.</p></div>
+   <div class="note"><em>B</em><p><b>O ponto</b> é a luz que fica acesa: aquilo que precisa de ti. Fica dentro da abertura, nunca fora.</p></div>
+   <div class="note"><em>C</em><p><b>O “C”</b> de Clara aparece sem o desenhar. O traço tem 22% da altura e as pontas são redondas.</p></div>
+  </div>
+ </div>
+ <div class="folio"><span>Clara</span><span>03</span></div>
+</section>
+
+<!-- 04 Logótipo -->
+<section class="page" aria-label="Logótipo">
+ <div class="in">
+  <div class="kicker">03 — Logótipo</div>
+  <h2 style="font-size:3.4cqw">Um nome, um símbolo.</h2>
+  <div class="lockups">
+   <div class="tile t-dark"><span class="lockup"><svg><use href="#tile"/></svg><span class="wordmark">Clara</span></span><small>Principal · sobre Noite</small></div>
+   <div class="tile t-light"><span class="lockup"><svg><use href="#tile"/></svg><span class="wordmark">Clara</span></span><small>Sobre Papel</small></div>
+   <div class="tile t-blue"><span class="lockup"><svg viewBox="0 0 48 48"><path d="M33.5 15.5A12.5 12.5 0 1 0 33.5 32.5" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><circle cx="36" cy="24" r="2.5" fill="#fff"/></svg><span class="wordmark">Clara</span></span><small>Uma cor · sobre Cobalto</small></div>
+  </div>
+ </div>
+ <div class="folio"><span>Manrope 700 · espaçamento −4,5% · símbolo à altura das maiúsculas + 5%</span><span>04</span></div>
+</section>
+
+<!-- 05 Regras -->
+<section class="page" aria-label="Regras do logótipo">
+ <div class="in">
+  <div class="kicker">04 — Usar bem</div>
+  <h2 style="font-size:3.4cqw">Espaço para respirar.</h2>
+  <div class="rules">
+   <div class="rule yes"><div class="stage"><span class="lockup" style="outline:1.5px dashed #2a6bff55;outline-offset:1.4cqw;border-radius:.3cqw"><svg><use href="#tile"/></svg><span class="wordmark">Clara</span></span></div><p>Margem mínima: a altura do ponto × 4.</p></div>
+   <div class="rule no"><div class="stage"><span class="lockup" style="transform:scaleX(1.45)"><svg><use href="#tile"/></svg><span class="wordmark">Clara</span></span></div><p>Esticar ou comprimir.</p></div>
+   <div class="rule no"><div class="stage"><span class="lockup" style="color:#e5484d;filter:hue-rotate(140deg)"><svg><use href="#tile"/></svg><span class="wordmark">Clara</span></span></div><p>Trocar as cores do arco.</p></div>
+   <div class="rule no"><div class="stage"><span class="lockup" style="transform:rotate(-14deg);text-shadow:0 .3cqw .6cqw #0006"><svg><use href="#tile"/></svg><span class="wordmark">Clara</span></span></div><p>Rodar ou pôr sombras.</p></div>
+  </div>
+ </div>
+ <div class="folio"><span>Tamanho mínimo: 16 px de símbolo · 72 px de logótipo</span><span>05</span></div>
+</section>
+
+<!-- 06 Cor -->
+<section class="page" aria-label="Cor">
+ <div class="in">
+  <div class="kicker">05 — Cor</div>
+  <h2 style="font-size:3.4cqw">Noite, papel e uma luz azul.</h2>
+  <div class="swatches">
+   <div class="sw" style="background:var(--noite);color:#fff"><b>Noite</b><code>#0F1220 · 15 18 32</code>O fundo do símbolo e dos momentos calmos.</div>
+   <div class="sw" style="background:var(--arco);color:#fff"><b>Arco</b><code>#7FD0FF → #2A6BFF</code>Só no símbolo e em destaques raros.</div>
+   <div class="sw" style="background:var(--cobalto);color:#fff"><b>Cobalto</b><code>#2A6BFF</code>Ações e links.</div>
+   <div class="sw" style="background:var(--papel);border:1px solid var(--nevoa)"><b>Papel</b><code>#F5F7FB</code>Fundo claro.</div>
+   <div class="sw" style="background:var(--menta);color:#06241a"><b>Menta</b><code>#2FBF8F</code>Tudo bem.</div>
+   <div class="sw" style="background:var(--ambar);color:#3a2400"><b>Âmbar</b><code>#FFB547</code>Precisa de ti.</div>
+  </div>
+  <div class="ratio-label">Proporção de uso</div>
+  <div class="ratio"><i style="flex:46;background:var(--papel);border:1px solid var(--nevoa);border-radius:1cqw 0 0 1cqw"></i><i style="flex:30;background:var(--noite)"></i><i style="flex:14;background:var(--cobalto)"></i><i style="flex:5;background:var(--arco)"></i><i style="flex:3;background:var(--menta)"></i><i style="flex:2;background:var(--ambar)"></i></div>
+ </div>
+ <div class="folio"><span>Menta e Âmbar dizem o estado. Nunca decoram.</span><span>06</span></div>
+</section>
+
+<!-- 07 Tipografia -->
+<section class="page" aria-label="Tipografia">
+ <div class="in">
+  <div class="kicker">06 — Tipografia</div>
+  <div class="type-l"><div class="aa">Aa</div><p><b>Manrope</b> para o nome e os títulos: redonda, próxima, com o mesmo desenho do arco.<br><b>Inter</b> para a interface e os números: legível em tamanhos pequenos.</p></div>
+  <div class="scale">
+   <div><span style="font:700 4.2cqw/1 var(--display);letter-spacing:-.04em">Display</span><small>Manrope 700 · 64</small></div>
+   <div><span style="font:700 2.9cqw/1 var(--display);letter-spacing:-.035em">Título 1</span><small>Manrope 700 · 40</small></div>
+   <div><span style="font:700 2.1cqw/1 var(--display);letter-spacing:-.03em">Título 2</span><small>Manrope 700 · 28</small></div>
+   <div><span style="font:600 1.6cqw/1 var(--ui);letter-spacing:-.01em">Título 3</span><small>Inter 600 · 20</small></div>
+   <div><span style="font:400 1.25cqw/1.4 var(--ui)">Corpo — O teu PC tem 10% livres no disco C:.</span><small>Inter 400 · 15</small></div>
+   <div><span style="font:500 1cqw/1 var(--ui);color:#6b7590">Legenda — Lido há 2 segundos</span><small>Inter 500 · 12</small></div>
+  </div>
+ </div>
+ <div class="folio"><span>Ambas de licença aberta (OFL) · incluídas na app</span><span>07</span></div>
+</section>
+
+<!-- 08 Voz -->
+<section class="page" aria-label="Voz">
+ <div class="in">
+  <div class="kicker">07 — Voz</div>
+  <h2 style="font-size:3.4cqw">Fala como um amigo que percebe de PCs.</h2>
+  <div class="voice">
+   <div class="voice-col"><h3>Dizemos</h3><ul>
+    <li>O disco C: tem pouco espaço.</li>
+    <li>Vão para a Reciclagem: podes recuperá-los.</li>
+    <li>Não desinstala nada.</li>
+    <li>Segue os passos. Nada muda sem confirmares.</li>
+   </ul></div>
+   <div class="voice-col no"><h3>Não dizemos</h3><ul>
+    <li>ALERTA! 1.284 problemas críticos encontrados!</li>
+    <li>A saúde do teu PC é 43/100.</li>
+    <li>Otimização turbo com um clique.</li>
+    <li>O utilizador deverá proceder à confirmação.</li>
+   </ul></div>
+  </div>
+ </div>
+ <div class="folio"><span>Português de Portugal · tu · frases curtas</span><span>08</span></div>
+</section>
+
+<!-- 09 Ícone -->
+<section class="page dark" aria-label="Ícone da app" style="background:radial-gradient(120% 90% at 80% 10%,#6f8fe0 0%,#2f4a9a 38%,#141a33 100%)">
+ <div class="in">
+  <div class="kicker">08 — Ícone da app</div>
+  <h2 style="font-size:3.4cqw">Do ecrã inicial à barra de tarefas.</h2>
+  <div class="icons">
+   <figure><svg style="width:16cqw;height:16cqw"><use href="#tile"/></svg><figcaption>256</figcaption></figure>
+   <figure><svg style="width:8cqw;height:8cqw"><use href="#tile"/></svg><figcaption>128</figcaption></figure>
+   <figure><svg style="width:4cqw;height:4cqw"><use href="#tile"/></svg><figcaption>64</figcaption></figure>
+   <figure><svg style="width:2cqw;height:2cqw"><use href="#tile"/></svg><figcaption>32</figcaption></figure>
+   <figure><svg style="width:1cqw;height:1cqw"><use href="#tile"/></svg><figcaption>16</figcaption></figure>
+  </div>
+  <div class="taskbar"><i></i><i></i><svg class="on" style="width:2.6cqw;height:2.6cqw"><use href="#tile"/></svg><i></i><i></i><i></i></div>
+ </div>
+ <div class="folio"><span>Mesmo desenho em todos os tamanhos · o ponto mantém-se visível a 16 px</span><span>09</span></div>
+</section>
+
+<!-- 10 Aplicações -->
+<section class="page" aria-label="Aplicações" style="background:#e9ecf2">
+ <div class="in" style="inset:3cqw">
+  <div class="apps">
+   <div class="mock billboard"><span class="mock-label">Cartaz</span><svg class="arcbg" viewBox="0 0 48 48"><use href="#mark" color="#fff"/></svg><h3 style="margin-top:2.4cqw">O PC está lento? Há uma explicação clara.</h3><p>Analisar, limpar e arrumar o Windows em 4 passos. Grátis, no teu PC.</p><span class="lockup"><svg><use href="#tile"/></svg><span class="wordmark">Clara</span></span></div>
+   <div class="mock post p1"><span class="mock-label" style="opacity:.8">Post 1/3</span><h4 style="margin-top:1.6cqw">O teu PC,<br>claro.</h4><span class="lockup"><svg viewBox="0 0 48 48"><path d="M33.5 15.5A12.5 12.5 0 1 0 33.5 32.5" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><circle cx="36" cy="24" r="2.5" fill="#fff"/></svg><span class="wordmark">Clara</span></span></div>
+   <div class="mock post p2"><span class="mock-label">Post 2/3</span><div style="margin-top:1.6cqw"><h4>Analisar.<br>Limpar.<br>Arrumar.</h4><div class="steps-mini"><span class="on"></span><span class="on"></span><span></span><span></span></div></div><span class="lockup"><svg><use href="#tile"/></svg><span class="wordmark">Clara</span></span></div>
+   <div class="mock tote"><span class="mock-label">Saco</span><div class="bag"><span class="lockup"><svg viewBox="0 0 48 48"><use href="#mark" color="#fff"/></svg><span class="wordmark">Clara</span></span></div></div>
+   <div class="mock splash"><span class="mock-label" style="color:#fff">Instalador</span><div class="win"><span class="lockup"><svg><use href="#tile"/></svg><span class="wordmark">Clara</span></span><div class="bar"><i></i></div><small>A instalar a Clara 0.27.0… Não precisa de administrador.</small></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 Fim -->
+<section class="page dark end" aria-label="Descarregar">
+ <div class="cover-glow" style="left:50%;top:50%;right:auto;transform:translate(-50%,-50%)"></div>
+ <div style="position:relative">
+  <span class="lockup"><svg><use href="#tile"/></svg><span class="wordmark">Clara</span></span>
+  <p>O teu PC, claro.</p>
+  <a href="https://github.com/Duartepxto/Clara/releases/latest/download/Clara-Instalar.exe">Descarregar para Windows</a>
+ </div>
+</section>
+
+</main>
+</body>
+</html>

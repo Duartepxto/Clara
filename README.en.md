@@ -1,38 +1,75 @@
-<p align="center"><img src="assets/clara-handoff-mark.svg" width="64" alt=""></p>
+<div align="center">
 
-<h1 align="center">Clara</h1>
-<p align="center">Troubleshooting, optimization, and maintenance for your Windows PC.</p>
-<p align="center"><a href="README.md">Português</a> · English</p>
-<p align="center"><a href="#features">Features</a> · <a href="#run-on-windows">Run</a> · <a href="CHANGELOG.en.md">Changelog</a> · <a href="docs/ROADMAP.en.md">Roadmap</a></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo/clara-lockup@2x.png">
+  <img src="brand/logo/clara-lockup-ink@2x.png" alt="Clara" width="260">
+</picture>
 
-**Clara** helps you work out why your PC is slow, what is taking up disk space, and which settings are worth changing. It brings Windows readings and maintenance tools together and lets you review changes before applying them.
+**Your PC, made clear.**
 
-- **Slow startup or app launches?** Track CPU, memory, GPU, disk, and network activity live. Investigate symptoms alongside Windows events, startup entries, and device and driver status.
-- **Running out of disk space?** Explore an interactive map where each block represents the space used by a folder or file. Review temporary files, candidates for uninstallation, and folders that may be left over from old installations.
-- **Setting up your PC for gaming, work, or battery life?** Choose a profile and review its proposed changes to the power plan, Game Mode, and the Game Bar shortcut.
-- **Reinstalling Windows?** Save a portable list of apps you want back. After reinstalling, import it into Clara and review which apps can be installed together through WinGet.
+Find out why your PC is slow, clean up what's left behind and choose what starts with Windows.
+Clara reads what Windows already knows, explains it in a few words and changes nothing until you confirm.
 
-**Current status · 0.26.0 in development.** Clara can check Windows Update for driver offers and prepare reports to share with Codex. In-app AI chat is planned. [Clara roadmap](docs/ROADMAP.en.md)
+[![Release](https://img.shields.io/github/v/release/Duartepxto/Clara?label=release&color=2a6bff&labelColor=0f1220)](../../releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/Duartepxto/Clara/ci.yml?branch=main&label=CI&labelColor=0f1220)](../../actions/workflows/ci.yml)
+![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-7fd0ff?labelColor=0f1220)
 
-## Features
+<img src="docs/media/visao-geral.png" alt="Clara overview: CPU, memory, GPU, disks, network, live processes and the “Is your PC slow?” shortcut" width="860">
 
-| Area | What you can do |
-| --- | --- |
-| Resources | Track CPU, memory, GPU, disk, network, and uptime when Windows provides readings. Search and sort processes and review startup entries. |
-| Storage | Explore folders and disks in a treemap. Partial scans are marked. |
-| My apps | Review installed apps and observed usage, sort by reported size, open Windows app management, and export or import a portable profile for reviewed WinGet installation batches. |
-| Drivers | Inspect device codes, installed versions, and installation history. Look for Windows Update offers and save a baseline to compare after a change. |
-| Optimization profiles | Review proposed changes to the power plan, Game Mode, and the controller shortcut for Game Bar. Apply and undo changes in the Windows app. |
-| Temporary files | Select files from your Windows user Temp folder and send them to the Recycle Bin after native confirmation. |
-| Space review | Inspect program and app data folders without an exact inventory match. Measure a folder before deciding what to do with it. |
-| Assistant | Prepare a request with selected evidence, save a local case, and copy or export Markdown to use in Codex. |
-| Troubleshooting | Investigate slow app launches, crashes, boot delays, and device problems with readings and Windows events. |
+<sub>This is the real app reading this PC. The interface is in European Portuguese. Screenshots are taken by a script (<code>scripts/render-brand.cjs</code>).</sub>
 
-## Run on Windows
+**[Download for Windows](../../releases/latest/download/Clara-Instalar.exe)** · [Portable](../../releases/latest/download/Clara-Portatil.exe) · [What's new](CHANGELOG.en.md) · [Brand](brand/) · [Run from source](#run-from-source)
 
-The project builds an installer and a portable executable for Windows x64. These are unsigned development builds. See the [roadmap](docs/ROADMAP.en.md) for what still needs release validation.
+[Português](README.md) · English
 
-To run from source, use **Node.js 24** on **Windows x64**.
+</div>
+
+---
+
+## What it is
+
+### Slow PC? Four steps.
+
+**Otimizar tudo** (Optimise everything) walks you through it: analyse, clean temporary files, choose what starts with Windows and review disk space. One step at a time, in plain words, with a summary at the end. You can skip any step.
+
+<p align="center"><img src="docs/media/otimizar-tudo.png" alt="Optimise everything: analysis results for memory, free space, temporary files and startup apps" width="760"></p>
+
+### What's weighing it down, live
+
+CPU, memory, GPU, disks and network, with a chart, per-core usage and the top consumers. If something feels slow, **Diagnose slowness** matches the symptom against Windows events.
+
+<p align="center"><img src="docs/media/recursos.png" alt="Resources: CPU chart, per-core usage and the processes using the most" width="760"></p>
+
+### Nothing changes without you
+
+- **Startup:** turn off what you don't need at boot. It uses the same mechanism as Task Manager, uninstalls nothing and can be reverted from History.
+- **Cleanup:** old temporary files go to the Recycle Bin, never straight to deletion.
+- **Profiles:** gaming, work or battery. You see every power plan change before applying it and can revert it.
+- **History:** backups, profiles and startup changes in one list, with **Revert**.
+
+### And more
+
+- **Storage:** a map where each block's size is the space a folder takes.
+- **My apps:** what you have installed, by size, with rarely used apps flagged.
+- **Drivers:** versions, history and Windows Update offers, with a baseline to compare later.
+- **Reinstalling Windows:** save your app list and reinstall it in bulk through WinGet.
+- **Assistant:** gathers the evidence into a request for Codex.
+- **Private by default:** data stays on the PC and usage observation is off.
+
+## Install
+
+| | |
+|---|---|
+| **Installer** | [`Clara-Instalar.exe`](../../releases/latest/download/Clara-Instalar.exe): installs for your user, no administrator rights, adds shortcuts |
+| **Portable** | [`Clara-Portatil.exe`](../../releases/latest/download/Clara-Portatil.exe): runs without installing |
+
+> The installer is not signed yet. If Windows shows "Windows protected your PC", select *More info → Run anyway*.
+
+SHA-256 hashes are attached to each [release](../../releases). To uninstall, use Windows **Settings → Apps**.
+
+## Run from source
+
+Use **Node.js 24** on **Windows x64**.
 
 ```powershell
 npm ci
@@ -41,15 +78,20 @@ npm start
 
 | Command | Result |
 | --- | --- |
-| `npm run check` | Check JavaScript syntax. |
-| `npm run test:maintenance` | Run the maintenance suite. |
-| `npm run preview` | Start the local browser preview at `http://127.0.0.1:4173`. |
-| `npm run dist:win -- --publish never` | Build the installer and portable executable in `release/craft-fey/`. |
+| `npm run check` | JavaScript syntax check. |
+| `npm run test:maintenance` | Tests for the maintenance and startup modules. |
+| `npm run preview` | Preview at `http://127.0.0.1:4173`. |
+| `npm run dist:win -- --publish never` | `Clara-Instalar.exe` and `Clara-Portatil.exe` in `release/craft-fey/`. |
+| `npx electron scripts/render-brand.cjs` | Exports the logo, brand pieces and brand book pages. With `--screens` and the preview running, it retakes this README's screenshots. |
+
+## Brand
+
+The symbol is an arc and a light: the whole PC, and the one point that needs you. The brand book, with colours, type, voice and applications, is in [`brand/`](brand/).
+
+<p align="center"><img src="brand/book/01.png" alt="Cover of the Clara brand book" width="760"></p>
 
 ## Development
 
-- [Architecture](ARCHITECTURE.md) and [design system](DESIGN.md)
-- [Release roadmap](docs/ROADMAP.en.md) and [technical audit (Portuguese)](CLARA_AUDIT.md)
-- [Changelog](CHANGELOG.en.md), [verification notes](VERIFICATION.md), and [design history](docs/historico/)
-
-Preferences stay on the PC. Usage observation is optional and disabled by default. Process samples provide limited evidence for review. Folder review helps investigate portable apps or files left after an installation. Uninstallation and driver changes use Windows tools. App installation and recovery still need end-to-end validation on a clean Windows installation.
+- [Architecture](ARCHITECTURE.md) and [visual system](DESIGN.md)
+- [Roadmap](docs/ROADMAP.en.md) and [technical audit](CLARA_AUDIT.md)
+- [Changelog](CHANGELOG.en.md), [verification](VERIFICATION.md) and [design history](docs/historico/)

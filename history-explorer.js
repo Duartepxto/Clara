@@ -1,26 +1,74 @@
-export function createHistoryExplorer({icon,esc,records}){
- let filter='all',query='';const date=value=>value?new Date(value).toLocaleString('pt-PT'):'Data não disponível';
+// Unified timeline: file copies, optimization profiles and startup changes.
+// Reversible entries call the same reviewed and confirmed undo endpoints.
+const profileNames={gaming:'Jogar',studio:'Trabalhar em 3D e vídeo',daily:'Uso diário',battery:'Poupar bateria'};
+const tuningStates={applied:'Aplicada',reverted:'Revertida',unchanged:'Já correspondia',conflict:'Valor diferente',unavailable:'Indisponível',notApplied:'Não aplicada',pending:'Por confirmar',queued:'Na fila'};
+
+export function createHistoryExplorer({icon,esc,records,request,render,getRoute,notify}){
+ let filter='all',query='',extra={tuning:null,startup:null,loading:false,error:'',busy:''};
+ const date=value=>value?new Date(value).toLocaleString('pt-PT',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'Data não disponível';
  const size=n=>Number.isFinite(n)?(n/1024**3).toLocaleString('pt-PT',{maximumFractionDigits:2})+' GB':'—';
- const phases={complete:['check','Conteúdo confirmado'],cancelled:['pause','Interrompida'],running:['activity','Em curso']};
- function list(){
-  const all=records(),needle=query.trim().toLocaleLowerCase('pt-PT');
-  const rows=all.filter(row=>{
-   const state=(phases[row.phase]||['info','Por concluir'])[1];
-   return (filter==='all'||(filter==='complete'?row.phase==='complete':row.phase!=='complete'))&&[row.source,row.target,row.stage,state].join(' ').toLocaleLowerCase('pt-PT').includes(needle);
+ const desktop=()=>Boolean(window.claraDesktop);
+ async function loadExtra(){
+  if(extra.loading||!desktop())return;extra.loading=true;extra.error='';
+  const [tuning,startup]=await Promise.allSettled([request('/api/tuning/history'),request('/api/startup-entries/history')]);
+  extra.tuning=tuning.status==='fulfilled'?tuning.value.history:[];
+  extra.startup=startup.status==='fulfilled'?startup.value.history:[];
+  if(tuning.status==='rejected'||startup.status==='rejected')extra.error='Parte do histórico de alterações não pôde ser lida.';
+  extra.loading=false;if(getRoute()==='history')render();
+ }
+ function events(){
+  const copies=records().map(row=>({
+   id:'copy:'+row.id,kind:'operation',at:row.finishedAt||row.startedAt,icon:'shield',
+   title:'Cópia · '+(row.source?.split(/[\\/]/).filter(Boolean).pop()||'pasta'),
+   detail:row.phase==='complete'?`${row.done??0} ficheiros · ${size(row.bytes)} confirmados`:row.error||row.stage||'Operação por concluir',
+   status:row.phase==='complete'?['ok','Concluída']:row.phase==='running'?['ac','Em curso']:row.phase==='cancelled'?['wn','Cancelada']:['er','Erro'],
+   body:`<dl><div><dt>Origem</dt><dd>${esc(row.source||'—')}</dd></div><div><dt>Destino</dt><dd>${esc(row.target||'—')}</dd></div></dl>${row.target?`<button class="btn btn-secondary" data-local="reveal" data-id="${esc(row.target)}">${icon('folder')}Mostrar destino</button>`:''}`
+  }));
+  const tuning=(extra.tuning||[]).map(batch=>{
+   const applied=batch.items.filter(i=>i.state===(batch.kind==='undo'?'reverted':'applied')).length,problems=batch.items.some(i=>['conflict','unavailable','notApplied'].includes(i.state));
+   return {id:'tuning:'+batch.id,kind:'change',at:batch.at,icon:'sliders',
+    title:(batch.kind==='undo'?'Perfil revertido · ':'Perfil aplicado · ')+(profileNames[batch.profile]||batch.profile||'Otimização'),
+    detail:`${applied} de ${batch.items.length} ${batch.items.length===1?'alteração':'alterações'}`,
+    status:problems?['wn','Com avisos']:['ok','Concluído'],undo:batch.canUndo?{kind:'tuning',id:batch.id}:null,
+    body:`<ul class="history-changes">${batch.items.map(i=>`<li><strong>${esc(i.title)}</strong><span>${esc(i.beforeLabel)} → ${esc(i.afterLabel)}</span><em>${esc(tuningStates[i.state]||i.state)}</em></li>`).join('')}</ul>`};
   });
-  return rows.map(row=>{
-   const [glyph,state]=phases[row.phase]||['info','Por concluir'];
-   return `<details class="history-event" data-phase="${esc(row.phase)}"><summary><span class="history-event-point" aria-hidden="true">${icon(glyph)}</span><span class="history-event-label"><strong>${esc(row.source?.split(/[\\/]/).filter(Boolean).pop()||'Cópia')}</strong><small>${esc(date(row.finishedAt||row.startedAt))}</small></span><span class="history-event-status">${state}</span>${icon('down')}</summary>
-    <div class="history-event-body"><dl><div><dt>Origem</dt><dd>${esc(row.source||'—')}</dd></div><div><dt>Destino</dt><dd>${esc(row.target||'—')}</dd></div><div><dt>Ficheiros</dt><dd>${row.done??0} / ${row.files??0}</dd></div><div><dt>Conteúdo</dt><dd>${size(row.bytes)}</dd></div></dl>${row.error?`<p class="local-job-error">${esc(row.error)}</p>`:''}${row.phase==='complete'?'<p>A verificação refere-se aos ficheiros copiados nesta operação.</p>':''}${row.target?`<button class="btn btn-secondary" data-local="reveal" data-id="${esc(row.target)}">${icon('folder')}Mostrar destino no Explorador</button>`:''}</div></details>`;
-  }).join('')||`<p class="history-empty">${all.length?'Nenhuma operação corresponde a esta seleção.':'Ainda não há cópias registadas neste PC.'}</p>`;
+  const startup=(extra.startup||[]).map(a=>({
+   id:'startup:'+a.id,kind:'change',at:a.at,icon:'rocket',
+   title:(a.kind==='undo'?'Arranque reposto · ':a.after?'Arranque ativado · ':'Arranque desativado · ')+a.label,
+   detail:a.after?'Passa a iniciar com o Windows':'Deixa de iniciar com o Windows',
+   status:a.state==='applied'?['ok','Concluído']:a.state==='pending'?['ac','Por confirmar']:['er','Não confirmado'],
+   undo:a.canUndo?{kind:'startup',id:a.id}:null,body:''
+  }));
+  return [...copies,...tuning,...startup].sort((x,y)=>Date.parse(y.at||0)-Date.parse(x.at||0));
+ }
+ const matches=(e,f)=>f==='all'||f==='operations'&&e.kind==='operation'||f==='changes'&&e.kind==='change'||f==='problems'&&['wn','er'].includes(e.status[0])||f==='undo'&&Boolean(e.undo);
+ function list(){
+  const all=events(),needle=query.trim().toLocaleLowerCase('pt-PT');
+  const rows=all.filter(e=>matches(e,filter)&&[e.title,e.detail,e.status[1]].join(' ').toLocaleLowerCase('pt-PT').includes(needle));
+  return rows.map(e=>`<article class="history-row" data-tone="${e.status[0]}"><span class="history-row-icon" aria-hidden="true">${icon(e.icon)}</span><div class="history-row-text"><strong>${esc(e.title)}</strong><small>${esc(date(e.at))}</small><p>${esc(e.detail)}</p>${e.body?`<details><summary>Detalhes</summary>${e.body}</details>`:''}</div><span class="history-badge" data-tone="${e.status[0]}">${esc(e.status[1])}</span>${e.undo?`<button type="button" class="btn btn-secondary" data-history-undo="${e.undo.kind}" data-id="${esc(e.undo.id)}" ${extra.busy?'disabled':''}>${icon('undo')}Reverter</button>`:''}</article>`).join('')
+   ||`<p class="history-empty">${all.length?'Nenhum registo corresponde a esta seleção.':extra.loading?'A ler o histórico…':'Ainda não há operações nem alterações registadas neste PC.'}</p>`;
  }
  function page(){
-  const rows=records(),completed=rows.filter(r=>r.phase==='complete').length;
-  return `<div class="history-interaction-tools"><div class="clara-segments" role="group" aria-label="Estado da operação">${[['all','Todas',rows.length],['complete','Concluídas',completed],['unfinished','Por concluir',rows.length-completed]].map(([id,label,count])=>`<button type="button" data-history-filter="${id}" aria-pressed="${filter===id}">${label}<span>${count}</span></button>`).join('')}</div><label class="overview-search">${icon('search')}<input id="history-query" placeholder="Origem, destino ou estado…" aria-label="Pesquisar operações" value="${esc(query)}"></label></div>
-   <section class="overview-panel history-list-panel"><header class="overview-panel-header"><h2>Cópias de ficheiros</h2></header><div class="history-timeline">${list()}</div></section>
-   <section class="overview-panel history-related"><header class="overview-panel-header"><h2>Outros registos</h2></header><div><button type="button" class="btn btn-secondary" data-desktop="history-profiles">${icon('sliders')}Alterações de otimização</button><button type="button" class="btn btn-secondary" data-desktop="history-installs">${icon('grid')}Instalação de aplicações</button><button type="button" class="btn btn-secondary" data-desktop="assistant-cases">${icon('message')}Casos do assistente</button></div></section>`;
+  if(desktop()&&!extra.tuning&&!extra.loading)queueMicrotask(loadExtra);
+  const all=events(),count=f=>all.filter(e=>matches(e,f)).length;
+  return `<div class="history-interaction-tools"><div class="clara-segments" role="group" aria-label="Tipo de registo">${[['all','Tudo'],['operations','Operações'],['changes','Alterações'],['problems','Erros e avisos'],['undo','Reversíveis']].map(([id,label])=>`<button type="button" data-history-filter="${id}" aria-pressed="${filter===id}">${label}<span>${count(id)}</span></button>`).join('')}</div><label class="overview-search">${icon('search')}<input id="history-query" placeholder="Pesquisar no histórico…" aria-label="Pesquisar no histórico" value="${esc(query)}"></label></div>
+   ${extra.error?`<p class="native-read-note" role="status">${esc(extra.error)}</p>`:''}
+   <section class="overview-panel history-list-panel"><div class="history-timeline">${list()}</div></section>
+   ${desktop()?'':'<p class="native-read-note">Na preview só aparecem as cópias. As alterações de otimização e de arranque ficam registadas na aplicação Windows.</p>'}
+   <section class="overview-panel history-related"><header class="overview-panel-header"><h2>Outros registos</h2></header><div><button type="button" class="btn btn-secondary" data-desktop="history-installs">${icon('grid')}Instalação de aplicações</button><button type="button" class="btn btn-secondary" data-desktop="assistant-cases">${icon('message')}Casos do assistente</button></div></section>`;
  }
- document.addEventListener('input',e=>{if(e.target.id==='history-query'){query=e.target.value;const listHost=document.querySelector('.history-timeline');if(listHost)listHost.innerHTML=list()}});
- document.addEventListener('click',e=>{const button=e.target.closest('[data-history-filter]');if(!button)return;filter=button.dataset.historyFilter;document.querySelectorAll('[data-history-filter]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));const host=document.querySelector('.history-timeline');if(host)host.innerHTML=list()});
- return {page};
+ const redraw=()=>{const host=document.querySelector('.history-timeline');if(host)host.innerHTML=list()};
+ document.addEventListener('input',e=>{if(e.target.id==='history-query'){query=e.target.value;redraw()}});
+ document.addEventListener('click',async e=>{
+  const button=e.target.closest('[data-history-filter]');
+  if(button){filter=button.dataset.historyFilter;document.querySelectorAll('[data-history-filter]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));redraw();return}
+  const undo=e.target.closest('[data-history-undo]');if(!undo||extra.busy)return;
+  extra.busy=undo.dataset.id;redraw();
+  try{
+   const result=await request(undo.dataset.historyUndo==='tuning'?'/api/tuning/undo':'/api/startup-entries/undo',{id:undo.dataset.id});
+   if(!result.cancelled)notify?.('Alteração revertida. O resultado ficou registado no histórico.');
+  }catch(err){notify?.(err.message)}
+  finally{extra.busy='';extra.tuning=null;await loadExtra();if(getRoute()==='history')render()}
+ });
+ return {page,refresh:()=>{extra.tuning=null;extra.startup=null}};
 }

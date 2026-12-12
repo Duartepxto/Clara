@@ -2,6 +2,19 @@
 
 [Português](CHANGELOG.md) · English
 
+## 0.27.0 (in development)
+
+- The interface now uses the brand: Cobalt as the main colour, Paper and Night backgrounds, Manrope headings and Inter text (the app previously fell back to the system font), and the Arc gradient on the “Is your PC slow?” shortcut.
+- New brand identity: the “arc and light” symbol, palette, type, voice and a brand book in `brand/`. The app icon now uses the same symbol as the interface. README rebuilt with real app screenshots and a direct download.
+- Executables are now named `Clara-Instalar.exe` and `Clara-Portatil.exe`, so the download link never changes.
+- New **Otimizar tudo** guided flow: analyse, clean, startup and space, one step at a time, with a summary at the end. «Otimizar» is renamed «Ferramentas» for people who want fine-grained control.
+- **Startup**: Optimize can turn apps that start with Windows on or off. Clara only flips this user's switch, like Task Manager, asks for confirmation and records the change.
+- **History** combines copies, optimization profiles and startup changes in one list, with filters and a **Revert** button.
+- **Resources** follows the prototype: area chart, stat tiles, per-core usage, top consumers and a "Feeling slow?" card.
+- **My apps**: coloured initials, quick filters and sorting by name, size or least used.
+- **Settings**: local data size, open folder and delete local data with confirmation.
+- Overview sparklines fill the card from the first reading. The empty notification no longer flashes on launch.
+
 ## 0.26.0
 
 - New desktop interface based on Clara’s design prototype, with side navigation, light and dark themes, and an overview with six metrics and a process table.

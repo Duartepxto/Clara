@@ -24,8 +24,9 @@ export function telemetrySnapshot(){
  if(process.platform!=='win32')throw Error('A monitorização local requer Windows.');
  lastDemand=Date.now();startReader();
  if(cached&&Date.now()-clock<900)return cached;
- const current=cpuTimes(),delta=previous?current.total-previous.total:0;
- const cpuPercent=delta>0?Math.max(0,Math.min(100,100*(1-(current.idle-previous.idle)/delta))):null;previous=current;
+ const cpus=os.cpus(),current={...cpuTimes(),cores:cpus.map(c=>({idle:c.times.idle,total:Object.values(c.times).reduce((a,b)=>a+b,0)}))},delta=previous?current.total-previous.total:0;
+ const cpuPercent=delta>0?Math.max(0,Math.min(100,100*(1-(current.idle-previous.idle)/delta))):null;
+ const cores=previous?.cores?.length===current.cores.length?current.cores.map((c,i)=>{const d=c.total-previous.cores[i].total;return d>0?Math.max(0,Math.min(100,100*(1-(c.idle-previous.cores[i].idle)/d))):null}):[];previous=current;
  const total=os.totalmem(),free=os.freemem(),stale=!windowsSample||Date.now()-Date.parse(windowsSample.capturedAt)>15000;
- clock=Date.now();cached={capturedAt:new Date().toISOString(),cpu:{name:os.cpus()[0]?.model||'Processador',logicalCores:os.cpus().length,percent:cpuPercent},memory:{totalBytes:total,usedBytes:total-free,percent:total?100*(1-free/total):null},uptimeSeconds:os.uptime(),windows:windowsSample,windowsStale:stale,readerError:workerError};return cached;
+ clock=Date.now();cached={capturedAt:new Date().toISOString(),cpu:{name:cpus[0]?.model||'Processador',logicalCores:cpus.length,speedMHz:cpus[0]?.speed||null,percent:cpuPercent,cores},memory:{totalBytes:total,usedBytes:total-free,percent:total?100*(1-free/total):null},uptimeSeconds:os.uptime(),windows:windowsSample,windowsStale:stale,readerError:workerError};return cached;
 }

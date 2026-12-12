@@ -1,3 +1,4 @@
+import {avatar as monogramAvatar} from './monogram.js';
 const APPS_LIMIT=1000;
 const FILE_LIMIT=1024**2;
 const PROFILE_KEY='clara-apps-profile-v1';
@@ -45,7 +46,7 @@ export function createAppCatalog(api){
  const {icon,esc}=api;
  const tabs={installed:'Instaladas',saved:'Guardadas',review:'Rever espaço'};
  let tab='installed',inventory=null,folders=null,availablePackages=null,selected=null;
- let query='',usageFilter='all',sortBySize=false,usageStatus=null,busy='',issue='',status='',storageIssue='';
+ let query='',usageFilter='all',sortMode='name',usageStatus=null,busy='',issue='',status='',storageIssue='';
  let profile={format:'clara-apps',version:1,apps:[],packages:[]};
  let observations={first:null,last:null,reads:0,apps:{}};
  const installSelection=new Set();
@@ -92,6 +93,7 @@ export function createAppCatalog(api){
   try{localStorage.setItem(SEEN_KEY,JSON.stringify(observations));}
   catch{storageIssue='As observações desta sessão não puderam ser guardadas neste PC.';}
  }
+ const avatar=name=>monogramAvatar(name,'catalog-avatar');
  function action(id,label,extra='',kind='secondary'){
   return `<button type="button" class="btn btn-${kind}" data-catalog="${id}" ${extra}>${label}</button>`;
  }
@@ -103,8 +105,10 @@ export function createAppCatalog(api){
    if(usageFilter==='unknown'&&app.usage?.observable&&app.usage.reads)return false;
    return searchKey(app.name+' '+app.publisher).includes(needle);
   });
-  if(sortBySize)rows.sort((a,b)=>(b.app.estimatedBytes||0)-(a.app.estimatedBytes||0));
-  return rows.map(({app,index})=>`<button class="catalog-entry${selected===index?' selected':''}" data-catalog="select" data-id="${index}" aria-pressed="${selected===index}"><span class="catalog-monogram" aria-hidden="true">${esc(app.name.slice(0,1).toUpperCase())}</span><span><strong>${esc(app.name)}</strong><small>${esc(app.publisher||'Editor não indicado')}${app.usage?.review?' · Rever uso':''}</small></span><span class="catalog-version">${app.estimatedBytes?esc(formatSize(app.estimatedBytes)):esc(app.version||'—')}</span>${icon('chevron')}</button>`).join('')||`<p class="interaction-empty">${usageFilter==='review'?'Ainda não há candidatas para rever nesta seleção. Confirma a cobertura de observação ou muda o filtro.':'Nenhuma aplicação corresponde à pesquisa.'}</p>`;
+  const seen=app=>app.usage?.lastSeen?Date.parse(app.usage.lastSeen):app.usage?.observable&&app.usage.reads?0:Infinity;
+  if(sortMode==='size')rows.sort((a,b)=>(b.app.estimatedBytes||0)-(a.app.estimatedBytes||0));
+  else if(sortMode==='least')rows.sort((a,b)=>seen(a.app)-seen(b.app)||(b.app.estimatedBytes||0)-(a.app.estimatedBytes||0));
+  return rows.map(({app,index})=>`<button class="catalog-entry${selected===index?' selected':''}" data-catalog="select" data-id="${index}" aria-pressed="${selected===index}">${avatar(app.name)}<span class="catalog-entry-text"><strong>${esc(app.name)}</strong><small>${esc(app.publisher||'Editor não indicado')}${app.version?' · '+esc(app.version):''}</small></span>${app.usage?.review?'<span class="catalog-entry-badge">Pouco usada</span>':''}<span class="catalog-entry-size" ${app.estimatedBytes?'':'data-empty'}>${app.estimatedBytes?esc(formatSize(app.estimatedBytes)):'—'}</span>${icon('chevron')}</button>`).join('')||`<p class="interaction-empty">${usageFilter==='review'?'Ainda não há candidatas para rever nesta seleção. Confirma a cobertura de observação ou muda o filtro.':'Nenhuma aplicação corresponde à pesquisa.'}</p>`;
  }
  function appDetails(){
   const app=inventory?.apps[selected];
@@ -117,7 +121,7 @@ export function createAppCatalog(api){
    const coverage=`${observed.reads} leituras em ${observed.days} dias nos últimos 30 dias`;
    usage=observed.lastSeen?`Último processo observado em ${formatDate(observed.lastSeen)} · ${coverage}`:observed.reads?`Sem processo observado · ${coverage}`:'Ainda sem leituras para esta aplicação';
   }else if(!observed&&lastSeen)usage=`Observação manual anterior em ${formatDate(lastSeen)}`;
-  return `<h2>${esc(app.name)}</h2><dl><div><dt>Versão</dt><dd>${esc(app.version||'Não indicada')}</dd></div><div><dt>Editor</dt><dd>${esc(app.publisher||'Não indicado')}</dd></div><div><dt>Tamanho indicado pelo instalador</dt><dd>${app.estimatedBytes?esc(formatSize(app.estimatedBytes)):'Não indicado'}</dd></div><div><dt>Utilização observada</dt><dd>${esc(usage)}</dd></div></dl>
+  return `<div class="catalog-detail-head">${avatar(app.name)}<div><h2>${esc(app.name)}</h2><small>${esc(app.publisher||'Editor não indicado')}</small></div></div><dl><div><dt>Versão</dt><dd>${esc(app.version||'Não indicada')}</dd></div><div><dt>Editor</dt><dd>${esc(app.publisher||'Não indicado')}</dd></div><div><dt>Tamanho indicado pelo instalador</dt><dd>${app.estimatedBytes?esc(formatSize(app.estimatedBytes)):'Não indicado'}</dd></div><div><dt>Utilização observada</dt><dd>${esc(usage)}</dd></div></dl>
   ${localPath(app.location)?`<p class="path">${esc(app.location)}</p>${action('scan','Medir a pasta')}`:''}
   ${action('keep',saved?'Retirar das guardadas':'Guardar na minha lista',`aria-pressed="${saved}"`)}
   ${action('windows','Abrir aplicações instaladas no Windows')}`;
@@ -134,7 +138,7 @@ export function createAppCatalog(api){
  }
  function installed(){
   if(!inventory)return `<section class="overview-panel catalog-empty-inventory"><span class="optimization-card-icon" aria-hidden="true">${icon('grid')}</span><div><h2>${busy==='inventory'?'A ler aplicações…':'Inventário por consultar'}</h2><p>${busy==='inventory'?'A aguardar a lista do Windows.':'Lê as aplicações instaladas para escolher o que guardar ou rever.'}</p></div></section>`;
-  return `<div class="catalog-toolbar"><label class="input-wrap">${icon('search')}<input class="input" id="catalog-query" aria-label="Pesquisar aplicações" placeholder="Nome ou editor" value="${esc(query)}"></label><label><span class="sr-only">Filtrar por utilização</span><select class="input" id="catalog-usage-filter">${Object.entries({all:'Todas',review:'Candidatas a rever',observed:'Com processo observado',unknown:'Sem cobertura de utilização'}).map(([id,label])=>`<option value="${id}" ${id===usageFilter?'selected':''}>${label}</option>`).join('')}</select></label><label class="apps-review-toggle"><input type="checkbox" id="catalog-size" ${sortBySize?'checked':''}> Maior tamanho primeiro</label></div>
+  return `<div class="catalog-toolbar handoff-catalog-toolbar"><label class="overview-search">${icon('search')}<input id="catalog-query" aria-label="Pesquisar aplicações" placeholder="Pesquisar apps" value="${esc(query)}"></label><div class="catalog-chips" role="group" aria-label="Filtrar por utilização">${Object.entries({all:'Todas',review:'Pouco usadas',observed:'Com uso observado',unknown:'Sem dados'}).map(([id,label])=>`<button type="button" data-catalog="usage-filter" data-filter="${id}" aria-pressed="${id===usageFilter}">${label}</button>`).join('')}</div><div class="clara-segments" role="group" aria-label="Ordenar">${[['name','Nome'],['size','Tamanho'],['least','Menos usadas']].map(([id,label])=>`<button type="button" data-catalog="sort" data-sort="${id}" aria-pressed="${id===sortMode}">${label}</button>`).join('')}</div></div>
   <p class="native-read-note">${inventory.apps.length} aplicações registadas. Para aparecer em Candidatas a rever, uma aplicação tem de ter pelo menos 15 leituras em 7 dias diferentes nos últimos 30 dias e nenhum processo observado nesse período. Leituras pontuais podem falhar utilizações curtas.</p>
   <div class="catalog-layout"><div class="catalog-entries">${installedRows()}</div><aside class="catalog-detail">${appDetails()}</aside></div>`;
  }
@@ -195,11 +199,6 @@ export function createAppCatalog(api){
  document.addEventListener('change',async event=>{
   const field=event.target;
   if(!field.closest('.apps-workspace'))return;
-  if(field.id==='catalog-usage-filter'||field.id==='catalog-size'){
-   if(field.id==='catalog-usage-filter')usageFilter=field.value;
-   else sortBySize=field.checked;
-   document.querySelector('.catalog-entries').innerHTML=installedRows();
-  }
   if(field.hasAttribute('data-save-package')){
    const id=availablePackages?.[Number(field.dataset.savePackage)];
    if(!id)return;
@@ -250,6 +249,8 @@ export function createAppCatalog(api){
       if(inventory)inventory={...inventory,apps:inventory.apps.map(app=>({...app,usage:null}))};
      });break;
     case 'select':selected=id;draw();break;
+    case 'usage-filter':usageFilter=button.dataset.filter;document.querySelectorAll('[data-catalog="usage-filter"]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));document.querySelector('.catalog-entries').innerHTML=installedRows();break;
+    case 'sort':sortMode=['size','least'].includes(button.dataset.sort)?button.dataset.sort:'name';document.querySelectorAll('[data-catalog="sort"]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)));document.querySelector('.catalog-entries').innerHTML=installedRows();break;
     case 'keep':{
      if(!app)return;
      const key=appKey(app);

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>Clara — peças para exportar</title>
+<link rel="stylesheet" href="brand.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;-webkit-font-smoothing:antialiased}
+body{display:grid;gap:40px;justify-items:start;padding:20px;font-family:var(--ui)}
+.wordmark{font:700 1em/1 var(--display);letter-spacing:-.045em}
+.lockup{display:inline-flex;align-items:center;gap:.32em}
+.lockup svg{width:1.05em;height:1.05em}
+[data-export="lockup"],[data-export="lockup-ink"]{font-size:120px;padding:10px 14px 18px 6px}
+[data-export="lockup"]{color:#fff}
+[data-export="lockup-ink"]{color:var(--tinta)}
+/* Pré-visualização social do GitHub — 1280×640 */
+.social{position:relative;width:1280px;height:640px;overflow:hidden;background:var(--noite);color:#fff}
+.glow{position:absolute;border-radius:50%;background:radial-gradient(circle,#2a6bff66,transparent 62%)}
+.social .glow{width:1100px;height:1100px;right:-420px;top:-300px}
+.social .arc{position:absolute;right:70px;top:50%;width:470px;height:470px;transform:translateY(-50%)}
+.social .lockup{position:absolute;left:88px;top:150px;font-size:118px}
+.social p{position:absolute;left:92px;top:300px;margin:0;font:600 40px/1.25 var(--display);letter-spacing:-.02em;color:#c9d6f5}
+.social small{position:absolute;left:92px;bottom:76px;font:500 22px/1.5 var(--ui);color:#8d97b5}
+/* Posts — 1080×1350 */
+.post{position:relative;width:1080px;height:1350px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:96px}
+.post h2{margin:0;font:700 128px/1 var(--display);letter-spacing:-.045em}
+.post p{margin:36px 0 0;font:400 34px/1.45 var(--ui);max-width:760px}
+.post .lockup{font-size:64px}
+.p1{background:linear-gradient(135deg,var(--ceu),var(--cobalto));color:#fff}
+.p1 p{color:#e8f1ff}
+.p1 .big{position:absolute;right:-250px;bottom:-200px;width:900px;height:900px;opacity:.22}
+.p2{background:var(--papel);color:var(--tinta)}
+.p2 p{color:#4b5671}
+.steps{display:grid;gap:22px;margin-top:64px}
+.step{display:flex;align-items:center;gap:28px;padding:30px 34px;border-radius:32px;background:#fff;border:2px solid var(--nevoa);font:600 40px/1 var(--display);letter-spacing:-.02em}
+.step i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--nevoa);color:#4b5671;font:700 28px/1 var(--ui);font-style:normal}
+.step.done i{background:var(--cobalto);color:#fff}
+.step.now{border-color:var(--cobalto);box-shadow:0 0 0 8px #2a6bff1f}
+.step.now i{background:var(--cobalto);color:#fff}
+.p3{background:var(--noite);color:#fff}
+.p3 p{color:#aab4d0}
+.p3 .glow{width:1200px;height:1200px;left:-300px;bottom:-650px}
+.say{position:relative;display:grid;gap:26px;margin-top:70px}
+.say div{padding:30px 36px;border-radius:30px;font:500 36px/1.35 var(--ui)}
+.say .no{border:2px dashed #ffffff2e;color:#8d97b5}
+.say .no s{text-decoration-color:#e5484d}
+.say .yes{background:#ffffff12;border:2px solid #ffffff1f}
+.say b{display:block;margin-bottom:10px;font:600 20px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
+.say .no b{color:#e5484d}.say .yes b{color:var(--menta)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <linearGradient id="g-arc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FD0FF"/><stop offset="1" stop-color="#2A6BFF"/></linearGradient>
+ <symbol id="mark" viewBox="0 0 48 48"><path d="M33.5 15.5A12.5 12.5 0 1 0 33.5 32.5" fill="none" stroke="url(#g-arc)" stroke-width="5.5" stroke-linecap="round"/><circle cx="36" cy="24" r="2.5" fill="currentColor"/></symbol>
+ <symbol id="mark-white" viewBox="0 0 48 48"><path d="M33.5 15.5A12.5 12.5 0 1 0 33.5 32.5" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><circle cx="36" cy="24" r="2.5" fill="#fff"/></symbol>
+ <symbol id="tile" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#0F1220"/><path d="M33.5 15.5A12.5 12.5 0 1 0 33.5 32.5" fill="none" stroke="url(#g-arc)" stroke-width="5.5" stroke-linecap="round"/><circle cx="36" cy="24" r="2.5" fill="#fff"/></symbol>
+</defs></svg>
+
+<div data-export="lockup" class="lockup"><svg><use href="#tile"/></svg><span class="wordmark">Clara</span></div>
+<div data-export="lockup-ink" class="lockup"><svg><use href="#tile"/></svg><span class="wordmark">Clara</span></div>
+
+<div data-export="social-preview" class="social">
+ <div class="glow"></div>
+ <svg class="arc" viewBox="0 0 48 48"><use href="#mark" color="#fff"/></svg>
+ <div class="lockup"><svg><use href="#tile"/></svg><span class="wordmark">Clara</span></div>
+ <p>O teu PC, claro.</p>
+ <small>Diagnóstico, limpeza e arrumação para Windows</small>
+</div>
+
+<div data-export="post-1" class="post p1">
+ <svg class="big" viewBox="0 0 48 48"><use href="#mark-white"/></svg>
+ <div><h2>O teu PC,<br>claro.</h2><p>Perceber porque está lento, limpar o que sobra e decidir o que abre com o Windows. Sem sustos.</p></div>
+ <div class="lockup"><svg><use href="#mark-white"/></svg><span class="wordmark">Clara</span></div>
+</div>
+
+<div data-export="post-2" class="post p2">
+ <div><h2>4 passos.<br>Nada mais.</h2>
+  <div class="steps">
+   <div class="step done"><i>✓</i>Analisar</div>
+   <div class="step done"><i>✓</i>Limpar</div>
+   <div class="step now"><i>3</i>Arranque</div>
+   <div class="step"><i>4</i>Espaço</div>
+  </div>
+ </div>
+ <div class="lockup"><svg><use href="#tile"/></svg><span class="wordmark">Clara</span></div>
+</div>
+
+<div data-export="post-3" class="post p3">
+ <div class="glow"></div>
+ <div style="position:relative"><h2 style="font-size:104px">Sem alarmes<br>falsos.</h2>
+  <div class="say">
+   <div class="no"><b>Os outros</b><s>ALERTA! 1.284 problemas críticos!</s></div>
+   <div class="yes"><b>A Clara</b>O disco C: tem 10% livres. Queres ver o que ocupa mais?</div>
+  </div>
+ </div>
+ <div class="lockup" style="position:relative"><svg><use href="#tile"/></svg><span class="wordmark">Clara</span></div>
+</div>
+</body>
+</html>
