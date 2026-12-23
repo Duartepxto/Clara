@@ -1,0 +1,50 @@
+/* Desktop widget. One set of rules for its window and for the preview. */
+@font-face {font-family:"Clara Widget";src:url(assets/fonts/InterVariable.woff2);font-weight:100 900}
+body.cw-window {margin:0;height:100vh;overflow:hidden;background:transparent;user-select:none;-webkit-app-region:drag;cursor:default}
+.cw-window #widget {padding:14px}
+.cw {--ink:#101114;--soft:#10111499;--track:#1011141c;--light:#2a6bff;--warn:#ff9500;position:relative;border-radius:36px;box-sizing:border-box;color:var(--ink);font-family:"Clara Widget",Inter,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.cw * {box-sizing:border-box}
+.cw-defs {position:absolute;width:0;height:0}
+.cw-glass,.cw-glass i,.cw-edge {position:absolute;inset:0;border-radius:inherit} .cw-glass {overflow:hidden;box-shadow:0 1px 2px #0000001f,0 6px 13px #0000002e}
+.cw[data-style=light] .cw-tint {background:#fff} .cw[data-style=dark] .cw-tint {background:#1c1c1e}
+.cw[data-style=dark],.cw[data-tone=light],.cw[data-bare=true] {--ink:#fff;--soft:#ffffffb8;--track:#ffffff2b;--warn:#ffb547}
+.cw[data-style=dark] {--light:#4d8bff}
+.cw[data-style=glass] {--light:var(--ink)}
+.cw[data-style=glass]:not([data-bare=true]) .cw-rim {background-image:var(--cw-image);background-size:var(--cw-size);background-position:var(--cw-at);background-repeat:no-repeat}
+.cw[data-style=glass] .cw-tint {background:linear-gradient(150deg,#ffffff2e,#ffffff0f 45%,#ffffff1f)}
+.cw[data-tone=light] .cw-tint {background:linear-gradient(150deg,#ffffff1f,#0000 40%),#00000038}
+.cw[data-tone=dark] .cw-tint {background:linear-gradient(150deg,#ffffff70,#ffffff38 50%,#ffffff5c)}
+.cw[data-bare=true] .cw-tint {background:#1c1c1ecc}
+.cw-edge {pointer-events:none}
+.cw[data-style=glass] .cw-edge {padding:1.2px;background:linear-gradient(140deg,#fffffff2,#ffffff40 28%,#ffffff1a 55%,#ffffff59 78%,#ffffffd9);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);box-shadow:none}
+.cw[data-style=glass] .cw-tint {box-shadow:inset 0 0 14px #ffffff3d,inset 2px 2px 5px -2px #ffffffb3,inset -2px -2px 5px -2px #ffffff80}
+.cw[data-style=dark] .cw-edge {box-shadow:inset 0 0 0 .5px #ffffff26}
+.cw[data-tone=light] .cw-body {text-shadow:0 0 6px #0000004d}
+.cw-body {position:relative;display:flex;flex-direction:column;height:100%;padding:16px}
+.cw-items {flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;justify-items:center;gap:8px}
+.cw[data-size=small] .cw-items {grid-template-columns:repeat(2,minmax(0,1fr))}
+.cw[data-size=medium][data-count="3"] .cw-items {grid-template-columns:repeat(3,minmax(0,1fr))} .cw[data-size=medium][data-count="2"] .cw-items {grid-template-columns:repeat(2,minmax(0,1fr))}
+.cw-item {display:grid;justify-items:center;min-width:0;text-align:center}
+.cw-ring {position:relative;width:58px;aspect-ratio:1;display:grid;place-items:center}
+.cw-ring>svg:first-child {position:absolute;inset:0;transform:rotate(-90deg)} .cw circle {fill:none;stroke-width:6.5;stroke-linecap:round}
+.cw-track {stroke:var(--track)} .cw-light {stroke:var(--light);stroke-dasharray:0 200;transition:stroke-dasharray .9s cubic-bezier(.3,.7,.2,1),stroke .4s}
+[data-high=true]>.cw-ring .cw-light {stroke:var(--warn)} [data-none=true]>.cw-ring .cw-light {opacity:0}
+.cw-icon {width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cw-item b {margin-top:8px;font-size:15px;font-weight:600;line-height:1.1;letter-spacing:-.02em;white-space:nowrap} .cw-item small {margin-top:2px;color:var(--soft);font-size:11px;font-weight:500;line-height:1.2;white-space:nowrap}
+.cw[data-size=small] .cw-ring {width:42px} .cw[data-size=small] .cw-icon {width:17px;height:17px} .cw[data-size=small] .cw-item b {margin-top:4px;font-size:12.5px} .cw[data-size=small] .cw-item small {display:none}
+.cw[data-size=large] .cw-ring {width:46px} .cw[data-size=large] .cw-icon {width:19px;height:19px} .cw[data-size=large] .cw-item b {margin-top:5px;font-size:13px} .cw[data-size=large] .cw-item small {font-size:10.5px}
+.cw-hero {position:relative;display:flex;flex-direction:column;flex:1;min-height:0;padding:2px 4px}
+.cw-hero>small {color:var(--ink);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600} .cw-hero .cw-icon {width:17px;height:17px}
+.cw-hero b {margin-top:4px;font-size:44px;font-weight:300;line-height:1.08;letter-spacing:-.045em;white-space:nowrap} .cw-hero span {color:var(--soft);font-size:12px;font-weight:500;line-height:1.3}
+.cw[data-size=small] .cw-hero[data-cw=network] b {font-size:28px;margin-top:10px}
+.cw-line {width:100%;flex:1;min-height:0;margin-top:auto;overflow:visible;-webkit-mask:linear-gradient(90deg,#0000,#000 35%)} .cw-hero[data-line=false] .cw-line {visibility:hidden}
+.cw-stroke {fill:none;stroke:var(--light);stroke-width:2.2px;stroke-linecap:round;stroke-linejoin:round} .cw-area {fill:var(--light);opacity:.13}
+[data-high=true]>.cw-line .cw-stroke {stroke:var(--warn)}
+.cw[data-size=large] .cw-hero {flex:0 0 116px;margin-bottom:8px} .cw[data-size=large] .cw-items {gap:4px} .cw[data-size=large][data-count="0"] .cw-hero {flex:1;margin:0} .cw[data-size=large] .cw-items {align-content:space-evenly}
+@media (prefers-reduced-motion:reduce) {.cw * {transition:none!important}}
+.cw[data-size=large][data-count="3"] .cw-items {grid-template-columns:repeat(3,minmax(0,1fr))} .cw[data-size=large]:is([data-count="2"],[data-count="1"]) .cw-items {grid-template-columns:repeat(2,minmax(0,1fr))}
+.cw[data-size=large]:is([data-count="1"],[data-count="2"],[data-count="3"],[data-count="4"]) .cw-hero {flex-basis:172px}
+.cw[data-size=wide] .cw-items {grid-template-columns:repeat(auto-fit,minmax(66px,1fr))}
+.cw[data-size=tall] .cw-hero {flex:1 1 0;margin-bottom:10px} .cw[data-size=tall] .cw-items {flex:0 0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px}
+.cw[data-size=tall] .cw-ring {width:42px} .cw[data-size=tall] .cw-icon {width:17px;height:17px} .cw[data-size=tall] .cw-item b {margin-top:4px;font-size:12.5px} .cw[data-size=tall] .cw-item small {font-size:10px}
+.cw:is([data-size=small],[data-size=tall]) .cw-hero[data-cw=network] b {font-size:28px;margin-top:10px}

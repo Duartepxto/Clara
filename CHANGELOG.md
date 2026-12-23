@@ -2,7 +2,19 @@
 
 Português · [English](CHANGELOG.en.md)
 
-## 0.27.0 (em desenvolvimento)
+## 0.28.0
+
+- **Widget no ambiente de trabalho**: vidro líquido, claro ou escuro, cinco formas e nove leituras à escolha. Fica atrás das janelas.
+- **Limpeza** por categoria, com regras próprias para cada navegador, app e ferramenta de programação. A limpeza do próprio Windows pede administrador só para isso.
+- **Disco** junta o mapa, os ficheiros maiores, os repetidos e os volumes. A análise passou a ler o disco inteiro.
+- **Apps** desinstala e procura o que ficou para trás, e atualiza pelo WinGet.
+- **Visão geral** mostra o que está bem e o que pede atenção, com o botão certo ao lado.
+- **Recursos** atualiza a cada segundo, com menos peso no PC, e pode fechar uma app que esteja a consumir demais.
+- **Junto ao relógio**: a Clara continua no tabuleiro, faz uma verificação semanal e avisa. Pode abrir com o Windows, se quiseres.
+- **Atualizações da Clara**: avisa quando há versão nova, confirma o SHA-256 e instala.
+- **Menu mais curto** e uma página **Ferramentas** com arranque, perfis, drivers, estabilidade e investigação.
+
+## 0.27.0
 
 - A interface passa a usar a marca: Cobalto como cor principal, fundos Papel e Noite, títulos em Manrope e texto em Inter (antes a app caía na letra do sistema), e o gradiente Arco no atalho «O PC está lento?».
 - Nova identidade de marca: símbolo «arco e luz», paleta, tipografia, voz e livro de marca em `brand/`. O ícone da app passa a usar o mesmo símbolo da interface. README refeito com capturas da app real e download direto.

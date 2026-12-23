@@ -44,7 +44,7 @@ function validateProfile(input){
 
 export function createAppCatalog(api){
  const {icon,esc}=api;
- const tabs={installed:'Instaladas',saved:'Guardadas',review:'Rever espaço'};
+ const tabs={installed:'Instaladas',saved:'Guardadas',review:'Rever espaço'};let asked=false,removal=null,watching=null;const leftovers=new Set();
  let tab='installed',inventory=null,folders=null,availablePackages=null,selected=null;
  let query='',usageFilter='all',sortMode='name',usageStatus=null,busy='',issue='',status='',storageIssue='';
  let profile={format:'clara-apps',version:1,apps:[],packages:[]};
@@ -124,8 +124,20 @@ export function createAppCatalog(api){
   return `<div class="catalog-detail-head">${avatar(app.name)}<div><h2>${esc(app.name)}</h2><small>${esc(app.publisher||'Editor não indicado')}</small></div></div><dl><div><dt>Versão</dt><dd>${esc(app.version||'Não indicada')}</dd></div><div><dt>Editor</dt><dd>${esc(app.publisher||'Não indicado')}</dd></div><div><dt>Tamanho indicado pelo instalador</dt><dd>${app.estimatedBytes?esc(formatSize(app.estimatedBytes)):'Não indicado'}</dd></div><div><dt>Utilização observada</dt><dd>${esc(usage)}</dd></div></dl>
   ${localPath(app.location)?`<p class="path">${esc(app.location)}</p>${action('scan','Medir a pasta')}`:''}
   ${action('keep',saved?'Retirar das guardadas':'Guardar na minha lista',`aria-pressed="${saved}"`)}
-  ${action('windows','Abrir aplicações instaladas no Windows')}`;
+  ${window.claraDesktop&&app.id?`<button type="button" class="btn btn-secondary catalog-remove" data-catalog="uninstall" ${removal?.phase==='running'?'disabled':''}>${icon('trash')}Desinstalar</button>`:action('windows','Abrir no Windows')}`;
  }
+ // The app's own uninstaller does the work; Clara waits and then shows what stayed.
+ function removalPanel(){
+  const r=removal;if(!r)return '';
+  if(r.phase==='running')return `<section class="desk-removal" role="status"><span class="desk-comet" aria-hidden="true"></span><div><h2>${r.step==='leftovers'?'A ver o que ficou':'A desinstalar «'+esc(r.name)+'»'}</h2><p>${r.step==='leftovers'?'Procuro pastas com o nome desta app.':'Continua na janela do desinstalador. Eu espero.'}</p></div></section>`;
+  const close=action('removal-close','Fechar');
+  if(r.phase==='error')return `<section class="desk-removal"><div><h2>Não foi possível desinstalar</h2><p>${esc(r.error||'')}</p>${close}</div></section>`;
+  if(!r.removed)return `<section class="desk-removal"><div><h2>«${esc(r.name)}» continua instalada</h2><p>O desinstalador foi fechado antes do fim, ou continua aberto noutra janela. Quando acabar, atualiza a lista.</p>${close}</div></section>`;
+  const items=r.leftovers?.items||[],chosen=items.filter(i=>leftovers.has(i.id));
+  return `<section class="desk-removal done"><div><h2>«${esc(r.name)}» já saiu</h2>${items.length?`<p>Ficaram estas pastas. Podem ter definições tuas: escolhe só o que não queres guardar.</p><ul>${items.map(i=>`<li><label><input type="checkbox" data-leftover="${i.id}" ${leftovers.has(i.id)?'checked':''}><span class="desk-check" aria-hidden="true">${icon('check')}</span><span class="desk-row-text"><strong>${esc(i.path.split('\\').pop())}</strong><small>${esc(i.path)}</small></span><b>${esc(formatSize(i.bytes))}</b></label></li>`).join('')}</ul><div class="desk-buttons"><button type="button" class="btn btn-primary" data-catalog="leftovers" ${chosen.length?'':'disabled'}>${icon('trash')}Mover para a Reciclagem</button>${close}</div>`:`<p>Não encontrei pastas com o nome dela.</p>${close}`}</div></section>`;
+ }
+ async function readInventory(){inventory=await api.request('/api/apps',{});selected=null;usageStatus=inventory.usage||null;if(!inventory.usage)observe(inventory)}
+ function watchRemoval(){clearTimeout(watching);watching=setTimeout(async()=>{try{const before=removal?.step;removal=(await api.request('/api/uninstall/status')).job;if(removal?.phase==='running'){if(before!==removal.step)draw();watchRemoval();return}draw();if(removal?.removed)await load('inventory',readInventory)}catch(e){issue=e.message;draw()}},1000)}
  function usageControls(){
   if(!window.claraDesktop)return `<section class="overview-panel catalog-usage"><div><h2>Observação de utilização</h2><p>Disponível na aplicação Windows. A lista de aplicações pode ser consultada nesta preview.</p></div></section>`;
   const value=usageStatus;
@@ -137,9 +149,9 @@ export function createAppCatalog(api){
    <div class="catalog-usage-actions">${action(value?.enabled?'pause-usage':'enable-usage',value?.enabled?'Pausar observação':'Ativar observação',busy||unavailable?'disabled':'')}${value?.reads||value?.unreadable?action('clear-usage','Limpar histórico de utilização',busy?'disabled':''):''}</div></section>`;
  }
  function installed(){
-  if(!inventory)return `<section class="overview-panel catalog-empty-inventory"><span class="optimization-card-icon" aria-hidden="true">${icon('grid')}</span><div><h2>${busy==='inventory'?'A ler aplicações…':'Inventário por consultar'}</h2><p>${busy==='inventory'?'A aguardar a lista do Windows.':'Lê as aplicações instaladas para escolher o que guardar ou rever.'}</p></div></section>`;
+  if(!inventory)return `<section class="desk-wait"><span class="desk-comet" aria-hidden="true"></span><p>${issue?'A lista não chegou. Tenta de novo.':'A perguntar ao Windows que apps tens…'}</p></section>`;
   return `<div class="catalog-toolbar handoff-catalog-toolbar"><label class="overview-search">${icon('search')}<input id="catalog-query" aria-label="Pesquisar aplicações" placeholder="Pesquisar apps" value="${esc(query)}"></label><div class="catalog-chips" role="group" aria-label="Filtrar por utilização">${Object.entries({all:'Todas',review:'Pouco usadas',observed:'Com uso observado',unknown:'Sem dados'}).map(([id,label])=>`<button type="button" data-catalog="usage-filter" data-filter="${id}" aria-pressed="${id===usageFilter}">${label}</button>`).join('')}</div><div class="clara-segments" role="group" aria-label="Ordenar">${[['name','Nome'],['size','Tamanho'],['least','Menos usadas']].map(([id,label])=>`<button type="button" data-catalog="sort" data-sort="${id}" aria-pressed="${id===sortMode}">${label}</button>`).join('')}</div></div>
-  <p class="native-read-note">${inventory.apps.length} aplicações registadas. Para aparecer em Candidatas a rever, uma aplicação tem de ter pelo menos 15 leituras em 7 dias diferentes nos últimos 30 dias e nenhum processo observado nesse período. Leituras pontuais podem falhar utilizações curtas.</p>
+  <p class="native-read-note">${inventory.apps.length} apps. As da Microsoft Store podem não aparecer aqui.</p>
   <div class="catalog-layout"><div class="catalog-entries">${installedRows()}</div><aside class="catalog-detail">${appDetails()}</aside></div>`;
  }
  function installProgress(){
@@ -177,11 +189,11 @@ export function createAppCatalog(api){
   return `<ul class="apps-list">${folders.folders.map((folder,index)=>({folder,index})).filter(({folder})=>searchKey(folder.path).includes(needle)).map(({folder,index})=>`<li><span><strong>${esc(folder.name)}</strong><small>${esc(folder.kind)} · ${esc(folder.path)}</small></span>${action('reveal-folder','Abrir localização',`data-id="${index}"`)}${action('scan-folder','Medir',`data-id="${index}"`)}</li>`).join('')||'<li>Nenhuma pasta corresponde a esta leitura.</li>'}</ul>`;
  }
  function page(){
-  return `<div class="page-heading"><div><h1>As minhas apps</h1><p>Revê o que tens e escolhe o que queres levar para a próxima instalação.</p></div>${tab==='installed'?action('read',busy==='inventory'?'A ler aplicações…':'Ler aplicações instaladas',busy?'disabled':'','primary'):''}</div>
-  ${tab==='installed'?usageControls():''}
-  <nav class="tabs" aria-label="Vistas de aplicações">${Object.entries(tabs).map(([id,label])=>`<button class="tab${id===tab?' active':''}" data-catalog="tab" data-id="${id}" aria-pressed="${id===tab}">${label}</button>`).join('')}</nav>
+  if(!asked&&tab==='installed'){asked=true;queueMicrotask(async()=>{try{removal=(await api.request('/api/uninstall/status')).job;if(removal?.phase==='running')watchRemoval()}catch{}if(!inventory)await load('inventory',readInventory)})}
+  return `<div class="page-heading"><div><h1>Apps</h1><p>Revê o que tens e escolhe o que queres levar para a próxima instalação.</p></div>${tab==='installed'?action('read',busy==='inventory'?'A ler…':'Atualizar lista',busy?'disabled':''):''}</div>
+  ${tab==='installed'?removalPanel():''}
   ${issue?`<p class="local-error" role="alert">${esc(issue)}</p>`:''}${storageIssue?`<p class="local-error" role="alert">${esc(storageIssue)}</p>`:''}${status?`<p class="native-read-note" role="status">${esc(status)}</p>`:''}
-  <section class="apps-workspace">${tab==='installed'?installed():tab==='saved'?saved():review()}</section>`;
+  <section class="apps-workspace">${tab==='installed'?installed()+(inventory?usageControls():''):tab==='saved'?saved():review()}</section>`;
  }
  async function load(kind,task){
   if(busy)return;
@@ -198,6 +210,7 @@ export function createAppCatalog(api){
  });
  document.addEventListener('change',async event=>{
   const field=event.target;
+  if(field.dataset.leftover){if(field.checked)leftovers.add(field.dataset.leftover);else leftovers.delete(field.dataset.leftover);document.querySelector('[data-catalog="leftovers"]').disabled=!leftovers.size;return}
   if(!field.closest('.apps-workspace'))return;
   if(field.hasAttribute('data-save-package')){
    const id=availablePackages?.[Number(field.dataset.savePackage)];
@@ -236,7 +249,10 @@ export function createAppCatalog(api){
   try{
    switch(button.dataset.catalog){
     case 'tab':tab=button.dataset.id;query='';issue='';status='';draw();break;
-    case 'read':await load('inventory',async()=>{inventory=await api.request('/api/apps',{});selected=null;usageStatus=inventory.usage||null;if(!inventory.usage)observe(inventory);});break;
+    case 'read':await load('inventory',readInventory);break;
+    case 'uninstall':{if(!app?.id)return;const v=await api.request('/api/uninstall/start',{id:app.id});if(v.cancelled)return;leftovers.clear();removal=v;draw();document.querySelector('.desk-removal')?.scrollIntoView({block:'center'});watchRemoval();break;}
+    case 'leftovers':{const v=await api.request('/api/uninstall/recycle',{planId:removal.leftovers.planId,ids:[...leftovers]});if(v.cancelled)return;leftovers.clear();removal=v.job;const bad=v.items.filter(i=>i.state!=='recycled').length;status=bad?`${bad} de ${v.items.length} pastas não foram movidas. Podem estar em uso.`:'Pastas movidas para a Reciclagem.';draw();break;}
+    case 'removal-close':removal=null;draw();break;
     case 'enable-usage':case 'pause-usage':
      await load('usage',async()=>{usageStatus=(await api.request('/api/app-usage/configure',{enabled:button.dataset.catalog==='enable-usage'})).usage;});break;
     case 'clear-usage':
@@ -319,5 +335,5 @@ export function createAppCatalog(api){
   try{usageStatus=(await api.request('/api/app-usage/status')).usage;draw();}
   catch{usageStatus={enabled:false,issue:'Não foi possível consultar a observação nesta sessão.'};draw();}
  }
- return {page,updateInstallProgress,syncUsage,selectView(next){if(Object.hasOwn(tabs,next))tab=next;}};
+ return {page,updateInstallProgress,syncUsage,selectView(next){if(Object.hasOwn(tabs,next)&&tab!==next){tab=next;query='';issue='';status=''}}};
 }

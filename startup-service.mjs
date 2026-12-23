@@ -11,7 +11,7 @@ const error=(message,status=400)=>Object.assign(Error(message),{status});
 const label=name=>String(name).replace(/\.lnk$/i,'').replace(/_[0-9A-F]{16,}$/i,'').replace(/AutoLaunch$/,'').replace(/([a-z])([A-Z])/g,'$1 $2').trim()||String(name);
 
 export function windowsStartup({scriptsDir=process.env.CLARA_SCRIPTS_DIR||path.join(process.cwd(),'scripts')}={}){
- const run=args=>new Promise((resolve,reject)=>execFile('powershell.exe',['-NoProfile','-NonInteractive','-File',path.join(scriptsDir,'windows-startup.ps1'),...args],{windowsHide:true,timeout:20000,maxBuffer:2*1024*1024,encoding:'utf8'},(err,stdout)=>{
+ const run=args=>new Promise((resolve,reject)=>execFile('powershell.exe',['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',path.join(scriptsDir,'windows-startup.ps1'),...args],{windowsHide:true,timeout:20000,maxBuffer:2*1024*1024,encoding:'utf8'},(err,stdout)=>{
   if(err)return reject(error('O Windows não permitiu concluir a leitura do arranque.',502));
   try{resolve(JSON.parse(stdout.replace(/^﻿/,'')))}catch{reject(error('Resposta inesperada do Windows.',502))}
  }));

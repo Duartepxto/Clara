@@ -59,7 +59,7 @@ if($Kind -eq 'app-usage'){
 }
 if($Kind -eq 'apps'){
  $keys=@('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*','HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*')
- $apps=@(Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object {$_.DisplayName -and $_.SystemComponent -ne 1} | ForEach-Object {[pscustomobject]@{name=[string]$_.DisplayName;version=[string]$_.DisplayVersion;publisher=[string]$_.Publisher;location=([string]$_.InstallLocation).Trim().Trim([char]34);estimatedBytes=if($_.EstimatedSize -is [ValueType] -and [double]$_.EstimatedSize -gt 0){[double]$_.EstimatedSize*1024}else{$null}}} | Sort-Object name,version -Unique)
+ $apps=@(Get-ItemProperty $keys -ErrorAction SilentlyContinue | Where-Object {$_.DisplayName -and $_.SystemComponent -ne 1} | ForEach-Object {[pscustomobject]@{id=$(if($_.PSPath -match 'HKEY_CURRENT_USER'){'hkcu'}elseif($_.PSPath -match 'WOW6432Node'){'wow'}else{'hklm'})+':'+$_.PSChildName;name=[string]$_.DisplayName;version=[string]$_.DisplayVersion;publisher=[string]$_.Publisher;location=([string]$_.InstallLocation).Trim().Trim([char]34);estimatedBytes=if($_.EstimatedSize -is [ValueType] -and [double]$_.EstimatedSize -gt 0){[double]$_.EstimatedSize*1024}else{$null}}} | Sort-Object name,version -Unique)
  $running=@(Get-SessionPaths)
  @{capturedAt=[DateTime]::UtcNow.ToString('o');source='Windows uninstall registry';apps=$apps;runningPaths=$running;note='Desktop applications registered for this user and machine. Store and portable applications may be absent.'}|ConvertTo-Json -Depth 5 -Compress
  exit

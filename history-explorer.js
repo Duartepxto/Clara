@@ -4,13 +4,14 @@ const profileNames={gaming:'Jogar',studio:'Trabalhar em 3D e vídeo',daily:'Uso 
 const tuningStates={applied:'Aplicada',reverted:'Revertida',unchanged:'Já correspondia',conflict:'Valor diferente',unavailable:'Indisponível',notApplied:'Não aplicada',pending:'Por confirmar',queued:'Na fila'};
 
 export function createHistoryExplorer({icon,esc,records,request,render,getRoute,notify}){
- let filter='all',query='',extra={tuning:null,startup:null,loading:false,error:'',busy:''};
+ let filter='all',query='',extra={tuning:null,startup:null,clean:null,loading:false,error:'',busy:''};
  const date=value=>value?new Date(value).toLocaleString('pt-PT',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'Data não disponível';
  const size=n=>Number.isFinite(n)?(n/1024**3).toLocaleString('pt-PT',{maximumFractionDigits:2})+' GB':'—';
  const desktop=()=>Boolean(window.claraDesktop);
  async function loadExtra(){
   if(extra.loading||!desktop())return;extra.loading=true;extra.error='';
-  const [tuning,startup]=await Promise.allSettled([request('/api/tuning/history'),request('/api/startup-entries/history')]);
+  const [tuning,startup,clean]=await Promise.allSettled([request('/api/tuning/history'),request('/api/startup-entries/history'),request('/api/clean/status')]);
+  extra.clean=clean.status==='fulfilled'?clean.value.history:[];
   extra.tuning=tuning.status==='fulfilled'?tuning.value.history:[];
   extra.startup=startup.status==='fulfilled'?startup.value.history:[];
   if(tuning.status==='rejected'||startup.status==='rejected')extra.error='Parte do histórico de alterações não pôde ser lida.';
@@ -39,7 +40,10 @@ export function createHistoryExplorer({icon,esc,records,request,render,getRoute,
    status:a.state==='applied'?['ok','Concluído']:a.state==='pending'?['ac','Por confirmar']:['er','Não confirmado'],
    undo:a.canUndo?{kind:'startup',id:a.id}:null,body:''
   }));
-  return [...copies,...tuning,...startup].sort((x,y)=>Date.parse(y.at||0)-Date.parse(x.at||0));
+  const mb=n=>n>=1024**3?size(n):Math.round(n/1024**2).toLocaleString('pt-PT')+' MB';
+  const cleaned=(extra.clean||[]).map(c=>({id:'clean:'+c.id,kind:'operation',at:c.at,icon:'clean',title:'Limpeza · '+mb(c.bytes),detail:c.admin?'Ficheiros do Windows, com permissão de administrador':c.files.toLocaleString('pt-PT')+' ficheiros apagados',status:c.items.some(i=>i.state!=='done')?['wn','Com avisos']:['ok','Concluída'],
+   body:`<ul class="history-changes">${c.items.map(i=>`<li><strong>${esc(i.label)}</strong><span>${i.bytes==null?'':mb(i.bytes)}</span><em>${i.state==='open'?'Estava aberta':i.skipped?i.skipped.toLocaleString('pt-PT')+' em uso':'Limpo'}</em></li>`).join('')}</ul>`}));
+  return [...copies,...tuning,...startup,...cleaned].sort((x,y)=>Date.parse(y.at||0)-Date.parse(x.at||0));
  }
  const matches=(e,f)=>f==='all'||f==='operations'&&e.kind==='operation'||f==='changes'&&e.kind==='change'||f==='problems'&&['wn','er'].includes(e.status[0])||f==='undo'&&Boolean(e.undo);
  function list(){
@@ -70,5 +74,5 @@ export function createHistoryExplorer({icon,esc,records,request,render,getRoute,
   }catch(err){notify?.(err.message)}
   finally{extra.busy='';extra.tuning=null;await loadExtra();if(getRoute()==='history')render()}
  });
- return {page,refresh:()=>{extra.tuning=null;extra.startup=null}};
+ return {page,refresh:()=>{extra.tuning=null;extra.startup=null;extra.clean=null}};
 }

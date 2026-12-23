@@ -11,8 +11,8 @@ const steps=[
  ['done','Pronto','checkCircle']
 ];
 
-export function createGuidedCare({icon,esc,request,render,getRoute,notify,acceptReadings,navigate}){
- let current='scan',busy='',error='',first=null,last=null,cleanPlan=null,startup=null;
+export function createGuidedCare({desk,icon,esc,request,render,getRoute,notify,acceptReadings,navigate}){
+ let current='scan',busy='',error='',first=null,last=null,startup=null;
  const done=new Map(); // step -> short result line
  const desktop=()=>Boolean(window.claraDesktop);
  const draw=()=>{if(getRoute()==='care')render()};
@@ -25,8 +25,8 @@ export function createGuidedCare({icon,esc,request,render,getRoute,notify,accept
   const r=snapshot?.report,mem=r?.memory,vol=(r?.volumes||[]).filter(v=>v.totalBytes>0).sort((a,b)=>(a.drive||'').localeCompare(b.drive||''))[0];
   const memory=mem?.totalBytes?Math.round(100*(1-mem.freeBytes/mem.totalBytes)):null;
   const free=vol?Math.round(100*vol.freeBytes/vol.totalBytes):null;
-  const temp=snapshot?.temporary?.available?snapshot.temporary.candidateBytes:null;
-  return {memory,free,drive:vol?.drive||'C:',freeBytes:vol?.freeBytes,temp,startup:snapshot?.startup?.items?.length??null};
+  const temp=snapshot?.cleanable??null;
+  return {memory,free,drive:vol?.drive||'C:',freeBytes:vol?.freeBytes,temp,startup:snapshot?.starting??null};
  }
  function tile(label,value,tone,hint,ico){return `<div class="care-fact" data-tone="${tone}"><span class="care-fact-icon">${icon(ico)}</span><span class="care-fact-label">${esc(label)}</span><strong>${esc(value)}</strong><small>${esc(hint)}</small></div>`}
  function scanFacts(){
@@ -34,8 +34,8 @@ export function createGuidedCare({icon,esc,request,render,getRoute,notify,accept
   return `<div class="care-facts">
    ${tile('Memória',f.memory==null?'—':f.memory+'%',f.memory>=85?'wn':'ok',f.memory>=85?'Muito ocupada':'Normal','memory')}
    ${tile('Espaço livre '+f.drive,f.free==null?'—':f.free+'%',f.free!=null&&f.free<10?'er':f.free!=null&&f.free<20?'wn':'ok',f.free!=null&&f.free<20?'Pouco espaço':'Suficiente','disk')}
-   ${tile('Temporários',f.temp==null?'—':mb(f.temp),f.temp>500*1024**2?'wn':'ok',f.temp>500*1024**2?'Vale a pena limpar':'Pouco a limpar','clean')}
-   ${tile('Abrem com o Windows',f.startup==null?'—':String(f.startup),f.startup>8?'wn':'ok',f.startup>8?'Muitas apps':'Razoável','rocket')}
+   ${tile('Dá para limpar',f.temp==null?'—':mb(f.temp),f.temp>500*1024**2?'wn':'ok',f.temp>500*1024**2?'Vale a pena limpar':'Pouco a limpar','clean')}
+   ${tile('Abrem com o Windows',f.startup==null?'—':String(f.startup),f.startup>6?'wn':'ok',f.startup>6?'Muitas apps':'Razoável','rocket')}
   </div>`;
  }
  function actions(primary,{skip=true,back=true}={}){
@@ -44,16 +44,12 @@ export function createGuidedCare({icon,esc,request,render,getRoute,notify,accept
  const primary=(label,action,ico='arrow',disabled=false)=>`<button type="button" class="btn btn-primary care-primary" data-care="${action}" ${busy||disabled?'disabled':''} ${busy===action?'aria-busy="true"':''}>${icon(ico)}${busy===action?'A trabalhar…':label}</button>`;
 
  function scanStep(){
-  if(!last)return card('search','Vamos ver como está o teu PC','Demora uns segundos. Não altera nada.','',actions(primary('Analisar o PC','scan','search'),{skip:false}));
+  if(!last)return card('search','Vamos ver como está o teu PC','Demora perto de meio minuto. Não altera nada.','',actions(primary('Analisar o PC','scan','search'),{skip:false}));
   return card('search','Isto é o que encontrámos','Agora vamos tratar do que pode ser melhorado, um passo de cada vez.',scanFacts(),actions(primary('Continuar','next','arrow'),{skip:false}));
  }
  function cleanStep(){
-  const temp=facts(last).temp;
-  if(!desktop())return card('clean','Limpar ficheiros temporários',temp?`Tens cerca de ${mb(temp)} em ficheiros temporários antigos.`:'Ficheiros que as apps deixam para trás.','',actions(primary('Abrir a limpeza do Windows','windows-clean','clean')+`<button type="button" class="btn btn-secondary" data-care="mark-next" data-note="Limpeza do Windows aberta">Já limpei</button>`,{skip:true}));
-  if(!cleanPlan)return card('clean','Limpar ficheiros temporários',temp?`Encontrámos cerca de ${mb(temp)} que já não são usados há mais de uma semana.`:'Ficheiros que as apps deixam para trás.','<p class="care-note">Vão para a Reciclagem: se precisares, podes recuperá-los.</p>',actions(primary('Procurar ficheiros','clean-review','search')));
-  const total=cleanPlan.items.reduce((s,f)=>s+f.bytes,0);
-  if(!cleanPlan.items.length)return card('clean','Nada para limpar','Não há temporários antigos para mover agora.','',actions(primary('Continuar','next')));
-  return card('clean',`${cleanPlan.items.length} ficheiros · ${mb(total)}`,'Todos têm mais de uma semana sem uso. O Windows vai pedir confirmação.',`<details class="care-details"><summary>Ver a lista</summary><ul>${cleanPlan.items.slice(0,60).map(f=>`<li><span>${esc(f.name)}</span><span>${mb(f.bytes)}</span></li>`).join('')}</ul></details>`,actions(primary('Mover para a Reciclagem','clean-run','clean')));
+  const result=desk.cleanResult();
+  return desk.cleanBody()+(desk.cleanBusy()?'':actions(result?primary('Continuar','next'):'',{skip:!result}));
  }
  function startupStep(){
   if(!startup)return card('rocket','Escolher o que abre com o Windows','Menos apps a abrir sozinhas = o PC fica pronto mais depressa.','',actions(primary('Ver as apps','startup-load','rocket')));
@@ -96,21 +92,13 @@ export function createGuidedCare({icon,esc,request,render,getRoute,notify,accept
   if(a==='next'){if(current==='scan')done.set('scan','PC analisado');if(current==='space')done.set('space','Espaço revisto');next();return}
   if(a==='skip'){next();return}
   if(a==='mark-next'){done.set(current,t.dataset.note||'Feito');next();return}
-  if(a==='restart-flow'){done.clear();first=null;last=null;cleanPlan=null;startup=null;go('scan');return}
+  if(a==='restart-flow'){done.clear();first=null;last=null;startup=null;go('scan');return}
   if(busy)return;
-  if(a==='scan'||a==='rescan')await work(a,async()=>{const result=await request('/api/maintenance',{});acceptReadings?.(result);last=result;if(!first)first=result;if(a==='scan')done.set('scan','PC analisado')});
-  if(a==='windows-clean')await work(a,async()=>{await request('/api/windows-settings',{page:'storage'});notify?.('A limpeza do Windows foi aberta. Volta aqui quando terminares.')});
-  if(a==='clean-review')await work(a,async()=>{cleanPlan=await request('/api/temporary/review',{})});
-  if(a==='clean-run')await work(a,async()=>{
-   const result=await request('/api/temporary/recycle',{planId:cleanPlan.id,ids:cleanPlan.items.map(f=>f.id)});
-   if(result.cancelled)return;
-   const moved=result.items.filter(f=>f.state==='recycled');
-   done.set('clean',`${moved.length} ficheiros · ${mb(moved.reduce((s,f)=>s+f.bytes,0))} na Reciclagem`);
-   notify?.('Temporários enviados para a Reciclagem.');cleanPlan=null;current='startup';
-  });
+  if(a==='scan'||a==='rescan')await work(a,async()=>{const [result,cleanable,entries]=await Promise.all([request('/api/maintenance',{}),desk.measure().catch(()=>null),request('/api/startup-entries',{}).catch(()=>null)]);result.cleanable=cleanable;result.starting=entries?entries.items.filter(i=>i.enabled).length:null;if(entries)startup=entries.items;acceptReadings?.(result);last=result;if(!first)first=result;if(a==='scan')done.set('scan','PC analisado')});
   if(a==='startup-load')await work(a,async()=>{startup=(await request('/api/startup-entries',{})).items});
   if(a==='startup-toggle'){const item=startup?.find(i=>i.id===t.dataset.id);if(!item)return;await work(a,async()=>{const result=await request('/api/startup-entries/set',{id:item.id,enabled:!item.enabled});if(result.items)startup=result.items;if(result.action)done.set('startup','Arranque ajustado')})}
   if(a==='startup-done'){if(!done.has('startup'))done.set('startup',`${(startup||[]).filter(i=>i.enabled).length} apps continuam a abrir`);next()}
  });
+ window.addEventListener('clara:cleaned',e=>done.set('clean',desk.format(e.detail.bytes)+' libertados'));
  return {page,open:()=>{if(getRoute()!=='care')navigate?.('care')}};
 }

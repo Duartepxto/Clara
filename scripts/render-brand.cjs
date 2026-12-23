@@ -42,15 +42,18 @@ async function screens(){
  const {win,cdp}=await open(base+'#overview',1440,900);
  const go=async(route,ms=5000)=>{await win.webContents.executeJavaScript(`location.hash=${JSON.stringify(route)}`);await wait(ms)};
  const full={x:0,y:0,width:1440,height:900};
+ const js=code=>win.webContents.executeJavaScript(code);
+ const save=name=>shot(cdp,path.join(root,'docs/media',name+'.png'),full);
  await wait(3000);
- await go('#care',1500);
- await win.webContents.executeJavaScript(`document.querySelector('[data-care="scan"]')?.click()`);
- await wait(15000);
- await shot(cdp,path.join(root,'docs/media/otimizar-tudo.png'),full);
- await go('#resources',6000);await shot(cdp,path.join(root,'docs/media/recursos.png'),full);
- await go('#history',3000);await shot(cdp,path.join(root,'docs/media/historico.png'),full);
+ await go('#care',1500);await js(`document.querySelector('[data-care="scan"]')?.click()`);await wait(15000);
+ await js(`[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Continuar'))?.click()`);await wait(4000);await save('otimizar-tudo');
+ await go('#cleanup',1500);await save('ferramentas');
+ // O mapa usa uma pasta do Windows, para não mostrar pastas pessoais.
+ await go('#storage',2500);await js(`[...document.querySelectorAll('button')].find(b=>b.textContent.includes('Escolher uma pasta'))?.click()`);await wait(600);
+ await js(`(()=>{const f=document.querySelector('#local-scan-form');f.source.value=(${JSON.stringify(process.env.SystemRoot||'C:\\Windows')});f.requestSubmit()})()`);await wait(16000);await save('disco');
+ await go('#resources',12000);await save('recursos');
  // A Visão geral fica para o fim, quando o Windows já respondeu às leituras.
- await go('#overview',8000);await shot(cdp,path.join(root,'docs/media/visao-geral.png'),full);
+ await go('#overview',9000);await save('visao-geral');
  win.destroy();
 }
 
