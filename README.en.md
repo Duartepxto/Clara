@@ -14,11 +14,11 @@ Clara reads what Windows already knows, explains it in a few words and changes n
 [![CI](https://img.shields.io/github/actions/workflow/status/Duartepxto/Clara/ci.yml?branch=main&label=CI&labelColor=0f1220)](../../actions/workflows/ci.yml)
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-7fd0ff?labelColor=0f1220)
 
-<img src="docs/media/visao-geral.png" alt="Clara overview: CPU, memory, GPU, disks, network, live processes and the “Is your PC slow?” shortcut" width="860">
+<img src="docs/media/visao-geral.png" alt="Clara overview: what needs attention, and CPU, memory, GPU, disks and network live" width="860">
 
-<sub>This is the real app reading this PC. The interface is in European Portuguese. Screenshots are taken by a script (<code>scripts/render-brand.cjs</code>).</sub>
+<sub>This is the real app reading this PC. The interface is in European Portuguese.</sub>
 
-**[Download for Windows](../../releases/latest/download/Clara-Instalar.exe)** · [Portable](../../releases/latest/download/Clara-Portatil.exe) · [What's new](CHANGELOG.en.md) · [Brand](brand/) · [Run from source](#run-from-source)
+**[Download for Windows](../../releases/latest/download/Clara-Instalar.exe)** · [Portable](../../releases/latest/download/Clara-Portatil.exe) · [What's inside](#whats-inside) · [What's new](CHANGELOG.en.md) · [Brand](brand/) · [Run from source](#run-from-source)
 
 [Português](README.md) · English
 
@@ -26,35 +26,80 @@ Clara reads what Windows already knows, explains it in a few words and changes n
 
 ---
 
-## What it is
+## What's inside
+
+| Page | What it's for |
+| --- | --- |
+| **Visão geral** (Overview) | What's fine, what needs attention and the PC live |
+| **Otimizar tudo** (Optimise everything) | Four steps, from diagnosis to cleanup |
+| **Limpeza** (Cleanup) | Caches, temporary files and Windows leftovers, with the size of each |
+| **Disco** (Disk) | Folder map, largest files, duplicates and volumes |
+| **Apps** | Installed, updates, uninstall and saved lists |
+| **Recursos** (Resources) | CPU, memory, GPU, disks, network and top consumers |
+| **Ferramentas** (Tools) | Startup, profiles, drivers, stability and troubleshooting |
+| **Histórico** (History) | Everything Clara changed, with **Revert** where possible |
 
 ### Slow PC? Four steps.
 
-**Otimizar tudo** (Optimise everything) walks you through it: analyse, clean temporary files, choose what starts with Windows and review disk space. One step at a time, in plain words, with a summary at the end. You can skip any step.
+**Otimizar tudo** walks you through it: analyse, clean, choose what starts with Windows and review disk space. One step at a time, with a summary at the end. You can skip any step.
 
-<p align="center"><img src="docs/media/otimizar-tudo.png" alt="Optimise everything: analysis results for memory, free space, temporary files and startup apps" width="760"></p>
+<p align="center"><img src="docs/media/otimizar-tudo.png" alt="Optimise everything: the cleaning step, with the space found by category" width="760"></p>
+
+### A desktop widget
+
+It sits behind your windows, attached to the desktop. You pick the style, the shape and what it shows.
+
+- **Style:** liquid glass, light or dark. The glass blurs your wallpaper and bends it at the edges.
+- **Shape:** square, rectangle, extra wide, vertical or large square.
+- **Content:** CPU, memory, disk, GPU, network, battery, time, uptime and space to clean.
+
+<p align="center"><img src="docs/media/widget.png" alt="Widget settings: liquid glass style, five shapes and what to show" width="760"></p>
+
+Turn it on in **Definições → Widget**. Drag to move it, right-click to change it.
+
+### What's filling the disk
+
+On the map, each block's size is the space a folder takes. Next to it are your largest and duplicate files. Clara always keeps at least one copy, and what you pick goes to the Recycle Bin.
+
+<p align="center"><img src="docs/media/disco.png" alt="Disk: a block map showing the space of each folder" width="760"></p>
 
 ### What's weighing it down, live
 
-CPU, memory, GPU, disks and network, with a chart, per-core usage and the top consumers. If something feels slow, **Diagnose slowness** matches the symptom against Windows events.
+Charts updated every second, per-core usage and the top consumers. If something feels slow, **Diagnosticar lentidão** matches the symptom against Windows events.
 
 <p align="center"><img src="docs/media/recursos.png" alt="Resources: CPU chart, per-core usage and the processes using the most" width="760"></p>
 
-### Nothing changes without you
+### Apps, start to finish
 
-- **Startup:** turn off what you don't need at boot. It uses the same mechanism as Task Manager, uninstalls nothing and can be reverted from History.
-- **Cleanup:** old temporary files go to the Recycle Bin, never straight to deletion.
-- **Profiles:** gaming, work or battery. You see every power plan change before applying it and can revert it.
-- **History:** backups, profiles and startup changes in one list, with **Revert**.
+- **Update:** lists apps with a newer version in WinGet and updates the ones you pick.
+- **Uninstall:** opens the app's own uninstaller, then looks for folders left behind. You decide whether they go to the Recycle Bin.
+- **Reinstalling Windows:** save your app list and reinstall it in bulk.
+
+### Tools for the details
+
+<p align="center"><img src="docs/media/ferramentas.png" alt="Tools: startup, profiles, troubleshooting, drivers and more" width="760"></p>
+
+- **Startup:** turn off what you don't need at boot. It's the same switch Task Manager uses, and History can revert it.
+- **Profiles:** gaming, work or battery. You see every change before applying it.
+- **Drivers:** installed versions, devices with errors and Windows Update offers.
+- **Startup and stability:** how long the PC takes to start and what failed.
 
 ### And more
 
-- **Storage:** a map where each block's size is the space a folder takes.
-- **My apps:** what you have installed, by size, with rarely used apps flagged.
-- **Drivers:** versions, history and Windows Update offers, with a baseline to compare later.
-- **Reinstalling Windows:** save your app list and reinstall it in bulk through WinGet.
+- **Next to the clock:** closing the window keeps Clara in the tray. Once a week she measures what can be cleaned and lets you know. She never deletes on her own.
+- **Updates itself:** tells you about new versions and checks the installer's SHA-256 before opening it.
 - **Assistant:** gathers the evidence into a request for Codex.
-- **Private by default:** data stays on the PC and usage observation is off.
+- **Light and dark themes.**
+
+## What Clara never does on her own
+
+| Action | What happens |
+| --- | --- |
+| Cleaning caches and temporary files | Deleted for good, only after you confirm in a Windows dialog. Apps recreate what they need |
+| Personal files and app leftovers | Go to the Recycle Bin |
+| Cleaning Windows itself | Asks for administrator permission for that cleanup only |
+| Startup and profiles | Kept in History and can be reverted |
+| Your data | Stays on the PC. Usage observation is off by default |
 
 ## Install
 
@@ -79,7 +124,7 @@ npm start
 | Command | Result |
 | --- | --- |
 | `npm run check` | JavaScript syntax check. |
-| `npm run test:maintenance` | Tests for the maintenance and startup modules. |
+| `npm run test:maintenance` | Tests for cleanup, disk, apps, widget, updates, backups and startup. |
 | `npm run preview` | Preview at `http://127.0.0.1:4173`. |
 | `npm run dist:win -- --publish never` | `Clara-Instalar.exe` and `Clara-Portatil.exe` in `release/craft-fey/`. |
 | `npx electron scripts/render-brand.cjs` | Exports the logo, brand pieces and brand book pages. With `--screens` and the preview running, it retakes this README's screenshots. |

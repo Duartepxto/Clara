@@ -9,10 +9,10 @@ const cpuTimes=()=>os.cpus().reduce((v,c)=>({idle:v.idle+c.times.idle,total:v.to
 function startReader(){
  if(worker||process.platform!=='win32')return;
  workerError='';windowsSample=null;
- const child=spawn('powershell.exe',['-NoProfile','-NonInteractive','-File',path.join(process.env.CLARA_SCRIPTS_DIR||path.join(process.cwd(),'scripts'),'windows-monitor.ps1'),'-ParentId',String(process.pid)],{windowsHide:true,stdio:['ignore','pipe','pipe']});
+ const child=spawn('powershell.exe',['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',path.join(process.env.CLARA_SCRIPTS_DIR||path.join(process.cwd(),'scripts'),'windows-monitor.ps1'),'-ParentId',String(process.pid)],{windowsHide:true,stdio:['ignore','pipe','pipe']});
  worker=child;let buffer='';
  child.stdout.setEncoding('utf8');
- child.stdout.on('data',chunk=>{buffer+=chunk;if(buffer.length>4*1024*1024){buffer='';workerError='Resposta do Windows demasiado grande.';child.kill();return}let end;while((end=buffer.indexOf('\n'))>=0){const line=buffer.slice(0,end).replace(/^\uFEFF/,'').trim();buffer=buffer.slice(end+1);if(!line)continue;try{const value=JSON.parse(line);if(value&&typeof value.capturedAt==='string')windowsSample=value}catch{workerError='Não foi possível interpretar os contadores do Windows.'}}});
+ child.stdout.on('data',chunk=>{buffer+=chunk;if(buffer.length>4*1024*1024){buffer='';workerError='Resposta do Windows demasiado grande.';child.kill();return}let end;while((end=buffer.indexOf('\n'))>=0){const line=buffer.slice(0,end).replace(/^\uFEFF/,'').trim();buffer=buffer.slice(end+1);if(!line)continue;try{const value=JSON.parse(line);if(value&&typeof value.capturedAt==='string')windowsSample={...value,processes:value.processes||windowsSample?.processes||[],processCount:value.processCount??windowsSample?.processCount}}catch{workerError='Não foi possível interpretar os contadores do Windows.'}}});
  child.stderr.on('data',()=>{workerError='Alguns contadores do Windows não estão disponíveis.'});
  const clear=()=>{if(worker===child)worker=null};
  child.once('error',()=>{workerError='Não foi possível iniciar a monitorização do Windows.';clear()});child.once('exit',clear);
@@ -23,7 +23,7 @@ process.once('exit',stopTelemetry);
 export function telemetrySnapshot(){
  if(process.platform!=='win32')throw Error('A monitorização local requer Windows.');
  lastDemand=Date.now();startReader();
- if(cached&&Date.now()-clock<900)return cached;
+ if(cached&&Date.now()-clock<700)return cached;
  const cpus=os.cpus(),current={...cpuTimes(),cores:cpus.map(c=>({idle:c.times.idle,total:Object.values(c.times).reduce((a,b)=>a+b,0)}))},delta=previous?current.total-previous.total:0;
  const cpuPercent=delta>0?Math.max(0,Math.min(100,100*(1-(current.idle-previous.idle)/delta))):null;
  const cores=previous?.cores?.length===current.cores.length?current.cores.map((c,i)=>{const d=c.total-previous.cores[i].total;return d>0?Math.max(0,Math.min(100,100*(1-(c.idle-previous.cores[i].idle)/d))):null}):[];previous=current;

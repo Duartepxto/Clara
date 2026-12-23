@@ -2,22 +2,37 @@
 
 ## Âmbito
 
-Aplicação desktop Windows Electron 0.9 com pré-visualização por loopback. Não é uma aplicação móvel. A interface usa uma janela com largura mínima de conteúdo de 940 px (janela de 960 px com espaço para a barra de scroll); tamanhos reduzidos de janela e escala do Windows pertencem ao trabalho desktop. Distribuição x64 portátil e NSIS, com ícone ICO próprio; runtime incluído, sem assinatura digital nesta entrega.
+Aplicação desktop Windows Electron com pré-visualização por loopback. Não é uma aplicação móvel. A interface usa uma janela com largura mínima de conteúdo de 940 px (janela de 960 px com espaço para a barra de scroll); tamanhos reduzidos de janela e escala do Windows pertencem ao trabalho desktop. Distribuição x64 portátil e NSIS, com ícone ICO próprio; runtime incluído, sem assinatura digital nesta entrega.
 
 ## Navegação
 
-`workspace-model.js` define as seis áreas principais e os respetivos separadores. As rotas anteriores foram mantidas para preservar os links:
+`workspace-model.js` define o menu, as rotas de cada área e os separadores. As rotas antigas continuam a funcionar:
 
-| Área | Rota | Vistas |
+| Área | Rotas | Vistas |
 | --- | --- | --- |
-| PC | overview | Resumo, Recursos, Arranque |
-| Espaço | storage | Órbita, Mapa, Volumes |
-| Biblioteca | projects | Todas as pastas, Por copiar |
-| Proteção | backups | Criar cópia, Preparar reinstalação, Histórico |
-| Aplicações | apps | Inventário e exportação |
-| Diagnóstico | diagnostics | Leituras, Investigar, Comparar |
+| Visão geral | overview | Estado, métricas, processos |
+| Otimizar tudo | care | Percurso guiado |
+| Limpeza | clean | Categorias, limpeza com administrador |
+| Disco | storage, files | Mapa, Os maiores, Repetidos, Volumes |
+| Apps | apps, updates | Instaladas, Atualizações, Guardadas, Pastas soltas |
+| Recursos | resources | CPU, memória, GPU, discos, rede |
+| Ferramentas | cleanup, diagnostics | Arranque, perfis, drivers, estabilidade, investigação |
 
-Histórico, Definições, Assistente e Controlo rápido são acessos globais. A demonstração mantém dados e percursos separados dos locais.
+Histórico, Definições, Assistente e Ações rápidas são acessos globais.
+
+## Serviços de cuidado (0.28)
+
+Cada serviço segue o mesmo ciclo: rever, confirmar numa janela nativa, aplicar e registar. As pastas e os comandos são fixos no código; um pedido da interface só escolhe identificadores.
+
+- `clean-engine.mjs` e `admin-clean.mjs`: limpeza do utilizador e limpeza elevada, com um processo separado só para esta.
+- `personal-files.mjs`, `hash-worker.mjs`: ficheiros maiores e repetidos, sempre para a Reciclagem.
+- `disk.mjs`, `disk-reader.mjs`: leitura do disco inteiro.
+- `windows-care.mjs`: estado do PC, atualizações WinGet e fecho de apps.
+- `uninstall-service.mjs`: desinstalador da própria app e procura de restos.
+- `companion.mjs`, `electron/companion-window.cjs`: definições, tabuleiro, verificação semanal e janela do widget. `widget-view.js` desenha o widget e a pré-visualização; `scripts/windows-widget.ps1` prende a janela ao ambiente de trabalho.
+- `updater.mjs`: última release do GitHub, tamanho e SHA-256 confirmados antes de abrir o instalador.
+
+As secções seguintes descrevem a base 0.9 e continuam como registo histórico.
 
 ## Responsabilidades dos módulos
 

@@ -14,11 +14,11 @@ A Clara lê o que o Windows já sabe, explica em poucas palavras e não muda nad
 [![CI](https://img.shields.io/github/actions/workflow/status/Duartepxto/Clara/ci.yml?branch=main&label=CI&labelColor=0f1220)](../../actions/workflows/ci.yml)
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-7fd0ff?labelColor=0f1220)
 
-<img src="docs/media/visao-geral.png" alt="Visão geral da Clara: CPU, memória, GPU, discos, rede, processos em direto e o atalho «O PC está lento?»" width="860">
+<img src="docs/media/visao-geral.png" alt="Visão geral da Clara: o que pede atenção e CPU, memória, GPU, discos e rede em direto" width="860">
 
-<sub>Tudo isto é a app real, a ler este PC. As capturas são feitas por um script (<code>scripts/render-brand.cjs</code>).</sub>
+<sub>Tudo isto é a app real, a ler este PC. Só a interface em português, por agora.</sub>
 
-**[Descarregar para Windows](../../releases/latest/download/Clara-Instalar.exe)** · [Versão portátil](../../releases/latest/download/Clara-Portatil.exe) · [Novidades](CHANGELOG.md) · [Marca](brand/) · [Correr a partir do código](#correr-a-partir-do-código)
+**[Descarregar para Windows](../../releases/latest/download/Clara-Instalar.exe)** · [Versão portátil](../../releases/latest/download/Clara-Portatil.exe) · [O que tem](#o-que-tem) · [Novidades](CHANGELOG.md) · [Marca](brand/) · [Correr a partir do código](#correr-a-partir-do-código)
 
 Português · [English](README.en.md)
 
@@ -26,35 +26,80 @@ Português · [English](README.en.md)
 
 ---
 
-## O que é
+## O que tem
+
+| Página | Para que serve |
+| --- | --- |
+| **Visão geral** | O que está bem, o que pede atenção e o PC em direto |
+| **Otimizar tudo** | Quatro passos, do diagnóstico à limpeza |
+| **Limpeza** | Caches, temporários e restos do Windows, com o espaço de cada um |
+| **Disco** | Mapa das pastas, ficheiros maiores, repetidos e volumes |
+| **Apps** | Instaladas, atualizações, desinstalar e listas guardadas |
+| **Recursos** | CPU, memória, GPU, discos, rede e quem mais consome |
+| **Ferramentas** | Arranque, perfis, drivers, estabilidade e investigação de problemas |
+| **Histórico** | Tudo o que a Clara mudou, com **Reverter** onde é possível |
 
 ### O PC está lento? Quatro passos.
 
-**Otimizar tudo** leva-te pela mão: analisar, limpar temporários, escolher o que abre com o Windows e rever o espaço. Um passo de cada vez, com o que encontrou em linguagem simples e um resumo no fim. Podes saltar qualquer passo.
+**Otimizar tudo** leva-te pela mão: analisar, limpar, escolher o que abre com o Windows e rever o espaço. Um passo de cada vez, com um resumo no fim. Podes saltar qualquer passo.
 
-<p align="center"><img src="docs/media/otimizar-tudo.png" alt="Otimizar tudo: o resultado da análise com memória, espaço livre, temporários e apps que abrem com o Windows" width="760"></p>
+<p align="center"><img src="docs/media/otimizar-tudo.png" alt="Otimizar tudo: o passo Limpar, com o espaço encontrado por categoria" width="760"></p>
+
+### Um widget no ambiente de trabalho
+
+Fica atrás das janelas, colado ao ambiente de trabalho. Escolhes o estilo, a forma e o que mostra.
+
+- **Estilo:** vidro líquido, claro ou escuro. O vidro desfoca e dobra o teu papel de parede nas margens.
+- **Forma:** quadrado, retângulo, extra largo, vertical ou quadrado grande.
+- **Conteúdo:** CPU, memória, disco, GPU, rede, bateria, hora, tempo ligado e espaço para limpar.
+
+<p align="center"><img src="docs/media/widget.png" alt="Definições do widget: estilo vidro líquido, cinco formas e o que mostrar" width="760"></p>
+
+Liga-se em **Definições → Widget**. Arrasta para mover e usa o botão direito para mudar.
+
+### O que ocupa o disco
+
+No mapa, o tamanho de cada bloco é o espaço de uma pasta. Ao lado tens os ficheiros maiores e os repetidos. A Clara deixa sempre pelo menos uma cópia, e o que escolheres vai para a Reciclagem.
+
+<p align="center"><img src="docs/media/disco.png" alt="Disco: mapa de blocos com o espaço de cada pasta" width="760"></p>
 
 ### O que está a pesar, em direto
 
-CPU, memória, GPU, discos e rede, com gráfico, utilização por núcleo e quem mais consome. Se alguma coisa estiver lenta, **Diagnosticar lentidão** cruza o sintoma com os eventos do Windows.
+Gráficos atualizados a cada segundo, utilização por núcleo e quem mais consome. Se alguma coisa estiver lenta, **Diagnosticar lentidão** cruza o sintoma com os eventos do Windows.
 
 <p align="center"><img src="docs/media/recursos.png" alt="Recursos: gráfico de CPU, utilização por núcleo e os processos que mais consomem" width="760"></p>
 
-### Nada muda sem ti
+### Apps, do princípio ao fim
 
-- **Arranque:** desliga o que não precisas logo ao ligar o PC. É o mesmo mecanismo do Gestor de Tarefas: não desinstala nada e reverte-se no Histórico.
-- **Limpeza:** os temporários antigos vão para a Reciclagem, nunca são apagados de vez.
-- **Perfis:** jogar, trabalhar ou poupar bateria. Vês cada alteração ao plano de energia antes de a aplicar e podes revertê-la.
-- **Histórico:** cópias, perfis e alterações de arranque numa só lista, com **Reverter**.
+- **Atualizar:** mostra as apps com versão nova no WinGet e atualiza as que escolheres.
+- **Desinstalar:** abre o desinstalador da própria app e depois procura as pastas que ficaram para trás. Tu decides se vão para a Reciclagem.
+- **Reinstalar o Windows:** guarda a lista das tuas apps e reinstala-as em lote.
+
+### Ferramentas para ir ao detalhe
+
+<p align="center"><img src="docs/media/ferramentas.png" alt="Ferramentas: arranque, perfis, investigar um problema, drivers e mais" width="760"></p>
+
+- **Arranque:** desliga o que não precisas ao ligar o PC. É o mesmo interruptor do Gestor de Tarefas e reverte-se no Histórico.
+- **Perfis:** jogar, trabalhar ou poupar bateria. Vês cada alteração antes de a aplicar.
+- **Drivers:** versões instaladas, dispositivos com erro e ofertas do Windows Update.
+- **Arranque e estabilidade:** quanto demora a ligar e o que falhou.
 
 ### E mais
 
-- **Armazenamento:** um mapa em que o tamanho de cada bloco é o espaço ocupado por uma pasta.
-- **As minhas apps:** o que tens instalado, por tamanho, com as pouco usadas assinaladas.
-- **Drivers:** versões, histórico e ofertas do Windows Update, com uma referência para comparar depois.
-- **Reinstalar o Windows:** guarda a lista das tuas apps e reinstala-as em lote pelo WinGet.
+- **Junto ao relógio:** fechar a janela deixa a Clara no tabuleiro. Uma vez por semana mede o que há para limpar e avisa. Nunca apaga sozinha.
+- **Atualiza-se:** avisa quando há versão nova e confirma o SHA-256 do instalador antes de o abrir.
 - **Assistente:** junta a evidência num pedido para o Codex.
-- **Privada por omissão:** os dados ficam no PC e a observação de utilização vem desligada.
+- **Tema claro e escuro.**
+
+## O que a Clara nunca faz sozinha
+
+| Ação | O que acontece |
+| --- | --- |
+| Limpar caches e temporários | Apaga de vez, só depois de confirmares numa janela do Windows. As apps voltam a criar o que precisam |
+| Ficheiros pessoais e restos de apps | Vão para a Reciclagem |
+| Limpeza do próprio Windows | Pede permissão de administrador só para essa limpeza |
+| Arranque e perfis | Ficam no Histórico e podem ser revertidos |
+| Os teus dados | Ficam no PC. A observação de utilização vem desligada |
 
 ## Instalar
 
@@ -79,7 +124,7 @@ npm start
 | Comando | Resultado |
 | --- | --- |
 | `npm run check` | Validação de sintaxe JavaScript. |
-| `npm run test:maintenance` | Testes dos módulos de manutenção e do arranque. |
+| `npm run test:maintenance` | Testes da limpeza, disco, apps, widget, atualizações, cópias e arranque. |
 | `npm run preview` | Pré-visualização em `http://127.0.0.1:4173`. |
 | `npm run dist:win -- --publish never` | `Clara-Instalar.exe` e `Clara-Portatil.exe` em `release/craft-fey/`. |
 | `npx electron scripts/render-brand.cjs` | Exporta o logótipo, as peças da marca e as páginas do livro de marca. Com `--screens` e a pré-visualização a correr, refaz as capturas deste README. |

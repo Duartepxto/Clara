@@ -34,6 +34,7 @@ export function createDriverDesk({icon,esc,request,getRoute,render}){
    return true;
   }catch{return false;}
  }
+ let asked=false;
  const active=()=>getRoute()==='diagnostics'&&document.querySelector('.driver-desk');
  const draw=()=>{if(active())render();};
  const button=(label,action,{primary=false,disabled=false,id=null}={})=>`<button type="button" class="btn btn-${primary?'primary':'secondary'}" data-driver="${action}" ${id===null?'':`data-id="${id}"`} ${disabled||busy?'disabled':''}>${label}</button>`;
@@ -78,6 +79,7 @@ export function createDriverDesk({icon,esc,request,getRoute,render}){
   ${unmatched.length?`<details class="optimization-record"><summary>Ofertas sem correspondência no inventário · ${unmatched.length}</summary><ul class="apps-list">${unmatched.map(offer=>`<li><span><strong>${esc(offer.title)}</strong><small>${esc(offer.provider||offer.model||'Editor não indicado')}${offer.date?' · '+esc(offer.date):''}</small></span></li>`).join('')}</ul></details>`:''}</section>`;
  }
  function page(){
+  if(!inventory&&!busy&&!asked){asked=true;queueMicrotask(()=>doAction('inventory'))}
   const computer=inventory?.computer;
   const missing=inventory&&baseline&&!list().some(item=>item.deviceId===baseline.deviceId);
   return `<div class="page-heading"><div><h1>Drivers</h1><p>Consulta o que está instalado e revê as ofertas do Windows Update.</p></div>${button(busy==='inventory'?'A ler dispositivos…':'Ler dispositivos','inventory',{primary:true})}</div>
@@ -85,7 +87,7 @@ export function createDriverDesk({icon,esc,request,getRoute,render}){
   ${[inventoryError,scanError,actionError].filter(Boolean).map(error=>`<p class="local-error" role="alert">${esc(error)}</p>`).join('')}${notice?`<p role="status">${esc(notice)}</p>`:''}
   ${inventory?`<p class="native-read-note">${computer?esc([computer.manufacturer,computer.model].filter(Boolean).join(' '))+' · ':''}${list().length} dispositivos detetados${inventory.partial?' numa leitura parcial':''} · ${esc(at(inventory.capturedAt))}</p>${missing?`<p class="local-error">${esc(baseline.device.name)} não apareceu na nova leitura${inventory.partial?' parcial':''}.</p>${button('Retirar referência','clear-baseline')}`:''}
   <div class="catalog-toolbar"><label class="input-wrap">${icon('search')}<input class="input" id="driver-search" aria-label="Pesquisar dispositivos" placeholder="Nome, categoria ou ID" value="${esc(query)}"></label><label class="apps-review-toggle"><input type="checkbox" id="driver-problems" ${onlyProblems?'checked':''}> Com código de problema</label></div>
-  <div class="catalog-layout"><div class="catalog-entries" id="driver-entries">${deviceList()}</div><aside class="catalog-detail">${detail()}</aside></div>`:'<p>Começa por ler o inventário do Windows. Para instalar ou reverter um driver, usa as ferramentas do Windows.</p>'}${allOffers()}</div>`;
+  <div class="catalog-layout"><div class="catalog-entries" id="driver-entries">${deviceList()}</div><aside class="catalog-detail">${detail()}</aside></div>`:`<section class="desk-wait">${busy==='inventory'?'<span class="desk-comet" aria-hidden="true"></span><p>A ler os dispositivos do PC…</p>':'<p>Carrega em «Ler dispositivos» para tentar outra vez.</p>'}</section>`}${allOffers()}</div>`;
  }
  function refreshList(){const region=document.querySelector('#driver-entries');if(region)region.innerHTML=deviceList();}
  async function doAction(action,id){

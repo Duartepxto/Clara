@@ -2,7 +2,19 @@
 
 [Português](CHANGELOG.md) · English
 
-## 0.27.0 (in development)
+## 0.28.0
+
+- **Desktop widget**: liquid glass, light or dark, five shapes and nine readings to choose from. It stays behind your windows.
+- **Cleanup** by category, with specific rules for each browser, app and developer tool. Cleaning Windows itself asks for administrator rights for that step only.
+- **Disk** brings together the map, largest files, duplicates and volumes. Analysis now reads the whole drive.
+- **Apps** uninstalls and looks for leftovers, and updates through WinGet.
+- **Overview** shows what's fine and what needs attention, with the right button next to it.
+- **Resources** updates every second with less load on the PC, and can close an app that is using too much.
+- **Next to the clock**: Clara stays in the tray, runs a weekly check and lets you know. She can start with Windows if you want.
+- **Clara updates**: tells you about new versions, checks the SHA-256 and installs them.
+- **Shorter menu** and a **Tools** page with startup, profiles, drivers, stability and troubleshooting.
+
+## 0.27.0
 
 - The interface now uses the brand: Cobalt as the main colour, Paper and Night backgrounds, Manrope headings and Inter text (the app previously fell back to the system font), and the Arc gradient on the “Is your PC slow?” shortcut.
 - New brand identity: the “arc and light” symbol, palette, type, voice and a brand book in `brand/`. The app icon now uses the same symbol as the interface. README rebuilt with real app screenshots and a direct download.

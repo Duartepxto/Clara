@@ -2,7 +2,7 @@
 
 Português · [English](ROADMAP.en.md)
 
-A primeira versão concentra-se em manutenção de Windows, resolução de problemas, armazenamento e reinstalação de aplicações. A interface atual serve para desenvolver e validar as funcionalidades. O redesign fica para depois de fechar os fluxos.
+A primeira versão concentra-se em manutenção de Windows, resolução de problemas, armazenamento e reinstalação de aplicações. Os fluxos principais e o redesign estão feitos. Falta validá-los em mais PCs.
 
 ## 1. Aplicações e diagnóstico inicial
 
@@ -18,7 +18,9 @@ A primeira versão concentra-se em manutenção de Windows, resolução de probl
 - [x] Adicionar observação opcional com cobertura por aplicação, retenção de 90 dias e filtro de candidatas a rever.
 - [ ] Validar a descoberta de candidatas com uma semana de utilização real e ajustar a cobertura se necessário.
 - [x] Rever temporários do utilizador e reciclar uma seleção com confirmação do Windows.
-- [ ] Alargar a revisão por categoria com regras próprias e validar a recuperação na Reciclagem real.
+- [x] Limpar por categoria com regras próprias, ficheiros grandes e repetidos, e atualizações por WinGet.
+- [x] Desinstalar apps com procura de restos, e limpar o próprio Windows com permissão de administrador.
+- [ ] Validar uma limpeza e a recuperação na Reciclagem reais.
 - [x] Acrescentar perfis de otimização com alterações explícitas, confirmação e reversão onde suportada.
 - [x] Mostrar instalações registadas pelo Windows junto da evidência de falhas de dispositivos.
 - [x] Consultar ofertas de drivers no Windows Update, encaminhar para instalação no Windows e comparar leituras após uma alteração.
@@ -27,6 +29,8 @@ A primeira versão concentra-se em manutenção de Windows, resolução de probl
 ## 3. Assistente e distribuição
 
 - [x] Preparar, rever e guardar relatórios para partilhar com o Codex a partir do Diagnóstico e Drivers.
+- [x] Widget, ícone junto ao relógio, verificação semanal e atualização da própria Clara.
+- [ ] Assinar o instalador.
 - [ ] Ligar um assistente que cite fontes oficiais e explique a evidência antes de propor ações.
 - [ ] Avaliar instalação assistida de drivers compatíveis e sincronização opcional de perfis.
-- [ ] Validar teclado, temas e escala do Windows, instalador e portátil. Preparar hashes e notas de lançamento.
+- [ ] Validar teclado, temas e escala do Windows, instalador e portátil.
